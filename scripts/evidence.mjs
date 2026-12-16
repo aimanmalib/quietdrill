@@ -56,11 +56,13 @@ const of = (id, test = () => true) => {
   if (!rows.length) fail(`${id}: no result in the log`);
   return rows;
 };
-const names = { chromium: "Chromium", webkit: "WebKit" };
-const browsers = (rows) => [...new Set(rows.map((r) => names[r.browser] ?? r.browser))].sort().join(" and ");
+const names = { chromium: "Chromium", webkit: "WebKit", firefox: "Firefox" };
+const list = (words) => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`);
+const browsers = (rows) => list([...new Set(rows.map((r) => names[r.browser] ?? r.browser))].sort());
 const sum = (rows, key) => rows.reduce((n, r) => n + r[key], 0);
 const max = (rows, key) => Math.max(...rows.map((r) => r[key]));
-const both = (rows) => new Set(rows.map((r) => r.browser)).size === 2;
+// The two engines every goal is measured in. Firefox runs two files on top (playwright.config.ts) and is named when it did.
+const both = (rows) => ["chromium", "webkit"].every((b) => rows.some((r) => r.browser === b));
 const n = (value) => value.toLocaleString("en-US");
 
 const h1 = of("H1", (r) => r.live);

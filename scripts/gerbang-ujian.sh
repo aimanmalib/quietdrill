@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Test gate: unit tests, type check, production build, browser tests (WebKit iPhone 13 + Chromium 1440).
+# Test gate: unit tests, type check, production build, browser tests (WebKit iPhone 13 + Chromium 1440, and Firefox for
+# the drill and the sound).
 # Runs the same on a developer machine and on CI. A test runner that reports zero tests, skipped tests or no summary
 # line fails the gate, so a suite that silently did nothing cannot pass.
 set -euo pipefail
@@ -42,7 +43,7 @@ step "production build"
 npm run build
 
 step "browser tests"
-if [ -n "${CI:-}" ]; then npx playwright install --with-deps chromium webkit; fi
+if [ -n "${CI:-}" ]; then npx playwright install --with-deps chromium webkit firefox; fi
 run_tests browser '(^|[^0-9])[1-9][0-9]* passed' npx playwright test || {
   rc=$?
   # The CI machine is thrown away after the run, so print what the failing pages looked like.

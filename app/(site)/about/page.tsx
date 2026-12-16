@@ -9,7 +9,7 @@ import { Cited, textLink } from "@/components/site/cited";
 
 export const generateMetadata = () => pageMetadata("/about", "about");
 
-const CHECKS = ["keyboard", "silent", "contrast", "touch", "narrow"] as const;
+const CHECKS = ["keyboard", "silent", "contrast", "touch", "narrow", "axe", "reader"] as const;
 const LIMITS = ["people", "browsers", "loudness"] as const;
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {

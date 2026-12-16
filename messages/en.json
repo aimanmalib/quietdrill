@@ -27,7 +27,7 @@
     "promise": "Stop any time. Nothing goes above what you set.",
     "startLabel": "{sound}. {surprise}. {crowd}.",
     "dialsLabel": "Three dials",
-    "scene": "A school from the side: a classroom with a clock and a fire alarm, a hallway, a door and the meeting place outside.",
+    "scene": "A school from the side. A classroom with a clock and a fire alarm. Then a hallway, a door and the meeting place outside.",
     "you": "You",
     "dialsTitle": "Three dials, all at zero"
   },
@@ -217,7 +217,9 @@
         "silent": "Every step works with the sound off.",
         "contrast": "Text has a contrast of at least 7 to 1 on the page, in Light and in Dim.",
         "touch": "Buttons and choices are at least 44 pixels high and wide.",
-        "narrow": "Nothing scrolls sideways on a narrow phone, also at the largest text size."
+        "narrow": "Nothing scrolls sideways on a narrow phone, also at the largest text size.",
+        "axe": "An automatic checker, axe, finds no WCAG 2.2 A or AA problems on any page.",
+        "reader": "A simulated screen reader goes through the whole drill and reads every step."
       },
       "limitsTitle": "Known limits",
       "limits": {

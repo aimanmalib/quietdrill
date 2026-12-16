@@ -27,7 +27,7 @@
     "promise": "Berhenti bila-bila masa. Tiada apa melebihi pilihan kamu.",
     "startLabel": "{sound}. {surprise}. {crowd}.",
     "dialsLabel": "Tiga dail",
-    "scene": "Sekolah dari tepi: kelas dengan jam dan penggera kebakaran, koridor, pintu dan tempat berkumpul di luar.",
+    "scene": "Sekolah dari tepi. Kelas dengan jam dan penggera kebakaran. Kemudian koridor, pintu dan tempat berkumpul di luar.",
     "you": "Kamu",
     "dialsTitle": "Tiga dail, semua pada kosong"
   },
@@ -217,7 +217,9 @@
         "silent": "Setiap langkah boleh dibuat tanpa bunyi.",
         "contrast": "Teks mempunyai kontras sekurang-kurangnya 7 banding 1 pada halaman, dalam Cerah dan Malap.",
         "touch": "Butang dan pilihan sekurang-kurangnya 44 piksel tinggi dan lebar.",
-        "narrow": "Tiada apa perlu ditatal ke sisi pada telefon sempit, walaupun pada saiz teks terbesar."
+        "narrow": "Tiada apa perlu ditatal ke sisi pada telefon sempit, walaupun pada saiz teks terbesar.",
+        "axe": "Penyemak automatik, axe, tidak menemui masalah WCAG 2.2 A atau AA pada mana-mana halaman.",
+        "reader": "Pembaca skrin simulasi melalui seluruh latihan dan membaca setiap langkah."
       },
       "limitsTitle": "Had yang diketahui",
       "limits": {

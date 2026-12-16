@@ -69,7 +69,7 @@
     "startTimeoutS": 1
   },
   "camera": {
-    "_note": "What the drill camera shows below the wide breakpoint, in scene units, for each zone; and how long the camera and the people take to move, in seconds.",
+    "_note": "What the drill camera shows below the wide breakpoint, in scene units, for each zone; how fast it may travel between zones, in scene units a second; and the shortest time a move takes, in seconds.",
     "zones": {
       "classroom": [
         0,
@@ -88,7 +88,8 @@
         1600
       ]
     },
-    "moveS": 2.2
+    "unitsPerS": 130,
+    "leastMoveS": 1.6
   },
   "waiting": {
     "_note": "How often the countdown and the time bar redraw, in seconds.",

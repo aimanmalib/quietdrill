@@ -23,11 +23,19 @@ const FIRST: Snapshot = { state: initialState(), tone: false, awake: false };
 const none = () => () => {};
 type Zone = keyof typeof drillData.camera.zones;
 
+const zoneOf = (step: number) => drillData.camera.zones[drillData.steps[step].scene as Zone] as [number, number];
+
+/** Seconds for a move to this step from either side: the camera keeps one calm speed, so a longer way takes longer. */
+function moveSeconds(step: number) {
+  const ways = [step - 1, step + 1].filter((other) => drillData.steps[other]).map((other) => Math.abs(zoneOf(other)[0] - zoneOf(step)[0]));
+  return Math.max(drillData.camera.leastMoveS, ...ways.map((way) => way / drillData.camera.unitsPerS));
+}
+
 /** Where the drill is in the scene. Before the first step (waiting), the student is still in the classroom. */
 function placeOf(state: Snapshot["state"]) {
-  const step = drillData.steps[Math.max(1, state.step) - 1];
-  const zone = step.scene as Zone;
-  return { zone, place: { zone: drillData.camera.zones[zone] as [number, number], you: step.you, teacher: step.teacher, moveS: drillData.camera.moveS } };
+  const at = Math.max(1, state.step) - 1;
+  const step = drillData.steps[at];
+  return { zone: step.scene as Zone, place: { zone: zoneOf(at), you: step.you, teacher: step.teacher, moveS: moveSeconds(at) } };
 }
 
 /** The product: scene, three dials and Start on one screen. The drill itself runs on the same page. */

@@ -4,7 +4,7 @@ Written by `scripts/evidence.mjs`. The [virtual screen reader](https://github.co
 first page, moved on item by item, and pressed Start, Next, Finish and "Make my plan" when it reached them, with the
 Crowd dial one step up. This is the run in Chromium: 210 phrases. It is a simulation, not a person.
 
-Measured at commit `cd34cfd21570851a84b0e95f3819e17f6ad9d4b2`.
+Measured at commit `0de9d485875b85720002790ba55f6b0206f63429`.
 
 ## First screen
 

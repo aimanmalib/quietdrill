@@ -2,9 +2,9 @@
 
 Written by `scripts/evidence.mjs`. The [virtual screen reader](https://github.com/guidepup/virtual-screen-reader) started at the top of the
 first page, moved on item by item, and pressed Start, Next, Finish and "Make my plan" when it reached them, with the
-Crowd dial one step up. This is the run in Chromium: 202 phrases. It is a simulation, not a person.
+Crowd dial one step up. This is the run in Chromium: 210 phrases. It is a simulation, not a person.
 
-Measured at commit `42a7e9c591fb1b00d3467b3cfe6fc1582a0ff6f7`.
+Measured at commit `7fdca4ba44ed7bd3a14f4b60b97c216f77bad376`.
 
 ## First screen
 
@@ -239,4 +239,12 @@ Measured at commit `42a7e9c591fb1b00d3467b3cfe6fc1582a0ff6f7`.
 - checkbox, Add what I practiced, not checked
 - Add what I practiced
 - end of group, What I practiced
+- group, The eight steps
+- The eight steps
+- paragraph
+- They print on a second page.
+- end of paragraph
+- checkbox, Add the eight steps as pictures, not checked
+- Add the eight steps as pictures
+- end of group, The eight steps
 - button, Print my plan

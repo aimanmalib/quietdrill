@@ -2,26 +2,26 @@
 
 Written by `scripts/evidence.mjs` from the output of the tests and the live checks. No number here was typed by hand.
 
-- Measured at commit `0de9d485875b85720002790ba55f6b0206f63429`, live as v0.9.3 on 2026-12-16 (UTC).
-- 93 unit tests and 162 browser tests passed, none skipped.
+- Measured at commit `9971530334f8babde9d4699b6e99afda7c90546c`, live as v1.0.0 on 2026-12-16 (UTC).
+- 104 unit tests and 164 browser tests passed, none skipped.
 - `node scripts/evidence.mjs --check` fails as soon as the code has changed since that commit. Documents, pictures and the video may change.
 
 ## Results
 
 | # | Promise | Goal | Measured |
 |---|---|---|---|
-| H1 | A judge reaches the first step on the live site | 2 clicks and 10 s at most, no account | 1 click, 2.7 s in WebKit, 2 s in Chromium |
+| H1 | A judge reaches the first step on the live site | 2 clicks and 10 s at most, no account | 1 click, 2.2 s in WebKit, 1.1 s in Chromium |
 | H2 | Nothing goes above what the student set, and nothing goes up after Start | 0 broken rules in 10,000 sequences | 0 broken in 10,000 generated sequences (seed 20261216); 17 of 17 deliberately broken copies noticed |
 | H3 | The sound limit | Never above the limit, level 0 is exactly zero, alarms within 1 dB(A) of each other, silent 150 ms after Stop | 5 alarms x 5 levels in Chromium, Firefox and WebKit: 0 over the limit, level 0 peaks at 0, alarms differ by 0.12 dB(A); Stop pressed at 0.1, 0.5, 1, 1.9 s leaves 0 after 150 ms |
 | H4 | Automatic accessibility check (axe-core, WCAG 2.2 A and AA) | 0 violations in every state, theme and language | 0 violations in 160 checks: 20 states x 2 themes x 2 languages x Chromium and WebKit |
 | H5 | Keyboard only | The whole way to the print preview; Next is the first Tab and Stop the second; Esc works in four phases | first screen to print preview in Chromium and WebKit; Next first and Stop second on 8 of 8 steps; Esc works in check, waiting, running, paused |
-| H6 | Nothing flashes (WCAG 2.3.1) | 0 flashes in 60 s with every dial at the top, Light and Dim | 0 flashes in 4 recordings of 60 s or more (4,762 frames, Chromium, 1440x900 and 390x664) |
+| H6 | Nothing flashes (WCAG 2.3.1) | 0 flashes in 60 s with every dial at the top, Light and Dim | 0 flashes in 4 recordings of 60 s or more (4,770 frames, Chromium, 1440x900 and 390x664) |
 | H7 | Privacy | 0 requests to other hosts, only GET, 0 of 12 marked texts sent or stored, one cookie (`lang`) | 0 other hosts, 0 requests that are not GET, 0 of 12 marks found in 236 requests, storage and cookies; Chromium and WebKit, test build and live site |
 | H8 | Easy to read | Grade 3 or lower, no sentence over 15 words | Flesch-Kincaid grade 0.7 over 1,189 words, 1 counting full sentences only; hardest part ("home") 2.6; longest sentence 15 words |
 | H9 | The printed plan | Exactly 1 page, A4 and Letter, every field full | Pages: EN A4: 1, EN Letter: 1, BM A4: 1, BM Letter: 1 (Chromium only, printed at 150% text in Dim) |
 | H10 | Layout | No sideways scrolling at 320 px and at 200% zoom; Stop wholly on the screen; touch targets 44 px, Next and Stop 56 px | Stop on the screen in 144 of 144 layouts, 0 pages scroll sideways in 32 checks; Chromium and WebKit |
-| H11 | Lighthouse on the live site, mobile | Accessibility 100; Performance 90 or more, median of 3 runs | `/` 100 / 100, `/plan` 100 / 100, `/teacher` 100 / 100, `/about` 100 / 100 (accessibility / performance, Lighthouse 13.8.0, on a machine with a speed index of 3,719; 1,000 is the least Lighthouse asks for) |
-| H12 | Going back to the last version | Up, back and up again; every page answers 200 each time | up v0.9.3: 200 200 200 200; back v0.9.2: 200 200 200 200; up again v0.9.3: 200 200 200 200 |
+| H11 | Lighthouse on the live site, mobile | Accessibility 100; Performance 90 or more, median of 3 runs | `/` 100 / 100, `/plan` 100 / 100, `/teacher` 100 / 100, `/about` 100 / 100 (accessibility / performance, Lighthouse 13.8.0, on a machine with a speed index of 3,859; 1,000 is the least Lighthouse asks for) |
+| H12 | Going back to the last version | Up, back and up again; every page answers 200 each time | up v1.0.0: 200 200 200 200; back v0.9.4: 200 200 200 200; up again v1.0.0: 200 200 200 200 |
 
 ## Does it keep its promise?
 
@@ -37,7 +37,7 @@ Each row compares the site with the simpler way of building the same thing. Both
 
 - axe-core finds only some of the problems people meet. It also marked parts it could not decide by itself: `color-contrast` (1,212), counted over all 160 checks.
 - The screen reader was simulated, in Chromium and WebKit. What it said in a whole drill is in [SCREEN-READER.md](SCREEN-READER.md). People who use one have not tested the site yet, and neither have autistic students.
-- H1, H7 and H11 on the live site were measured from a data center, on a machine with 8 cores and a load of 0.5. An old phone or a slow connection takes longer.
+- H1, H7 and H11 on the live site were measured from a data center, on a machine with 8 cores and a load of 0.3. An old phone or a slow connection takes longer.
 - H3 is measured inside the browser. How loud that is in the room depends on the device, which is why there is a volume check.
 - H6 uses a stricter rule than WCAG: one change there and back within a second, on a quarter of the central field of view, already counts as a flash. Places that change within 0.2 s of each other are added up; someone walking by is movement. The test waits 1.2 s after each press, because each press may change the whole screen. The busiest moment reached 0.88 of that area.
 - H9 and H6 need functions only Chromium has.

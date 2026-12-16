@@ -42,13 +42,13 @@ A teacher can make one link with the school's alarm sound, the meeting place, wh
 
 ### What is different
 
-Picture schedules and social stories for fire drills exist, and one VR study worked on sound sensitivity ([Johnston et al., 2022](https://doi.org/10.3390/ijerph191912474)). I looked for a tool that lets a student control the sound, the timing and the crowd separately, and did not find one.
+Picture schedules and social stories for fire drills exist, and a few rehearsal apps for children include a school fire drill as one story among many. One VR study worked on sound sensitivity ([Johnston et al., 2022](https://doi.org/10.3390/ijerph191912474)). I looked for a tool that lets a student control the sound, the timing and the crowd separately, and did not find one.
 
 The goal is not to make anyone put up with more noise. It is to know what happens next, and to have a say in it. Staying at zero is a complete drill.
 
 ### Privacy, autonomy and diverse needs
 
-It works with no sound and with a keyboard. It never flashes. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up. There is a Malay version too.
+It works with no sound, with a keyboard, and with large text. It never flashes. Colors and movement can be changed on the page, or follow the device. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up, and nothing a student types is saved or sent. There is a Malay version too.
 
 ### What we know, and what we don't
 
@@ -62,7 +62,7 @@ In one small study, step-by-step practice in person taught young autistic childr
 
 *Execution & Functionality.* The whole drill runs in the browser with no account: eight steps, five alarm sounds, a printable plan and a teacher link. One rule, "nothing goes above what you set", is checked across 10,000 generated button sequences. The sound limit is measured in two browser engines.
 
-*Accessibility & Inclusive Design.* It works with no sound and with a keyboard. It never flashes. The student sets every level and can stop at any moment.
+*Accessibility & Inclusive Design.* It works with no sound, with a keyboard, and with large text. It never flashes. The student sets every level and can stop at any moment. Nothing they type is saved or sent.
 
 ### What's next
 

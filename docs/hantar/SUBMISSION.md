@@ -36,6 +36,10 @@ Quiet Drill is for autistic and sound-sensitive students, about 8 to 18, with an
 
 Press Start and go through eight short steps, from "The alarm starts" to "Go back in only when your teacher says so". Stop whenever you like. At the end, the page asks how it was, and you can skip that question.
 
+Then you can make a one-page plan: what helps you, when you want to be told, who you walk with, and boxes to tick before the next drill. Print it and give it to a teacher you trust. The page does not save it.
+
+A teacher can make one link with the school's alarm sound, the meeting place, who leads the line and the next drill date. The link carries that setup inside itself, and it cannot set or suggest a dial.
+
 ### What is different
 
 Picture schedules and social stories for fire drills exist, and one VR study worked on sound sensitivity ([Johnston et al., 2022](https://doi.org/10.3390/ijerph191912474)). I looked for a tool that lets a student control the sound, the timing and the crowd separately, and did not find one.
@@ -54,15 +58,15 @@ In one small study, step-by-step practice in person taught young autistic childr
 
 *Impact & Relevance.* A fire drill is loud, sudden and crowded at once, and New Jersey law asks every school for at least one a month. Quiet Drill lets a student meet each of those three parts alone, starting at zero.
 
-*Creativity & Originality.* Social stories and picture schedules for fire drills exist. I did not find a tool that gives the student separate control of the sound, the timing and the crowd. Here the student holds all three dials.
+*Creativity & Originality.* Social stories and picture schedules for fire drills exist. I did not find a tool that gives the student separate control of the sound, the timing and the crowd. Here the student holds all three dials, and a teacher's link cannot move them.
 
-*Execution & Functionality.* The whole drill runs in the browser with no account: eight steps and five alarm sounds. One rule, "nothing goes above what you set", is checked across 10,000 generated button sequences. The sound limit is measured in two browser engines.
+*Execution & Functionality.* The whole drill runs in the browser with no account: eight steps, five alarm sounds, a printable plan and a teacher link. One rule, "nothing goes above what you set", is checked across 10,000 generated button sequences. The sound limit is measured in two browser engines.
 
 *Accessibility & Inclusive Design.* It works with no sound and with a keyboard. It never flashes. The student sets every level and can stop at any moment.
 
 ### What's next
 
-Try it with autistic students and a special-education teacher, and measure three things: how stressful the real drill felt before and after, the steps done without help, and whether the student would use it again.
+Try it with autistic students and a special-education teacher, and measure three things: how stressful the real drill felt before and after, the steps done without help, and whether the plan was used.
 
 ### How it is built
 
@@ -75,6 +79,7 @@ TypeScript, Next.js and React. Four of the five alarm sounds are made in the bro
 3. Turn Crowd all the way up and look at the hallway.
 4. Set Surprise to the 10 second countdown and press Start.
 5. When the alarm starts, press Stop.
+6. Choose Make my plan, tick a few boxes and press Print my plan to see the one-page plan.
 
 With headphones, you can also turn Sound to Quiet. You will be asked to check your volume first.
 <!-- description end -->

@@ -26,7 +26,7 @@ A school fire drill you can practice with the sound, the surprise and the crowd 
 
 A school fire drill is loud, sudden and crowded, all at once. [New Jersey law](https://www.nj.gov/education/security/drill) asks every school for at least one a month.
 
-About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That figure comes from interviews and questionnaires; observation studies give 27% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)). In a small US survey of parents and special-education staff, the main worries about fire alarms were the strobe, the sound, and not knowing when it would come, along with too little practice ([Fire Protection Research Foundation, 2017](https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/research/documents/fire_alarms_at_risk_populations.pdf)). Writing for [NeuroClastic](https://neuroclastic.com/autism-fire-alarms-school-fire-drills/), Alex Sprague remembered school drills this way: "I was constantly on alert, trying to be prepared for the sound."
+In the CDC's latest estimate, about 1 in 31 children aged 8 has been identified with autism ([CDC](https://www.cdc.gov/autism/data-research/index.html)). About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That figure comes from interviews and questionnaires; observation studies give 27.3% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)). In a small US survey of parents and special-education staff, the main worries about fire alarms were the strobe, the sound, and not knowing when it would come, along with too little practice ([Fire Protection Research Foundation, 2017](https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/research/documents/fire_alarms_at_risk_populations.pdf)). Writing for [NeuroClastic](https://neuroclastic.com/autism-fire-alarms-school-fire-drills/), Alex Sprague remembered school drills this way: "I was constantly on alert, trying to be prepared for the sound."
 
 A [common tip](https://www.autismparentingmagazine.com/using-fire-drill-social-stories/) is for an adult to record the alarm, play it at a lower volume, and raise it slowly. But then someone else is holding the volume.
 
@@ -54,19 +54,29 @@ It works with no sound, with a keyboard, and with large text. It never flashes. 
 
 In one small study, step-by-step practice in person taught young autistic children to leave when an alarm sounds, and the skill carried over to new places ([Garcia et al., 2016](https://doi.org/10.1002/jaba.331)). I don't know yet whether practice on this page carries over to a real drill, and autistic students have not tested it yet.
 
+### Does it keep its promise?
+
+Each row compares the site with the simpler way of building the same thing. Both sides are measured by the tests in the repository.
+
+| Promise | The simpler way | Quiet Drill |
+|---|---|---|
+| The five alarms are equally loud at the same dial level | 9.12 dB(A) apart | 0.08 to 0.12 dB(A) apart |
+| Stop means silence, even while the sound is fading in | The sound came back in 9 of 12 presses | It came back in 0 of 12 |
+| The test for "nothing goes above what you set" notices a broken copy | 16 of 17 noticed | 17 of 17 noticed |
+
 ### How it meets the judging criteria
 
-*Impact & Relevance.* A fire drill is loud, sudden and crowded at once, and New Jersey law asks every school for at least one a month. Quiet Drill lets a student meet each of those three parts alone, starting at zero.
+*Impact & Relevance.* The barrier is specific: one school routine that keeps coming back, with three hard things in the same minute. Quiet Drill lets a student meet each one alone, starting at zero, and leave with a one-page plan for their teacher. It fits SDG 4 and SDG 10: a safety drill that every student is asked to join should be one that every student can get ready for.
 
-*Creativity & Originality.* Social stories and picture schedules for fire drills exist. I did not find a tool that gives the student separate control of the sound, the timing and the crowd. Here the student holds all three dials, and a teacher's link cannot move them.
+*Creativity & Originality.* Social stories and picture schedules for fire drills exist. I did not find a tool that gives the student separate control of the sound, the timing and the crowd. Here the student holds all three dials. A teacher's link can carry the school's alarm sound and the meeting place, but it cannot move a dial.
 
-*Execution & Functionality.* The whole drill runs in the browser with no account: eight steps, five alarm sounds, a printable plan and a teacher link. One rule, "nothing goes above what you set", is checked across 10,000 generated button sequences. The sound limit is measured in three browser engines.
+*Execution & Functionality.* The whole drill runs in the browser with no account: eight steps, five alarm sounds, a printable plan and a teacher link. 93 unit tests and 162 browser tests pass. One rule, "nothing goes above what you set", held in 10,000 generated button sequences, and the same test caught 17 of 17 copies I broke on purpose. The five alarms stay within 0.12 dB(A) of each other in Chromium, Firefox and WebKit. The plan prints on exactly one page, in A4 and in Letter.
 
-*Accessibility & Inclusive Design.* It works with no sound, with a keyboard, and with large text. It never flashes. The student sets every level and can stop at any moment. Nothing they type is saved or sent.
+*Accessibility & Inclusive Design.* I used two of the tools the organizers name. axe-core (WCAG 2.2 A and AA) found 0 violations in 160 checks: every state, both color themes, both languages, two browser engines. Lighthouse on the live site gives accessibility 100 on all four pages. The layout holds at 320 px and at 200% zoom, and Stop is always on the screen. Everything a student reads is at reading grade 0.7. The student sets every level and can stop at any moment. One limit: the screen reader was simulated, and people who use one have not tested it yet.
 
 ### What's next
 
-Try it with autistic students and a special-education teacher, and measure three things: how stressful the real drill felt before and after, the steps done without help, and whether the plan was used.
+Try it with autistic students and a special-education teacher, and measure three things: how stressful the real drill felt before and after, the steps done without help, and whether the plan was used. After that, the same three dials for other loud school moments, such as assemblies.
 
 ### How it is built
 
@@ -86,4 +96,4 @@ With headphones, you can also turn Sound to Quiet. You will be asked to check yo
 
 ## Built with
 
-TypeScript · Next.js · React · Tailwind CSS · Web Audio API · Screen Wake Lock API · Playwright · fast-check · Docker · ElevenLabs · Claude Code
+TypeScript · Next.js · React · Tailwind CSS · Web Audio API · Screen Wake Lock API · Node.js · Playwright · axe-core · Lighthouse · fast-check · Docker · Cloudflare · ElevenLabs · Claude Code

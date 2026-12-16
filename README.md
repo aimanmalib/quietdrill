@@ -53,9 +53,10 @@ asks every school for at least one fire drill a month. In the UK, [government fi
 says there should be a fire drill at least once a year, and preferably one a term.
 
 About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That
-figure comes from interviews and questionnaires; observation studies give 27% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)).
+figure comes from interviews and questionnaires; observation studies give 27.3% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)).
 In the US monitoring network, about 1 in 31 children aged 8 was identified with autism in 2022
-([Shaw et al., 2025](https://doi.org/10.15585/mmwr.ss7402a1)).
+([Shaw et al., 2025](https://doi.org/10.15585/mmwr.ss7402a1);
+[CDC data page](https://www.cdc.gov/autism/data-research/index.html)).
 
 Writing for [NeuroClastic](https://neuroclastic.com/autism-fire-alarms-school-fire-drills/), Alex Sprague remembered
 school drills this way: "I was constantly on alert, trying to be prepared for the sound."

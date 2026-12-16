@@ -34,6 +34,17 @@
       }
     },
     {
+      "id": "cdc-autism-data",
+      "name": "CDC, Data and Statistics on Autism Spectrum Disorder",
+      "url": "https://www.cdc.gov/autism/data-research/index.html",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "About 1 in 31 (3.2%) children aged 8 has been identified with autism, going by the CDC's monitoring network.",
+        "ms": "Kira-kira 1 daripada 31 (3.2%) kanak-kanak berumur 8 tahun telah dikenal pasti autistik, menurut rangkaian pemantauan CDC."
+      }
+    },
+    {
       "id": "williams-2021",
       "name": "Williams et al., 2021",
       "url": "https://doi.org/10.1097/AUD.0000000000001005",

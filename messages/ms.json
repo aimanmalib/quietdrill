@@ -224,7 +224,7 @@
       "limitsTitle": "Had yang diketahui",
       "limits": {
         "people": "Pengguna pembaca skrin belum mengujinya. Pelajar autistik juga belum.",
-        "browsers": "Kami menguji dalam Chromium dan WebKit, enjin di belakang Chrome dan Safari. Firefox belum diuji.",
+        "browsers": "Kami menguji dalam Chromium dan WebKit, enjin di belakang Chrome dan Safari. Firefox juga menjalankan seluruh latihan dan had bunyi. Bahagian lain laman ini belum diuji dalam Firefox.",
         "loudness": "Laman ini tidak tahu sekuat mana peranti kamu. Sebab itu ada semakan kelantangan."
       }
     },

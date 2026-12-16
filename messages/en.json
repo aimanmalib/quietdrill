@@ -224,7 +224,7 @@
       "limitsTitle": "Known limits",
       "limits": {
         "people": "People who use a screen reader have not tested it yet. Neither have autistic students.",
-        "browsers": "We test in Chromium and WebKit, the engines behind Chrome and Safari. Firefox is not tested.",
+        "browsers": "We test in Chromium and WebKit, the engines behind Chrome and Safari. Firefox runs the whole drill and the sound limits too. Other parts of the site are not tested in Firefox.",
         "loudness": "The page can't tell how loud your device is. That is why there is a volume check."
       }
     },

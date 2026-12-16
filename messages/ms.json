@@ -19,15 +19,95 @@
   "home": {
     "title": "Cuba dahulu sebelum latihan kebakaran.",
     "lead": "Untuk pelajar autistik, dan sesiapa yang rasa latihan kebakaran terlalu bising, mengejut atau sesak. Tiga dail, semua pada kosong. Hanya kamu boleh menaikkannya.",
-    "dialsTitle": "Tiga dail, semua pada kosong",
     "principle": "Tujuannya bukan supaya sesiapa menahan lebih banyak bunyi. Tujuannya supaya kamu tahu apa yang berlaku seterusnya, dan boleh membuat pilihan. Kekal pada kosong pun sudah latihan yang lengkap.",
     "planLink": "Buat pelan saya",
-    "teacherLink": "Cikgu: sediakan seperti sekolah anda"
+    "teacherLink": "Cikgu: sediakan seperti sekolah anda",
+    "start": "Mula latihan",
+    "promise": "Berhenti bila-bila masa. Tiada apa melebihi pilihan kamu.",
+    "startLabel": "{sound}. {surprise}. {crowd}.",
+    "dialsLabel": "Tiga dail",
+    "scene": "Sekolah dari tepi: kelas dengan jam dan penggera kebakaran, koridor, pintu dan tempat berkumpul di luar.",
+    "you": "Kamu",
+    "dialsTitle": "Tiga dail, semua pada kosong"
   },
   "dials": {
-    "sound": { "label": "Bunyi", "zero": "Tiada", "effect": "Tiada bunyi langsung." },
-    "surprise": { "label": "Kejutan", "zero": "Kamu yang mula", "effect": "Penggera berbunyi bila kamu tekan Mula." },
-    "crowd": { "label": "Orang ramai", "zero": "Kamu dan cikgu sahaja", "effect": "Tiada orang lain di koridor." }
+    "sound": {
+      "label": "Bunyi",
+      "levels": {
+        "off": {
+          "name": "Tiada",
+          "effect": "Tiada bunyi langsung."
+        },
+        "whisper": {
+          "name": "Bisikan",
+          "effect": "Hampir tidak kedengaran."
+        },
+        "quiet": {
+          "name": "Perlahan",
+          "effect": "Lembut, tetapi mudah didengar."
+        },
+        "medium": {
+          "name": "Sederhana",
+          "effect": "Jelas."
+        },
+        "loudest": {
+          "name": "Paling kuat di sini",
+          "effect": "Paling kuat yang laman ini boleh. Penggera sebenar jauh lebih kuat."
+        }
+      }
+    },
+    "surprise": {
+      "label": "Kejutan",
+      "levels": {
+        "you-start": {
+          "name": "Kamu yang mula",
+          "effect": "Penggera berbunyi bila kamu tekan Mula."
+        },
+        "countdown": {
+          "name": "Kiraan 10 saat",
+          "effect": "Kamu nampak saat dikira turun."
+        },
+        "half-minute": {
+          "name": "Dalam 30 saat",
+          "effect": "Bila-bila masa dalam 30 saat lagi."
+        },
+        "two-minutes": {
+          "name": "Dalam 2 minit",
+          "effect": "Bila-bila masa dalam 2 minit lagi."
+        },
+        "five-minutes": {
+          "name": "Dalam 5 minit",
+          "effect": "Bila-bila masa dalam 5 minit lagi. Tiada jam."
+        }
+      }
+    },
+    "crowd": {
+      "label": "Orang ramai",
+      "levels": {
+        "two": {
+          "name": "Kamu dan cikgu sahaja",
+          "effect": "Tiada orang lain di koridor."
+        },
+        "few": {
+          "name": "Beberapa rakan",
+          "effect": "4 pelajar lain."
+        },
+        "class": {
+          "name": "Seluruh kelas",
+          "effect": "12 pelajar lain."
+        },
+        "two-classes": {
+          "name": "Dua kelas",
+          "effect": "24 pelajar lain."
+        },
+        "full": {
+          "name": "Koridor penuh",
+          "effect": "40 pelajar lain."
+        }
+      }
+    },
+    "down": "Turunkan {dial}",
+    "up": "Naikkan {dial}"
   },
   "plan": {
     "title": "Pelan latihan saya",
@@ -47,7 +127,6 @@
     "alerts": "Amaran lain, seperti lockdown, membawa maksud lain. Tanya cikgu kamu."
   },
   "building": {
-    "home": "Latihan akan bermula di halaman ini. Kami masih membinanya.",
     "page": "Kami masih membina halaman ini."
   },
   "dev": {
@@ -65,5 +144,43 @@
     "title": "Halaman ini tidak wujud",
     "lead": "Pautan mungkin lama, atau alamat tersilap taip.",
     "home": "Ke laman utama"
+  },
+  "alarm": {
+    "label": "Bunyi penggera",
+    "choices": {
+      "not-sure": "Tidak pasti (tiga bip)",
+      "three-beeps": "Tiga bip",
+      "bell": "Loceng",
+      "long-horn": "Hon panjang",
+      "slow-whoop": "Siren naik perlahan",
+      "voice": "Suara"
+    }
+  },
+  "check": {
+    "title": "Semak kelantangan dahulu",
+    "steps": {
+      "down": "Turunkan kelantangan peranti sampai habis.",
+      "play": "Tekan Main. Kamu belum akan dengar apa-apa.",
+      "up": "Naikkan kelantangan perlahan-lahan. Berhenti bila dengar nada lembut. Itu bukan penggera."
+    },
+    "play": "Main nada lembut",
+    "stopTone": "Hentikan nada",
+    "done": "Siap, mula latihan",
+    "soundOff": "Mula tanpa bunyi",
+    "back": "Kembali ke dail",
+    "notes": {
+      "cant": "Laman ini tidak tahu sekuat mana peranti kamu. Langkah ini memastikan penggera kekal perlahan.",
+      "nothing": "Masih tiada bunyi walaupun kelantangan hampir penuh? Turunkan semula dan mula tanpa bunyi.",
+      "iphone": "Pada iPhone, mod senyap turut mematikan bunyi ini. Setiap langkah boleh dibuat tanpa bunyi.",
+      "ear": "Di sekolah, biarkan satu telinga bebas supaya kamu dengar penggera sebenar."
+    },
+    "again": "Semak kelantangan semula",
+    "againNote": "Buat ini jika kamu pasang atau tanggalkan fon kepala.",
+    "againDone": "Baik. Kamu akan menyemaknya bila tekan Mula.",
+    "problem": "Bunyi tidak boleh dimainkan di sini. Setiap langkah boleh dibuat tanpa bunyi."
+  },
+  "drill": {
+    "interim": "Latihan sudah bermula. Langkah-langkahnya akan datang dalam versi seterusnya laman ini.",
+    "stop": "Berhenti"
   }
 }

@@ -24,7 +24,7 @@ test("every page answers 200, names itself and carries the practice strip", asyn
 test("the home page shows three dials at zero and leads to the plan and the teacher page", async ({ page }) => {
   await page.goto("/");
   for (const id of ["sound", "surprise", "crowd"] as const) {
-    await expect(page.locator("dl")).toContainText(en.dials[id].zero);
+    await expect(page.getByTestId(`dial-${id}`).getByRole("slider")).toHaveValue("0");
   }
   await page.locator("main").getByRole("link", { name: en.home.planLink }).click();
   await expect(page).toHaveURL(/\/plan$/);

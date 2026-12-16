@@ -19,15 +19,95 @@
   "home": {
     "title": "Practice the fire drill before the fire drill.",
     "lead": "For autistic students, and anyone who finds fire drills too loud, sudden or crowded. Each of those has its own dial. They all start at zero, and only you can turn them up.",
-    "dialsTitle": "Three dials, all at zero",
     "principle": "The goal is not to make anyone put up with more noise. It is to know what happens next, and to have a say in it. Staying at zero is a complete drill.",
     "planLink": "Make my plan",
-    "teacherLink": "Teachers: set it up like your school"
+    "teacherLink": "Teachers: set it up like your school",
+    "start": "Start the drill",
+    "promise": "Stop any time. Nothing goes above what you set.",
+    "startLabel": "{sound}. {surprise}. {crowd}.",
+    "dialsLabel": "Three dials",
+    "scene": "A school from the side: a classroom with a clock and a fire alarm, a hallway, a door and the meeting place outside.",
+    "you": "You",
+    "dialsTitle": "Three dials, all at zero"
   },
   "dials": {
-    "sound": { "label": "Sound", "zero": "Off", "effect": "No sound at all." },
-    "surprise": { "label": "Surprise", "zero": "You start it", "effect": "The alarm starts when you press Start." },
-    "crowd": { "label": "Crowd", "zero": "Just you and your teacher", "effect": "Nobody else is in the hallway." }
+    "sound": {
+      "label": "Sound",
+      "levels": {
+        "off": {
+          "name": "Off",
+          "effect": "No sound at all."
+        },
+        "whisper": {
+          "name": "Whisper",
+          "effect": "Only just there."
+        },
+        "quiet": {
+          "name": "Quiet",
+          "effect": "Soft, but easy to hear."
+        },
+        "medium": {
+          "name": "Medium",
+          "effect": "Clear."
+        },
+        "loudest": {
+          "name": "Loudest here",
+          "effect": "The most this page will do. A real alarm is much louder."
+        }
+      }
+    },
+    "surprise": {
+      "label": "Surprise",
+      "levels": {
+        "you-start": {
+          "name": "You start it",
+          "effect": "The alarm starts when you press Start."
+        },
+        "countdown": {
+          "name": "10 second countdown",
+          "effect": "You see the seconds count down."
+        },
+        "half-minute": {
+          "name": "Within 30 seconds",
+          "effect": "Some time in the next 30 seconds."
+        },
+        "two-minutes": {
+          "name": "Within 2 minutes",
+          "effect": "Some time in the next 2 minutes."
+        },
+        "five-minutes": {
+          "name": "Within 5 minutes",
+          "effect": "Some time in the next 5 minutes. No clock."
+        }
+      }
+    },
+    "crowd": {
+      "label": "Crowd",
+      "levels": {
+        "two": {
+          "name": "Just you and your teacher",
+          "effect": "Nobody else is in the hallway."
+        },
+        "few": {
+          "name": "A few classmates",
+          "effect": "4 other students."
+        },
+        "class": {
+          "name": "Your whole class",
+          "effect": "12 other students."
+        },
+        "two-classes": {
+          "name": "Two classes",
+          "effect": "24 other students."
+        },
+        "full": {
+          "name": "A full hallway",
+          "effect": "40 other students."
+        }
+      }
+    },
+    "down": "Turn {dial} down",
+    "up": "Turn {dial} up"
   },
   "plan": {
     "title": "My drill plan",
@@ -47,7 +127,6 @@
     "alerts": "Other alerts, like a lockdown, mean other things. Ask your teacher."
   },
   "building": {
-    "home": "The drill will start on this page. We are still building it.",
     "page": "We are still building this page."
   },
   "dev": {
@@ -65,5 +144,43 @@
     "title": "This page does not exist",
     "lead": "The link may be old, or the address has a typo.",
     "home": "Go to the home page"
+  },
+  "alarm": {
+    "label": "Alarm sound",
+    "choices": {
+      "not-sure": "Not sure (three beeps)",
+      "three-beeps": "Three beeps",
+      "bell": "Bell",
+      "long-horn": "Long horn",
+      "slow-whoop": "Slow whoop",
+      "voice": "Voice"
+    }
+  },
+  "check": {
+    "title": "Check your volume first",
+    "steps": {
+      "down": "Turn your volume all the way down.",
+      "play": "Press Play. You will not hear anything yet.",
+      "up": "Turn the volume up slowly. Stop as soon as you hear a soft tone. It is not an alarm."
+    },
+    "play": "Play the soft tone",
+    "stopTone": "Stop the tone",
+    "done": "Done, start the drill",
+    "soundOff": "Start with sound off",
+    "back": "Back to the dials",
+    "notes": {
+      "cant": "This page can't tell how loud your device is. This step keeps the alarm quiet for you.",
+      "nothing": "Still nothing when your volume is nearly all the way up? Turn it back down and start with sound off.",
+      "iphone": "On an iPhone, silent mode turns this sound off too. Every step works without sound.",
+      "ear": "At school, keep one ear free so you can hear a real alarm."
+    },
+    "again": "Check my volume again",
+    "againNote": "Do this if you plug in or take off headphones.",
+    "againDone": "Okay. You will check it when you press Start.",
+    "problem": "Sound isn't available here. Every step works without sound."
+  },
+  "drill": {
+    "interim": "The drill has started. The steps are coming in the next version of this page.",
+    "stop": "Stop"
   }
 }

@@ -1,3 +1,34 @@
 {
-  "dials": [{ "id": "sound" }, { "id": "surprise" }, { "id": "crowd" }]
+  "dials": [
+    {
+      "id": "sound",
+      "levels": [
+        { "id": "off", "capDb": null },
+        { "id": "whisper", "capDb": -46 },
+        { "id": "quiet", "capDb": -36 },
+        { "id": "medium", "capDb": -26 },
+        { "id": "loudest", "capDb": -16 }
+      ]
+    },
+    {
+      "id": "surprise",
+      "levels": [
+        { "id": "you-start", "windowS": [0, 0], "fadeInS": 2 },
+        { "id": "countdown", "windowS": [10, 10], "fadeInS": 2 },
+        { "id": "half-minute", "windowS": [3, 30], "fadeInS": 1 },
+        { "id": "two-minutes", "windowS": [5, 120], "fadeInS": 0.25 },
+        { "id": "five-minutes", "windowS": [5, 300], "fadeInS": 0.03 }
+      ]
+    },
+    {
+      "id": "crowd",
+      "levels": [
+        { "id": "two", "people": 0, "murmur": 0 },
+        { "id": "few", "people": 4, "murmur": 0.25 },
+        { "id": "class", "people": 12, "murmur": 0.5 },
+        { "id": "two-classes", "people": 24, "murmur": 0.75 },
+        { "id": "full", "people": 40, "murmur": 1 }
+      ]
+    }
+  ]
 }

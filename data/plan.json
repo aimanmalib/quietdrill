@@ -1,0 +1,23 @@
+{
+  "plan": {
+    "nameMax": 30,
+    "helps": ["ear-muffs", "cover-ears", "walk-with", "first", "last", "leave-early", "hold", "how-long", "quiet-place"],
+    "helpsOtherMax": 80,
+    "tell": ["day-before", "that-morning", "five-minutes", "rather-not"],
+    "walkWithMax": 40,
+    "meetAtMax": 40,
+    "signals": ["raise-hand", "show-page", "tap-arm"],
+    "signalOtherMax": 60,
+    "before": ["walk-route", "see-alarm", "ask-flash", "ask-elsewhere"]
+  },
+  "setup": {
+    "version": 1,
+    "linkMax": 1200,
+    "qrMax": 600,
+    "meetAtMax": 40,
+    "leaderMax": 30,
+    "minutes": [5, 10, 15, 20],
+    "times": ["morning", "afternoon"],
+    "noteMax": 140
+  }
+}

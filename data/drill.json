@@ -1,0 +1,22 @@
+{
+  "steps": [
+    { "id": "alarm", "scene": "classroom" },
+    { "id": "leave-work", "scene": "classroom" },
+    { "id": "leave-things", "scene": "classroom" },
+    { "id": "line-up", "scene": "door" },
+    { "id": "walk-out", "scene": "hallway" },
+    { "id": "meeting-place", "scene": "outside", "sound": "lower" },
+    { "id": "names", "scene": "outside", "sound": "off" },
+    { "id": "go-back", "scene": "outside", "sound": "off" }
+  ],
+  "resume": { "minWaitS": 3, "fadeInS": 2 },
+  "sound": {
+    "mix": { "alarm": 0.7, "murmur": 0.3 },
+    "rampS": 0.12,
+    "settleS": 0.15,
+    "shortestRampS": 0.02,
+    "checkToneLevel": 1,
+    "previewLevel": 2,
+    "startTimeoutS": 1
+  }
+}

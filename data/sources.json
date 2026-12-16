@@ -1,0 +1,151 @@
+{
+  "sources": [
+    {
+      "id": "nj-drills",
+      "name": "New Jersey Department of Education",
+      "url": "https://www.nj.gov/education/security/drill",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "New Jersey law asks every school for at least one fire drill and one security drill each month.",
+        "ms": "Undang-undang New Jersey meminta setiap sekolah mengadakan sekurang-kurangnya satu latihan kebakaran dan satu latihan keselamatan setiap bulan."
+      }
+    },
+    {
+      "id": "shaw-2025",
+      "name": "Shaw et al., 2025",
+      "url": "https://doi.org/10.15585/mmwr.ss7402a1",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "About 1 in 31 children aged 8 in the US network was identified with autism in 2022 (32.2 per 1,000, 16 sites).",
+        "ms": "Kira-kira 1 daripada 31 kanak-kanak berumur 8 tahun dalam rangkaian pemantauan AS dikenal pasti autistik pada 2022 (32.2 bagi setiap 1,000, 16 lokasi)."
+      }
+    },
+    {
+      "id": "williams-2021",
+      "name": "Williams et al., 2021",
+      "url": "https://doi.org/10.1097/AUD.0000000000001005",
+      "read": "2026-12-16",
+      "dials": [
+        "sound"
+      ],
+      "supports": {
+        "en": "About 41% of autistic people have hyperacusis at any given time, going by interviews and questionnaires (95% CrI 37.23 to 45.84). Observation studies give a lower figure, 27.3%.",
+        "ms": "Kira-kira 41% orang autistik mengalami hiperakusis pada satu-satu masa, berdasarkan temu bual dan soal selidik (95% CrI 37.23 hingga 45.84). Kajian pemerhatian memberi angka lebih rendah, 27.3%."
+      }
+    },
+    {
+      "id": "scheerer-2022",
+      "name": "Scheerer et al., 2022",
+      "url": "https://doi.org/10.1007/s10803-021-05282-4",
+      "read": "2026-12-16",
+      "dials": [
+        "sound",
+        "surprise"
+      ],
+      "supports": {
+        "en": "Parents of 88 autistic children and young adults most often named loud, sudden and high-pitched sounds as distressing. Warning the child beforehand was among the most used strategies.",
+        "ms": "Ibu bapa kepada 88 kanak-kanak dan dewasa muda autistik paling kerap menamakan bunyi kuat, mengejut dan nyaring sebagai mengganggu. Memberi amaran awal ialah antara cara yang paling banyak digunakan."
+      }
+    },
+    {
+      "id": "hoskins-2017",
+      "name": "Hoskins and Helmberger for the Fire Protection Research Foundation, 2017",
+      "url": "https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/research/documents/fire_alarms_at_risk_populations.pdf",
+      "read": "2026-12-16",
+      "dials": [
+        "surprise"
+      ],
+      "supports": {
+        "en": "In a small US opinion survey of parents and special-education staff, the main worries about fire alarms were the strobe, the sound, and not knowing when it would come, along with a lack of practice.",
+        "ms": "Dalam satu tinjauan pendapat kecil di AS terhadap ibu bapa dan kakitangan pendidikan khas, kebimbangan utama tentang penggera kebakaran ialah lampu kelip, bunyinya dan tidak tahu bila ia akan berbunyi, serta kurang latihan."
+      }
+    },
+    {
+      "id": "sprague",
+      "name": "Alex Sprague, writing for NeuroClastic",
+      "url": "https://neuroclastic.com/autism-fire-alarms-school-fire-drills/",
+      "read": "2026-12-16",
+      "dials": [
+        "surprise"
+      ],
+      "supports": {
+        "en": "“I was constantly on alert, trying to be prepared for the sound.”",
+        "ms": "“I was constantly on alert, trying to be prepared for the sound.” (Aku sentiasa berjaga-jaga, cuba bersedia untuk bunyi itu.)"
+      }
+    },
+    {
+      "id": "tip-social-stories",
+      "name": "Autism Parenting Magazine",
+      "url": "https://www.autismparentingmagazine.com/using-fire-drill-social-stories/",
+      "read": "2026-12-16",
+      "dials": [
+        "sound"
+      ],
+      "supports": {
+        "en": "A common tip for adults: record the alarm, play it at a lower volume, and raise it slowly.",
+        "ms": "Petua biasa untuk orang dewasa: rakam penggera, mainkan dengan perlahan, kemudian kuatkan sedikit demi sedikit."
+      }
+    },
+    {
+      "id": "tip-vizyplan",
+      "name": "VizyPlan",
+      "url": "https://vizyplan.com/blog/fire-drills-autistic-students-teachers",
+      "read": "2026-12-16",
+      "dials": [
+        "sound"
+      ],
+      "supports": {
+        "en": "A common tip for adults: record the alarm, play it at a lower volume, and raise it slowly.",
+        "ms": "Petua biasa untuk orang dewasa: rakam penggera, mainkan dengan perlahan, kemudian kuatkan sedikit demi sedikit."
+      }
+    },
+    {
+      "id": "garcia-2016",
+      "name": "Garcia et al., 2016",
+      "url": "https://doi.org/10.1002/jaba.331",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "In one small study, step-by-step practice in person taught young autistic children to leave when an alarm sounds. The skill carried over to new places and held at a five-week check.",
+        "ms": "Dalam satu kajian kecil, latihan langkah demi langkah secara bersemuka mengajar kanak-kanak autistik keluar apabila penggera berbunyi. Kemahiran itu terbawa ke tempat baharu dan kekal semasa semakan lima minggu kemudian."
+      }
+    },
+    {
+      "id": "johnston-2022",
+      "name": "Johnston et al., 2022",
+      "url": "https://doi.org/10.3390/ijerph191912474",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "20 autistic participants who found sounds hard to bear reported less negative emotion over several sessions of controlled sound in a VR game.",
+        "ms": "20 peserta autistik yang sukar menahan bunyi melaporkan emosi negatif yang berkurang selepas beberapa sesi bunyi terkawal dalam permainan VR."
+      }
+    },
+    {
+      "id": "vega-2026",
+      "name": "Vega and Vega, 2026",
+      "url": "https://doi.org/10.1159/000552498",
+      "read": "2026-12-16",
+      "dials": [
+        "surprise"
+      ],
+      "supports": {
+        "en": "How bearable a sound is changes with predictability, mood and tiredness (8 autistic adults).",
+        "ms": "Sejauh mana sesuatu bunyi boleh ditahan berubah mengikut kebolehjangkaan, perasaan dan keletihan (8 orang dewasa autistik)."
+      }
+    },
+    {
+      "id": "osha-alarms",
+      "name": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/etools/evacuation-plans-procedures/emergency-standards/employee-alarms",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "Three-pulse pattern: 0.5 s on, 0.5 s off, three times, then 1.5 s off. Bells are common in schools.",
+        "ms": "Corak tiga denyut: 0.5 s berbunyi, 0.5 s senyap, tiga kali, kemudian 1.5 s senyap. Loceng biasa digunakan di sekolah."
+      }
+    }
+  ]
+}

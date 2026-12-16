@@ -1,0 +1,19 @@
+{
+  "default": "not-sure",
+  "choices": [
+    { "id": "not-sure", "plays": "three-beeps" },
+    { "id": "three-beeps", "plays": "three-beeps" },
+    { "id": "bell", "plays": "bell" },
+    { "id": "long-horn", "plays": "long-horn" },
+    { "id": "slow-whoop", "plays": "slow-whoop" },
+    { "id": "voice", "plays": "voice" }
+  ],
+  "sounds": {
+    "three-beeps": { "trimDb": -9.1 },
+    "bell": { "trimDb": -3.4 },
+    "long-horn": { "trimDb": 0 },
+    "slow-whoop": { "trimDb": -8.9 },
+    "voice": { "trimDb": -0.9, "file": "/audio/practice-voice.mp3" }
+  },
+  "checkTone": { "trimDb": -7.7 }
+}

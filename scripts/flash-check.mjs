@@ -75,7 +75,7 @@ function bounds(marked, columns, cell) {
 /**
  * Feed frames in order: `add({ at, rgb })`, `at` in seconds, `rgb` = columns x rows x 3 bytes, one cell per `cell` CSS px.
  * `result()` = frames seen, flashes found, and the largest area (as a share of the limit) that ever
- * changed there and back together. A flash = { at: seconds since the first frame, box: where, share: of the limit }.
+ * changed there and back together, with when and where that was. A flash = { at: seconds since the first frame, box: where, share: of the limit }.
  */
 export function flashDetector({ columns, rows, cell }, rules = RULES) {
   const cells = columns * rows;
@@ -88,7 +88,7 @@ export function flashDetector({ columns, rows, cell }, rules = RULES) {
   const limit = (rules.field.width * rules.field.height * rules.field.share) / cell ** 2;
   const size = [Math.ceil(rules.field.width / cell), Math.ceil(rules.field.height / cell)];
   const flashes = [];
-  let frames = 0, most = 0, quietUntil = -Infinity, last = 0, began = null;
+  let frames = 0, most = 0, busiest = null, quietUntil = -Infinity, last = 0, began = null;
   return {
     add({ at, rgb }) {
       began ??= at;
@@ -108,12 +108,15 @@ export function flashDetector({ columns, rows, cell }, rules = RULES) {
       if (!any) return;
       for (let i = 0; i < cells; i++) marked[i] = at - pairAt[i] <= rules.together ? 1 : 0;
       const area = densest(marked, columns, rows, ...size);
-      most = Math.max(most, area);
+      if (area > most) {
+        most = area;
+        busiest = { at: +(at - began).toFixed(2), box: bounds(marked, columns, cell) };
+      }
       if (area >= limit && at > quietUntil) {
         flashes.push({ at: +(at - began).toFixed(2), box: bounds(marked, columns, cell), share: +(area / limit).toFixed(2) });
         quietUntil = at + rules.seconds;
       }
     },
-    result: () => ({ frames, seconds: began === null ? 0 : +(last - began).toFixed(1), flashes, largestShareOfLimit: +(most / limit).toFixed(2) }),
+    result: () => ({ frames, seconds: began === null ? 0 : +(last - began).toFixed(1), flashes, largestShareOfLimit: +(most / limit).toFixed(2), busiest }),
   };
 }

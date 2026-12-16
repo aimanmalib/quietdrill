@@ -20,7 +20,7 @@ const OTHER_STATES = [
       await page.getByTestId("plan-form").locator("input[type=radio]").first().check();
     },
   },
-  { name: "/teacher", go: async (page: Page) => void (await page.goto("/teacher")) },
+  { name: "/teacher", go: async (page: Page, m: typeof en) => { await page.goto("/teacher"); await expect(page.getByRole("button", { name: m.teacher.copy, exact: true })).toBeEnabled(); } },
   { name: "/teacher, with a link", go: async (page: Page) => { await page.goto("/teacher"); await page.getByTestId("setup-meet-at").fill("The big oak"); await expect(page.getByTestId("qr")).toBeVisible(); } },
   { name: "/about", go: async (page: Page) => void (await page.goto("/about")) },
   {
@@ -31,7 +31,15 @@ const OTHER_STATES = [
       await expect(page.getByTestId("display-panel")).toBeVisible();
     },
   },
-  { name: "page not found", go: async (page: Page) => void (await page.goto("/no-such-page")) },
+  {
+    name: "page not found",
+    go: async (page: Page, m: typeof en) => {
+      // WebKit does not always report "load" for a 404, so the page itself is asked.
+      await page.goto("/no-such-page", { waitUntil: "commit" });
+      await expect(page.getByRole("heading", { name: m.notFound.title })).toBeVisible();
+      await expect.poll(() => page.evaluate(() => document.readyState)).toBe("complete");
+    },
+  },
 ];
 
 const RUNS = (["light", "dim"] as const).flatMap((theme) => ([["en", en], ["ms", ms]] as const).map(([lang, m]) => ({ theme, lang, m })));
@@ -48,6 +56,8 @@ for (const { theme, lang, m } of RUNS) {
         await page.goto("about:blank");
         await state.go(page, m);
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        // A button that is still fading from disabled to enabled has no final color yet.
+        await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
         const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         for (const v of result.violations) violations.push(`${state.name}: ${v.id} on ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`);
         for (const r of result.incomplete) review[r.id] = (review[r.id] ?? 0) + r.nodes.length;

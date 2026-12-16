@@ -1,0 +1,85 @@
+{
+ "_nota": "Values of the film that change without touching code: length, the second each voice line starts, caption length, the whisper, and the {{key}} texts. The card, the colors and the places on the printed plan are written by video/facts.mjs.",
+ "tempoh": 88,
+ "sari": {
+  "maks_perkataan": 8,
+  "tanpa": []
+ },
+ "suara": [
+  {
+   "id": "loud",
+   "mula": 0.6
+  },
+  {
+   "id": "law",
+   "mula": 5.6
+  },
+  {
+   "id": "dials",
+   "mula": 14
+  },
+  {
+   "id": "steps",
+   "mula": 21.2
+  },
+  {
+   "id": "turn",
+   "mula": 31.2
+  },
+  {
+   "id": "plan",
+   "mula": 42.8
+  },
+  {
+   "id": "teacher",
+   "mula": 48.8
+  },
+  {
+   "id": "proof",
+   "mula": 57
+  },
+  {
+   "id": "end",
+   "mula": 70.3
+  }
+ ],
+ "whisper": {
+  "seconds": 2.6,
+  "peakDb": -34,
+  "fadeInS": 0.4
+ },
+ "teks": {
+  "name": "Quiet Drill",
+  "url": "quietdrill.aimanmalib.com",
+  "event": "Hack4Service: AcessHack",
+  "tagline": "Practice the fire drill before the fire drill.",
+  "notice": "This video has one very quiet alarm sound.",
+  "card_title": "What we measured",
+  "card_source": "Every number comes from docs/EVIDENCE.md in the repository.",
+  "whisper_at": "37.65",
+  "whisper_s": "2.6",
+  "card_1": "0 accessibility violations in 160 automated checks",
+  "card_1_note": "axe-core, WCAG 2.2 A and AA",
+  "card_2": "Lighthouse accessibility 100 on all four pages",
+  "card_3": "0 of 10,000 generated button sequences went above the chosen level",
+  "card_4": "5 alarm sounds within 0.12 dB(A) of each other",
+  "card_4_note": "Chromium, Firefox and WebKit",
+  "card_5": "The plan prints on exactly 1 page",
+  "c_background": "#F1F6F3",
+  "c_text": "#0E3B2E",
+  "c_soft": "#2B5545",
+  "c_accent": "#0B5F43",
+  "c_accentSoft": "#DCE9E2",
+  "c_control": "#567A6B",
+  "c_surface": "#FFFFFF",
+  "c_strip": "#F6D98B",
+  "walk_x": "51.74",
+  "walk_y": "59.72",
+  "walk_width": "44.78",
+  "walk_height": "7.67",
+  "go_x": "0.85",
+  "go_y": "89.51",
+  "go_width": "98.29",
+  "go_height": "9.34"
+ }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- SOURCE of the demo film; index.html is generated from it. Every screen in the window is the live site, recorded by
+     video/record.mjs at normal speed. Times (seconds) follow the voice; texts, colors and numbers come from filem.json. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("assets/atkinson.woff2") format("woff2"); font-weight: 200 800; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: {{c_background}}; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: {{c_background}}; color: {{c_text}}; font-family: "Atkinson Hyperlegible Next", sans-serif; }
+      /* The window: the site at 1280 x 720, shown 1.2 times as large. The captions have their own place below it. */
+      #window { position: absolute; left: 192px; top: 76px; width: 1536px; height: 864px; border-radius: 16px; overflow: hidden; background: {{c_background}}; box-shadow: 0 0 0 3px {{c_control}}; }
+      .shot { position: absolute; inset: 0; opacity: 0; }
+      .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+      .cam video { display: block; width: 1536px; height: 864px; }
+      .top { position: absolute; top: 18px; height: 42px; display: flex; align-items: center; font-size: 30px; font-weight: 600; line-height: 1; }
+      .top img { width: 40px; height: 40px; margin-right: 14px; }
+      #notice { position: absolute; left: 50%; top: 13px; transform: translateX(-50%); white-space: nowrap; background: {{c_strip}}; border-radius: 10px; padding: 9px 22px 11px; font-size: 30px; font-weight: 700; line-height: 1; }
+      .paper { position: absolute; background: {{c_surface}}; border-radius: 12px; box-shadow: 0 10px 40px rgb(14 59 46 / 0.28); transform-origin: 0 0; }
+      .paper img { display: block; width: 100%; }
+      .mark { position: absolute; border: 6px solid {{c_accent}}; border-radius: 12px; opacity: 0; }
+      .full { position: absolute; inset: 0; background: {{c_accentSoft}}; }
+      #phone { position: absolute; left: 1180px; top: 24px; width: 338px; height: 816px; border-radius: 42px; padding: 10px; background: {{c_text}}; box-shadow: 0 12px 44px rgb(14 59 46 / 0.35); }
+      #phone img { display: block; width: 318px; height: 796px; border-radius: 33px; object-fit: cover; object-position: top; }
+      #card { position: absolute; inset: 0; background: {{c_surface}}; padding: 62px 84px; }
+      #card h2 { font-size: 76px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+      #card li { list-style: none; font-size: 41px; font-weight: 600; line-height: 1.2; padding: 21px 0; border-top: 3px solid {{c_accentSoft}}; }
+      #card ul { margin-top: 36px; }
+      #card li span { display: block; font-size: 29px; font-weight: 400; color: {{c_soft}}; }
+      #card p { margin-top: 10px; font-size: 29px; color: {{c_soft}}; }
+      #close { position: absolute; inset: 0; background: {{c_background}}; opacity: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 90px; }
+      #close img { width: 190px; height: 190px; }
+      #close h1 { font-size: 150px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 34px; }
+      #close .line { font-size: 48px; font-weight: 600; margin-top: 30px; }
+      #close .url { font-size: 56px; font-weight: 700; color: {{c_accent}}; margin-top: 46px; }
+      #close .event { font-size: 40px; color: {{c_soft}}; margin-top: 26px; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font-size: 48px; font-weight: 700; line-height: 1.2; color: {{c_text}}; max-width: 1760px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      <div class="top" style="left:192px"><img src="assets/logo.svg" alt="" /><span>{{name}}</span></div>
+      <div id="site" class="top" style="right:192px">{{url}}</div>
+      <div id="notice">{{notice}}</div>
+
+      <div id="window">
+        <!-- 1. Everything at the top, then turned down to zero; the three dials one by one. -->
+        <div id="s-home" class="shot" style="opacity:1"><div class="cam"><video id="v-home" src="assets/home.mp4" data-start="0" data-duration="21.2" data-media-start="0" data-track-index="10" muted playsinline></video></div></div>
+        <div id="s-near-left" class="shot"><div class="cam near" style="transform:translate(0px,-242px) scale(1.28)"><video id="v-near-left" src="assets/home.mp4" data-start="13.4" data-duration="3.4" data-media-start="13.4" data-track-index="12" muted playsinline></video></div></div>
+        <div id="s-near-right" class="shot"><div class="cam near" style="transform:translate(-430px,-242px) scale(1.28)"><video id="v-near-right" src="assets/home.mp4" data-start="16.2" data-duration="3" data-media-start="16.2" data-track-index="13" muted playsinline></video></div></div>
+        <!-- 2. A silent drill, steps 1 to 5. -->
+        <div id="s-steps" class="shot"><div class="cam"><video id="v-steps" src="assets/steps.mp4" data-start="20.8" data-duration="10.4" data-media-start="0" data-track-index="11" muted playsinline></video></div></div>
+        <!-- 3. Crowd up, sound to Whisper, Stop. -->
+        <div id="s-turn" class="shot"><div class="cam"><video id="v-turn" src="assets/turn.mp4" data-start="30.8" data-duration="12" data-media-start="0" data-track-index="10" muted playsinline></video></div></div>
+        <!-- 4. The plan, then the printed page. -->
+        <div id="s-plan" class="shot"><div class="cam"><video id="v-plan" src="assets/plan.mp4" data-start="42.4" data-duration="6.4" data-media-start="0" data-track-index="11" muted playsinline></video></div>
+          <div id="print" class="full" style="opacity:0"><div class="paper" style="left:253px;top:51px;width:1030px"><img src="assets/sheet.png" alt="" /></div></div></div>
+        <!-- 5. The teacher's link and the student's phone that opened it. -->
+        <div id="s-teacher" class="shot"><div class="cam"><video id="v-teacher" src="assets/teacher.mp4" data-start="48.4" data-duration="8.4" data-media-start="0" data-track-index="10" muted playsinline></video></div>
+          <div id="phone"><img src="assets/phone.png" alt="" /></div></div>
+        <!-- 6. Keyboard only, large text, Dim, and what we measured. -->
+        <div id="s-keys" class="shot"><div class="cam"><video id="v-keys" src="assets/keys.mp4" data-start="56.4" data-duration="4.2" data-media-start="0" data-track-index="11" muted playsinline></video></div></div>
+        <div id="s-display" class="shot"><div class="cam"><video id="v-display" src="assets/display.mp4" data-start="60.0" data-duration="5.4" data-media-start="0" data-track-index="10" muted playsinline></video></div></div>
+        <div id="s-card" class="shot"><div id="card"><h2>{{card_title}}</h2>
+          <ul><li>{{card_1}}<span>{{card_1_note}}</span></li><li>{{card_2}}</li><li>{{card_3}}</li><li>{{card_4}}<span>{{card_4_note}}</span></li><li>{{card_5}}</li></ul>
+          <p>{{card_source}}</p></div></div>
+        <!-- 7. The last steps outside, then the two lines of the printed plan. -->
+        <div id="s-outside" class="shot"><div class="cam"><video id="v-outside" src="assets/outside.mp4" data-start="69.9" data-duration="4.8" data-media-start="0" data-track-index="11" muted playsinline></video></div></div>
+        <div id="s-sheet" class="shot"><div class="full"><div class="paper" style="left:253px;top:51px;width:1030px"><img src="assets/sheet.png" alt="" /></div></div></div>
+        <div id="s-walk" class="shot"><div class="full"><div class="paper" style="left:253px;top:51px;width:1030px;transform:translate(-668px,-369px) scale(1.55)"><img src="assets/sheet.png" alt="" />
+          <div id="m-walk" class="mark" style="left:calc({{walk_x}}% - 14px);top:calc({{walk_y}}% - 8px);width:calc({{walk_width}}% + 28px);height:calc({{walk_height}}% + 16px)"></div></div></div></div>
+        <div id="s-go" class="shot"><div class="full"><div class="paper" style="left:253px;top:51px;width:1030px;transform:translate(-185px,-300px) scale(1.36)"><img src="assets/sheet.png" alt="" />
+          <div id="m-go" class="mark" style="left:{{go_x}}%;top:{{go_y}}%;width:{{go_width}}%;height:{{go_height}}%"></div></div></div></div>
+      </div>
+
+      <div id="close"><img src="assets/logo.svg" alt="" /><h1>{{name}}</h1><div class="line">{{tagline}}</div><div class="url">{{url}}</div><div class="event">{{event}}</div></div>
+
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <audio id="whisper" class="clip" src="assets/whisper.wav" data-start="{{whisper_at}}" data-duration="{{whisper_s}}" data-volume="1" data-track-index="21"></audio>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // One calm crossfade between shots, and no camera moves: text that slides past goes light and dark again within a
+      // second, which is a flash by the rule this site tests itself with (video/flash.mjs). Fades are over 1 s apart.
+      const show = (id, at) => tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, at);
+      const hide = (id, at) => tl.to(id, { opacity: 0, duration: 0.4, ease: "none" }, at);
+      [["#s-steps", 20.8], ["#s-turn", 30.8], ["#s-plan", 42.4], ["#s-teacher", 48.4], ["#s-keys", 56.4], ["#s-display", 60.0], ["#s-card", 64.9], ["#s-outside", 69.9], ["#s-sheet", 74.2], ["#s-walk", 75.8], ["#s-go", 80.5], ["#close", 84.2]].forEach(([id, at], i, all) => {
+        show(id, at);
+        tl.set(i ? all[i - 1][0] : "#s-home", { opacity: 0 }, at + 0.4);
+      });
+      hide("#notice", 6.0);
+      // Closer to the dials: Sound and Surprise, then Surprise and Crowd, then the whole page again.
+      show("#s-near-left", 13.4);
+      show("#s-near-right", 16.2);
+      tl.set("#s-near-left", { opacity: 0 }, 16.6);
+      hide("#s-near-right", 18.6);
+      show("#print", 44.4);
+      show("#phone", 52.7);
+      // The printed plan: the line the voice reads, then the line at the bottom.
+      tl.to("#m-walk", { opacity: 1, duration: 0.3 }, 77.0);
+      tl.to("#m-go", { opacity: 1, duration: 0.3 }, 81.7);
+      document.querySelectorAll(".cap").forEach((c) => {
+        const s = c.firstElementChild, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "none" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

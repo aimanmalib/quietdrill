@@ -3,6 +3,11 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v0.9.2, 2026-12-16
+
+- `node scripts/evidence.mjs --check` no longer calls the evidence old when only a document or a picture changed. The
+  twelve promises are measured again on this version. The site itself is the same as v0.9.1.
+
 ## v0.9.1, 2026-12-16
 
 - The share card and the repository card show the real scene with every dial at zero.

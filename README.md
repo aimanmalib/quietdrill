@@ -167,7 +167,8 @@ npm run e2e                     # browser tests against the build, Chromium and 
 ```
 
 `bash scripts/gerbang-ujian.sh` runs all of it, with the type check and the build, and fails if no test ran.
-`node scripts/evidence.mjs --check` tells you whether [docs/EVIDENCE.md](docs/EVIDENCE.md) still describes the code.
+`node scripts/evidence.mjs --check` tells you whether [docs/EVIDENCE.md](docs/EVIDENCE.md) still describes the code
+(documents, pictures and the video may change after it was measured).
 
 [docs/EVIDENCE.md](docs/EVIDENCE.md) has twelve promises (H1 to H12), each with its goal and the measured result.
 [docs/SCREEN-READER.md](docs/SCREEN-READER.md) is the full transcript of a simulated screen reader going through a drill.

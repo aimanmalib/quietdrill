@@ -1,7 +1,7 @@
 // Writes docs/EVIDENCE.md and docs/SCREEN-READER.md from what the tests printed. No number is typed by hand.
 //   node scripts/evidence.mjs gate.log live.log …  read finished runs
 //   node scripts/evidence.mjs                     run the test gate and the live checks now, then write
-//   node scripts/evidence.mjs --check             is the evidence still about this code? (only docs/ may have changed)
+//   node scripts/evidence.mjs --check             is the evidence still about this code? (only NOT_MEASURED may have changed)
 // Ends with an error, and writes nothing, when a result is missing, misses its goal, or belongs to another commit.
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -17,9 +17,14 @@ const fail = (message) => {
   process.exit(1);
 };
 
+// What cannot change a measured number: the documents, and the pictures and the video made from the live site.
+// Anything else that changes makes the evidence old.
+const NOT_MEASURED = ["docs", "*.md", "brand", "video", ".github", ".pagar", "scripts/capture.mjs"];
+
 if (process.argv[2] === "--check") {
   const measured = readFileSync(EVIDENCE, "utf8").match(/commit `([0-9a-f]{40})`/)?.[1] ?? fail("no commit in docs/EVIDENCE.md");
-  const changed = git("diff", "--name-only", measured, "HEAD", "--", ".", ":!docs", ":!README*.md");
+  const changed = git("diff", "--name-only", measured, "HEAD", "--", ".",
+    ...NOT_MEASURED.map((path) => `:(glob,exclude)${path}`), ...NOT_MEASURED.map((path) => `:(glob,exclude)${path}/**`));
   if (changed) fail(`measured at ${measured}, but the code has changed since:\n${changed}`);
   console.log(`evidence: still about this code (measured at ${measured})`);
   process.exit(0);
@@ -139,7 +144,7 @@ Written by \`scripts/evidence.mjs\` from the output of the tests and the live ch
 
 - Measured at commit \`${head}\`, live as ${live[2]} on ${new Date().toISOString().slice(0, 10)} (UTC).
 - ${count("unit")} unit tests and ${count("browser")} browser tests passed, none skipped.
-- \`node scripts/evidence.mjs --check\` fails as soon as anything but the documents has changed since that commit.
+- \`node scripts/evidence.mjs --check\` fails as soon as the code has changed since that commit. Documents, pictures and the video may change.
 
 ## Results
 

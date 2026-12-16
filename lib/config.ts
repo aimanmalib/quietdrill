@@ -11,8 +11,6 @@ export const config = kit as {
   event: string;
   defaultLocale: string;
   locales: string[];
-  theme: "light" | "dark";
-  accent: string;
   radius: number;
 };
 

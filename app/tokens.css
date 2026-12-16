@@ -13,25 +13,35 @@
   --content-max: 80rem;
   --touch-min: 2.75rem; /* WCAG 2.5.5 target size */
   --radius: 0.875rem;
-  --background: #F1F6F3;
-  --foreground: #0E3B2E;
-  --primary: #0B5F43;
-  --primary-foreground: #F1F6F3; /* 7.0:1 */
-  --accent: #DCE9E2;
   --accent-foreground: var(--foreground);
-  --border: #DCE9E2;
-  --input: #567A6B;
   --ring: var(--foreground);
-  --card: var(--background);
+  --card: var(--surface);
   --card-foreground: var(--foreground);
-  --popover: var(--background);
+  --popover: var(--surface);
   --popover-foreground: var(--foreground);
   --secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));
   --secondary-foreground: var(--foreground);
   --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));
-  --muted-foreground: #2B5545; /* 7.7:1 */
   --strip: #F6D98B;
   --strip-foreground: #0E3B2E;
   --destructive: var(--primary);
-  color-scheme: light;
+  --background: var(--in-light, #F1F6F3) var(--in-dim, #0F1F1A);
+  --foreground: var(--in-light, #0E3B2E) var(--in-dim, #E6F2EC);
+  --surface: var(--in-light, #FFFFFF) var(--in-dim, #162B24);
+  --wall: var(--in-light, #E7F0EB) var(--in-dim, #1A332B);
+  --floor: var(--in-light, #DCE9E2) var(--in-dim, #1D3A31);
+  --crowd: var(--in-light, #5F8474) var(--in-dim, #7FA494);
+  --alarm: var(--in-light, #A8483B) var(--in-dim, #E08A7B);
+  --stop: var(--in-light, #8C3327) var(--in-dim, #F2B8AC);
+  --stop-foreground: var(--in-light, #FFFFFF) var(--in-dim, #0F1F1A);
+  --primary: var(--in-light, #0B5F43) var(--in-dim, #7FD1AE);
+  --primary-foreground: var(--in-light, #FFFFFF) var(--in-dim, #0F1F1A);
+  --accent: var(--in-light, #DCE9E2) var(--in-dim, #1D3A31);
+  --border: var(--in-light, #DCE9E2) var(--in-dim, #1D3A31);
+  --input: var(--in-light, #567A6B) var(--in-dim, #6F9A88);
+  --muted-foreground: var(--in-light, #2B5545) var(--in-dim, #B9D3C7);
 }
+:root { --in-light: initial; --in-dim: ; color-scheme: light; }
+/* The device chooses the theme until <html data-theme> does. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --in-light: ; --in-dim: initial; color-scheme: dark; } }
+:root[data-theme="dim"] { --in-light: ; --in-dim: initial; color-scheme: dark; }

@@ -31,6 +31,13 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+  --color-surface: var(--surface);
+  --color-wall: var(--wall);
+  --color-floor: var(--floor);
+  --color-crowd: var(--crowd);
+  --color-alarm: var(--alarm);
+  --color-stop: var(--stop);
+  --color-stop-foreground: var(--stop-foreground);
   --color-strip: var(--strip);
   --color-strip-foreground: var(--strip-foreground);
 

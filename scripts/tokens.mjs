@@ -1,7 +1,7 @@
-// Generates app/tokens.css (and the favicon app/icon.svg) from design/tokens.json (colors, type, space) + kit.config.json (name, corner radius, theme).
+// Generates app/tokens.css (and the favicon app/icon.svg) from design/tokens.json (colors, type, space) + kit.config.json (corner radius).
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
-// Code reads tokens; code does not store values. One theme is emitted (kit.config.json "theme").
+// Code reads tokens; code does not store values. Two themes: Light and Dim. The device decides, unless <html data-theme="light|dim"> is set.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -13,7 +13,7 @@ const iconOut = join(root, "app", "icon.svg");
 
 const VIEW_MIN = 390; // iPhone 13 CSS width: phone sizes apply at and below this
 const VIEW_MAX = 1440; // desktop sizes apply at and above this
-const BODY_CONTRAST_MIN = 4.5; // WCAG AA, body text
+const TEXT_CONTRAST_MIN = 7; // our own floor for text in both themes: WCAG AAA, body text
 const LARGE_CONTRAST_MIN = 3; // WCAG AA, large text and UI parts
 
 const lum = (hex) => {
@@ -34,22 +34,60 @@ const fluid = (a, b) => {
 };
 const fonts = (list) => list.map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ");
 
-export function build(tokens, config) {
-  const theme = config.theme === "dark" ? "dark" : "light";
-  const c = tokens.color[theme];
-  const accent = config.accent || c.accent;
-  const strip = tokens.color.strip;
-  const onAccent = [c.text, c.background].sort((x, y) => contrast(y, accent) - contrast(x, accent))[0];
-  const checks = [
-    ["text on background", contrast(c.text, c.background), BODY_CONTRAST_MIN],
-    ["second text on background", contrast(c.soft, c.background), BODY_CONTRAST_MIN],
-    ["text on accent", contrast(onAccent, accent), BODY_CONTRAST_MIN],
-    ["text on the practice strip", contrast(strip.text, strip.background), BODY_CONTRAST_MIN],
-    ["accent on background (large text, UI)", contrast(accent, c.background), LARGE_CONTRAST_MIN],
-    ["control line on background", contrast(c.control, c.background), LARGE_CONTRAST_MIN],
+/** The most readable text color for a filled button. */
+const textOn = (c, fill) => [c.surface, c.background, c.text].sort((x, y) => contrast(y, fill) - contrast(x, fill))[0];
+
+function checksFor(theme, c, strip) {
+  const grounds = { page: c.background, surface: c.surface };
+  const scene = { ...grounds, wall: c.wall, floor: c.floor };
+  const on = (name, color, behind, min) => Object.entries(behind).map(([ground, bg]) => [`${theme}: ${name} on ${ground}`, contrast(color, bg), min]);
+  return [
+    ...on("text", c.text, grounds, TEXT_CONTRAST_MIN),
+    ...on("second text", c.soft, grounds, TEXT_CONTRAST_MIN),
+    ...on("control line", c.control, grounds, LARGE_CONTRAST_MIN),
+    ...on("accent (also the student)", c.accent, scene, LARGE_CONTRAST_MIN),
+    ...on("crowd", c.crowd, scene, LARGE_CONTRAST_MIN),
+    ...on("alarm box", c.alarm, scene, LARGE_CONTRAST_MIN),
+    [`${theme}: text on accent`, contrast(textOn(c, c.accent), c.accent), TEXT_CONTRAST_MIN],
+    [`${theme}: text on Stop`, contrast(textOn(c, c.stop), c.stop), TEXT_CONTRAST_MIN],
+    [`${theme}: text on the practice strip`, contrast(strip.text, strip.background), TEXT_CONTRAST_MIN],
   ];
+}
+
+/** The CSS variables that change with the theme: [name, color of a theme]. */
+const THEMED = [
+  ["background", (c) => c.background],
+  ["foreground", (c) => c.text],
+  ["surface", (c) => c.surface],
+  ["wall", (c) => c.wall],
+  ["floor", (c) => c.floor],
+  ["crowd", (c) => c.crowd],
+  ["alarm", (c) => c.alarm],
+  ["stop", (c) => c.stop],
+  ["stop-foreground", (c) => textOn(c, c.stop)],
+  ["primary", (c) => c.accent],
+  ["primary-foreground", (c) => textOn(c, c.accent)],
+  ["accent", (c) => c.accentSoft],
+  ["border", (c) => c.border],
+  ["input", (c) => c.control],
+  ["muted-foreground", (c) => c.soft],
+];
+
+/**
+ * Each color is written once, with both values: `var(--in-light, A) var(--in-dim, B)`. A switch set to `initial` uses its
+ * value; an empty switch leaves nothing. Works in every browser that has CSS variables, which light-dark() does not.
+ */
+const SWITCH = {
+  light: ["--in-light: initial;", "--in-dim: ;", "color-scheme: light;"],
+  dim: ["--in-light: ;", "--in-dim: initial;", "color-scheme: dark;"],
+};
+
+export function build(tokens, config) {
+  const { light, dim, strip } = tokens.color;
+  const checks = [...checksFor("light", light, strip), ...checksFor("dim", dim, strip)];
   const failed = checks.filter(([, v, min]) => v < min);
   if (failed.length) throw new Error("contrast below floor: " + failed.map(([n, v, m]) => `${n} ${v.toFixed(2)} < ${m}`).join("; "));
+  const accent = light.accent;
 
   const p = tokens.size.phone, d = tokens.size.desktop;
   const geo = (a, b) => Math.sqrt(a * b); // sizes between two measured steps are derived, never picked
@@ -69,38 +107,34 @@ export function build(tokens, config) {
     `  --content-max: ${rem(tokens.space.contentMax)};`,
     `  --touch-min: ${rem(44)}; /* WCAG 2.5.5 target size */`,
     `  --radius: ${rem(config.radius)};`,
-    `  --background: ${c.background};`,
-    `  --foreground: ${c.text};`,
-    `  --primary: ${accent};`,
-    `  --primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
-    `  --accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
     "  --accent-foreground: var(--foreground);",
-    `  --border: ${c.border};`,
-    `  --input: ${c.control};`,
     "  --ring: var(--foreground);",
-    "  --card: var(--background);",
+    "  --card: var(--surface);",
     "  --card-foreground: var(--foreground);",
-    "  --popover: var(--background);",
+    "  --popover: var(--surface);",
     "  --popover-foreground: var(--foreground);",
     "  --secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));",
     "  --secondary-foreground: var(--foreground);",
     "  --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));",
-    `  --muted-foreground: ${c.soft}; /* ${contrast(c.soft, c.background).toFixed(1)}:1 */`,
     `  --strip: ${strip.background};`,
     `  --strip-foreground: ${strip.text};`,
     "  --destructive: var(--primary);",
-    `  color-scheme: ${theme};`,
+    ...THEMED.map(([name, color]) => `  --${name}: var(--in-light, ${color(light)}) var(--in-dim, ${color(dim)});`),
     "}",
+    `:root { ${SWITCH.light.join(" ")} }`,
+    "/* The device chooses the theme until <html data-theme> does. */",
+    `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${SWITCH.dim.join(" ")} } }`,
+    `:root[data-theme="dim"] { ${SWITCH.dim.join(" ")} }`,
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values.
   // The mark: a doorway whose arch is a dial, its knob resting at zero, and a person walking out through it.
   const icon = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">',
     `<rect width="32" height="32" rx="7" fill="${accent}"/>`,
-    `<path d="M6 27V16a10 10 0 0 1 20 0v11" fill="none" stroke="${c.background}" stroke-width="2.4" stroke-linecap="round"/>`,
+    `<path d="M6 27V16a10 10 0 0 1 20 0v11" fill="none" stroke="${light.background}" stroke-width="2.4" stroke-linecap="round"/>`,
     `<circle cx="6" cy="16" r="3.2" fill="${strip.background}"/>`,
-    `<circle cx="16.6" cy="12" r="2.5" fill="${c.background}"/>`,
-    `<path d="M16.4 16.4 15.8 21.2 19 26.6M15.8 21.2 12.4 26.6M12.6 20.2l3.6-3.6 3.8 3.4" fill="none" stroke="${c.background}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<circle cx="16.6" cy="12" r="2.5" fill="${light.background}"/>`,
+    `<path d="M16.4 16.4 15.8 21.2 19 26.6M15.8 21.2 12.4 26.6M12.6 20.2l3.6-3.6 3.8 3.4" fill="none" stroke="${light.background}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
     "</svg>\n",
   ].join("");
   return { css: lines.join("\n") + "\n", icon, checks };

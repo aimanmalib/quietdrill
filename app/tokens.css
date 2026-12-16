@@ -24,6 +24,7 @@
   --dial-button: 3rem;
   --start-button: 3.25rem;
   --bar-h: 3.75rem;
+  --bar-gutter: min(1.25rem, 6vw);
   --line-max: 60ch;
   --qr: 20rem;
   --accent-foreground: var(--foreground);

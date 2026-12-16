@@ -122,7 +122,7 @@ export function DrillBar({ state, onNext, onStop }: { state: State; onNext: () =
   const last = state.step === drillData.steps.length;
   return (
     <div role="group" aria-label={t("drill.controls")} className="fixed inset-x-0 bottom-0 z-20 h-bar border-t-2 border-border bg-background" data-testid="drill-bar">
-      <div className="mx-auto flex h-full max-w-content items-center gap-2 px-[min(1.25rem,6vw)] sm:px-8">
+      <div className="mx-auto flex h-full max-w-content items-center gap-2 px-bar-gutter sm:px-8">
         {state.phase === "running" ? (
           <Button type="button" size="lg" className={barButton} onClick={onNext}>{t(last ? "drill.finish" : "drill.next")}</Button>
         ) : null}

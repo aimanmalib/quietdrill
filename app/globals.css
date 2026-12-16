@@ -72,6 +72,7 @@
   --spacing-dial: var(--dial-track);
   --spacing-start: var(--start-button);
   --spacing-bar: var(--bar-h);
+  --spacing-bar-gutter: var(--bar-gutter);
   --spacing-qr: var(--qr);
   --container-line: var(--line-max);
   --container-content: var(--content-max);

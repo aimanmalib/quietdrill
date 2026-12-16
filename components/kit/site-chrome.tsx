@@ -14,7 +14,7 @@ export async function PracticeStrip() {
   const { t } = await getT();
   return (
     <div className="bg-strip text-strip-foreground">
-      <p className="mx-auto max-w-content px-5 py-1.5 text-sm font-semibold sm:px-8" data-testid="practice-strip">
+      <p className="mx-auto max-w-content px-5 py-1 text-xs font-semibold sm:px-8 sm:text-sm" data-testid="practice-strip">
         {t("strip.text")}
       </p>
     </div>

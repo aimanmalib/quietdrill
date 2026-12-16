@@ -17,6 +17,7 @@
     "og": "node scripts/og.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "next": "16.4.6",

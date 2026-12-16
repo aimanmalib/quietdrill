@@ -7,7 +7,7 @@ Code and assets in this repository that we did not write. Our own starter kit is
 | Path | Source | License | Changes |
 |---|---|---|---|
 | `components/ui/button.tsx` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) @ `0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4`, added with `shadcn` CLI 4.23.1 (style `new-york`) | MIT, © 2023 shadcn (`components/ui/LICENSE-shadcn.md`) | Sizes raised to the 44 px touch floor; colors limited to tokens; dark-mode classes removed |
-| `public/fonts/figtree-latin.woff2` | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 (`public/fonts/OFL-Figtree.txt`) | Latin subset, variable weight |
+| `public/fonts/atkinson-hyperlegible-next-latin.woff2` | [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), copied from `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1 | SIL OFL 1.1 (`public/fonts/OFL-Atkinson-Hyperlegible-Next.txt`) | Latin subset, variable weight; replaces the starter's Figtree |
 
 ## Installed from npm (not copied)
 

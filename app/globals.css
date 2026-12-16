@@ -5,11 +5,11 @@
    No colour or size literals here or in components: tests/static.test.mjs fails the build if one appears. */
 
 @font-face {
-  font-family: Figtree;
+  font-family: "Atkinson Hyperlegible Next";
   font-style: normal;
-  font-weight: 300 900;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("/fonts/figtree-latin.woff2") format("woff2");
+  src: url("/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
 }
 @theme inline {
   --color-*: initial;
@@ -64,6 +64,13 @@
   --spacing: calc(var(--space-unit) / 2);
   --spacing-section: var(--space-section);
   --spacing-touch: var(--touch-min);
+  --spacing-scene-start: var(--scene-start);
+  --spacing-scene-wide: var(--scene-wide);
+  --spacing-scene-drill: var(--scene-drill);
+  --spacing-dial: var(--dial-track);
+  --spacing-start: var(--start-button);
+  --spacing-bar: var(--bar-h);
+  --container-line: var(--line-max);
   --container-content: var(--content-max);
   --container-prose: calc(var(--content-max) * 0.5);
   --container-form: calc(var(--content-max) * 0.375);
@@ -100,4 +107,72 @@
     outline: calc(var(--space-unit) / 4) solid var(--ring);
     outline-offset: calc(var(--space-unit) / 4);
   }
+}
+
+/* The start bar and the drill bar sit on top of the page bottom: keyboard focus must not hide under them. */
+html {
+  scroll-padding-bottom: calc(var(--start-button) + var(--space-unit) * 3);
+}
+
+/* A person who just arrived walks in from the left (DESIGN.md: motion only answers the student). */
+@keyframes qd-walk-in {
+  from {
+    transform: translateX(-400%);
+    opacity: 0;
+  }
+}
+.qd-walk-in {
+  transform-box: fill-box;
+  animation: qd-walk-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qd-walk-in {
+    animation: none;
+  }
+}
+:root[data-motion="off"] .qd-walk-in {
+  animation: none;
+}
+
+/* The dial track: a native range input, drawn with tokens. Its thumb is large enough to grab. */
+.qd-range {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  height: var(--dial-track);
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.qd-range::-webkit-slider-runnable-track {
+  height: calc(var(--space-unit) * 0.75);
+  border-radius: var(--radius);
+  background: var(--input);
+}
+.qd-range::-moz-range-track {
+  height: calc(var(--space-unit) * 0.75);
+  border-radius: var(--radius);
+  background: var(--input);
+}
+.qd-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: calc(var(--dial-track) * 0.58);
+  height: calc(var(--dial-track) * 0.58);
+  margin-top: calc((var(--space-unit) * 0.75 - var(--dial-track) * 0.58) / 2);
+  border-radius: 50%;
+  background: var(--primary);
+  border: calc(var(--space-unit) / 2) solid var(--surface);
+  box-shadow: 0 0 0 calc(var(--space-unit) / 4) var(--primary);
+}
+.qd-range::-moz-range-thumb {
+  width: calc(var(--dial-track) * 0.5);
+  height: calc(var(--dial-track) * 0.5);
+  border-radius: 50%;
+  background: var(--primary);
+  border: calc(var(--space-unit) / 2) solid var(--surface);
+  box-shadow: 0 0 0 calc(var(--space-unit) / 4) var(--primary);
+}
+.qd-range:focus-visible {
+  outline-offset: 0;
 }

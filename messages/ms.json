@@ -14,7 +14,8 @@
     "skip": "Terus ke kandungan",
     "plan": "Pelan saya",
     "teacher": "Untuk cikgu",
-    "about": "Tentang"
+    "about": "Tentang",
+    "display": "Paparan"
   },
   "home": {
     "title": "Cuba dahulu sebelum latihan kebakaran.",
@@ -206,10 +207,69 @@
     "privacyTitle": "Privasi",
     "privacy": "Apa yang kamu taip tidak dihantar kepada kami dan tidak disimpan. Tiada akaun, tiada penjejakan. Pautan sekolah hanya membawa apa yang cikgu taip, di dalam pautan itu sendiri. Satu kuki mengingati bahasa kamu, dan hanya jika kamu menukarnya. Tetapan paparan kekal pada peranti kamu.",
     "alertsTitle": "Latihan kebakaran sahaja",
-    "alerts": "Amaran lain, seperti lockdown, membawa maksud lain. Tanya cikgu kamu."
-  },
-  "building": {
-    "page": "Kami masih membina halaman ini."
+    "alerts": "Amaran lain, seperti lockdown, membawa maksud lain. Tanya cikgu kamu.",
+    "host": "Laman ini dihantar melalui Cloudflare. Seperti mana-mana hos web, ia nampak alamat IP kamu apabila kamu membuka halaman.",
+    "access": {
+      "title": "Kebolehcapaian",
+      "target": "Sasaran kami ialah WCAG 2.2, tahap AA. Kami semak perkara ini pada setiap versi:",
+      "checks": {
+        "keyboard": "Seluruh latihan dan pelan boleh dibuat dengan papan kekunci sahaja.",
+        "silent": "Setiap langkah boleh dibuat tanpa bunyi.",
+        "contrast": "Teks mempunyai kontras sekurang-kurangnya 7 banding 1 pada halaman, dalam Cerah dan Malap.",
+        "touch": "Butang dan pilihan sekurang-kurangnya 44 piksel tinggi dan lebar.",
+        "narrow": "Tiada apa perlu ditatal ke sisi pada telefon sempit, walaupun pada saiz teks terbesar."
+      },
+      "limitsTitle": "Had yang diketahui",
+      "limits": {
+        "people": "Pengguna pembaca skrin belum mengujinya. Pelajar autistik juga belum.",
+        "browsers": "Kami menguji dalam Chromium dan WebKit, enjin di belakang Chrome dan Safari. Firefox belum diuji.",
+        "loudness": "Laman ini tidak tahu sekuat mana peranti kamu. Sebab itu ada semakan kelantangan."
+      }
+    },
+    "coga": {
+      "title": "Dibuat untuk cara berfikir yang berbeza",
+      "lead": "{w3c} menyenaraikan lapan objektif untuk orang yang mempunyai ketidakupayaan kognitif dan pembelajaran. Inilah yang {name} buat bagi setiap satu. Ini bacaan kami sendiri, bukan sijil.",
+      "objective": "Objektif",
+      "what": "Apa yang {name} buat",
+      "notYet": "Belum: {gap}",
+      "rows": {
+        "understand": {
+          "does": "Setiap dail menyebut arasnya dengan perkataan, dan gambar menunjukkan kesannya."
+        },
+        "find": {
+          "does": "Latihan ialah perkara pertama di halaman pertama. Halaman lain dipautkan dari setiap halaman."
+        },
+        "clear": {
+          "does": "Ayat pendek, perkataan biasa dan satu langkah pada satu masa, dalam Inggeris atau Melayu.",
+          "gap": "butang yang membacakan langkah."
+        },
+        "mistakes": {
+          "does": "Kamu boleh undur satu langkah, dan Berhenti sentiasa berfungsi. Semakan kelantangan datang sebelum penggera.",
+          "gap": "batal selepas kamu mengosongkan pelan."
+        },
+        "focus": {
+          "does": "Tiada apa berkelip. Semasa latihan, menu disembunyikan, jadi hanya langkah dan butangnya kekal."
+        },
+        "memory": {
+          "does": "Tiada akaun dan tiada kata laluan. Setiap langkah menunjukkan apa perlu dibuat, dan pelan menulis apa yang membantu kamu."
+        },
+        "help": {
+          "does": "Pautan cikgu menambah tempat berkumpul dan siapa mengetuai barisan. Pelan memberitahu cikgu apa yang membantu.",
+          "gap": "orang untuk ditanya di laman ini. Berlatih bersama orang dewasa yang kamu percaya."
+        },
+        "adapt": {
+          "does": "Bunyi, kejutan, orang ramai, saiz teks, warna dan gerakan semuanya kamu yang tetapkan.",
+          "gap": "tetapan dengan lebih kontras."
+        }
+      }
+    },
+    "sources": {
+      "title": "Sumber",
+      "lead": "Apa yang laman ini kata tentang kajian, undang-undang, penggera dan alat lain datang daripada halaman ini.",
+      "source": "Sumber",
+      "supports": "Apa yang kami ambil daripadanya",
+      "read": "Dibaca pada {date}"
+    }
   },
   "dev": {
     "title": "Keadaan komponen",
@@ -220,7 +280,7 @@
   "footer": {
     "built": "Dibina untuk {event}.",
     "video": "Video demo",
-    "source": "Kod sumber"
+    "source": "Repositori"
   },
   "notFound": {
     "title": "Halaman ini tidak wujud",
@@ -361,5 +421,100 @@
     "leader": "{leader} di depan barisan.",
     "place": "Kelas kamu berkumpul di: {place}.",
     "minutes": "Biasanya ini ambil masa kira-kira {n} minit."
+  },
+  "display": {
+    "title": "Paparan",
+    "size": {
+      "label": "Saiz teks",
+      "value": "{n}%"
+    },
+    "theme": {
+      "label": "Warna",
+      "system": "Ikut peranti",
+      "light": "Cerah",
+      "dim": "Malap"
+    },
+    "motion": {
+      "label": "Gerakan",
+      "system": "Ikut peranti",
+      "off": "Tiada"
+    },
+    "note": "Semua ini kekal pada peranti ini.",
+    "forget": "Lupakan semua pada peranti ini",
+    "forgotten": "Siap. Bahasa dan paparan kembali seperti asal."
+  },
+  "story": {
+    "why": {
+      "title": "Kenapa tiga dail",
+      "sound": {
+        "says": "Kira-kira 41% orang autistik mengalami hiperakusis pada satu-satu masa: bunyi harian terasa terlalu kuat, atau menyakitkan. Angka itu datang daripada temu bual dan soal selidik. Kajian pemerhatian memberi 27.3%. ({williams-2021})",
+        "does": "Bermula tanpa bunyi. Kamu naikkan satu aras demi satu aras, atau biarkan sahaja."
+      },
+      "surprise": {
+        "says": "Dalam satu tinjauan kecil di AS, ibu bapa dan kakitangan pendidikan khas risau tentang lampu kelip, bunyinya dan tidak tahu bila ia akan berbunyi. ({hoskins-2017})",
+        "does": "Mulakan penggera sendiri, lihat kiraan detik, atau tunggu tanpa tahu bila."
+      },
+      "crowd": {
+        "says": "Sumber kami tentang bunyi dan kejutan, bukan orang ramai. Kami tambah dail ini kerana semasa latihan, semua orang keluar serentak.",
+        "does": "Pilih siapa yang ada di koridor, daripada kamu dan cikgu sahaja hingga 40 pelajar lain."
+      }
+    },
+    "different": {
+      "title": "Apa yang berbeza",
+      "text": "Jadual bergambar dan cerita sosial untuk latihan kebakaran memang ada, dan beberapa aplikasi latihan untuk kanak-kanak memasukkan latihan kebakaran sekolah sebagai satu cerita antara banyak cerita. Satu kajian VR meneliti kepekaan bunyi ({johnston-2022}). Saya mencari alat yang membolehkan pelajar mengawal bunyi, masa dan orang ramai secara berasingan, dan tidak menemuinya."
+    },
+    "plan": {
+      "title": "Kamu pulang dengan satu pelan",
+      "text": "Satu halaman tentang apa yang membantu kamu. Cetak dan beri kepada cikgu yang kamu percaya.",
+      "picture": "Contoh pelan bercetak untuk pelajar bernama {student}.",
+      "example": {
+        "name": "Sam",
+        "helpsOther": "Jaket biru saya",
+        "walkWith": "Cikgu Aina",
+        "meetAt": "Pokok besar dekat pagar"
+      }
+    },
+    "teachers": {
+      "title": "Untuk cikgu",
+      "text": "Buat satu pautan dengan bunyi penggera, tempat berkumpul dan latihan seterusnya di sekolah anda. Pautan itu tidak boleh menaikkan dail: dail milik pelajar."
+    },
+    "know": {
+      "title": "Apa yang kami tahu, dan apa yang belum",
+      "yes": {
+        "title": "Yang kami tahu",
+        "inPerson": "Dalam satu kajian kecil, latihan langkah demi langkah secara bersemuka mengajar kanak-kanak autistik keluar apabila penggera berbunyi. Kemahiran itu terbawa ke tempat baharu dan kekal semasa semakan lima minggu kemudian. ({garcia-2016})",
+        "predict": "Sejauh mana sesuatu bunyi boleh ditahan berubah mengikut kebolehjangkaan, perasaan dan keletihan, dalam kajian dengan 8 orang dewasa autistik. ({vega-2026})"
+      },
+      "no": {
+        "title": "Yang kami belum tahu",
+        "carry": "Sama ada latihan di laman ini terbawa ke latihan sebenar.",
+        "tested": "Apa pendapat pelajar autistik. Mereka belum mengujinya."
+      },
+      "measure": {
+        "title": "Apa yang kami mahu ukur selepas ini",
+        "stress": "Betapa tertekan rasanya semasa latihan sebenar, sebelum dan selepas",
+        "steps": "Langkah yang dibuat tanpa bantuan",
+        "plan": "Sama ada pelan itu digunakan"
+      }
+    },
+    "questions": {
+      "title": "Soalan",
+      "therapy": {
+        "q": "Adakah ini terapi?",
+        "a": "Tidak. Ini cara untuk mencuba langkah-langkahnya. Ia tidak merawat apa-apa."
+      },
+      "flash": {
+        "q": "Kenapa tiada lampu berkelip?",
+        "a": "Banyak penggera sebenar mengelipkan lampu terang. Kami tinggalkan, kerana kelipan boleh membahayakan sesetengah orang. Tanya cikgu sama ada penggera di sekolah kamu berkelip."
+      },
+      "store": {
+        "q": "Apa yang kamu simpan?",
+        "a": "Tiada apa yang kamu taip. Satu kuki mengingati bahasa kamu jika kamu menukarnya. Tetapan paparan kekal pada peranti kamu."
+      },
+      "silent": {
+        "q": "Bolehkah ia digunakan tanpa bunyi?",
+        "a": "Boleh. Bunyi bermula pada kosong, dan setiap langkah boleh dibuat begitu."
+      }
+    }
   }
 }

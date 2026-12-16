@@ -1,0 +1,17 @@
+{
+  "storageKey": "display",
+  "sizes": [
+    100,
+    125,
+    150
+  ],
+  "themes": [
+    "system",
+    "light",
+    "dim"
+  ],
+  "motions": [
+    "system",
+    "off"
+  ]
+}

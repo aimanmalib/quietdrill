@@ -60,4 +60,4 @@
 /* The device chooses the theme until <html data-theme> does. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --in-light: ; --in-dim: initial; color-scheme: dark; } }
 :root[data-theme="dim"] { --in-light: ; --in-dim: initial; color-scheme: dark; }
-@theme { --breakpoint-wide: 68.75rem; }
+@theme { --breakpoint-phone: 22.5rem; --breakpoint-wide: 68.75rem; }

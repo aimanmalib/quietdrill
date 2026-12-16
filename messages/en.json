@@ -14,7 +14,8 @@
     "skip": "Skip to content",
     "plan": "My plan",
     "teacher": "For teachers",
-    "about": "About"
+    "about": "About",
+    "display": "Display"
   },
   "home": {
     "title": "Practice the fire drill before the fire drill.",
@@ -206,10 +207,69 @@
     "privacyTitle": "Privacy",
     "privacy": "Nothing you type is sent to us or saved. No account, no tracking. A school link carries only what the teacher typed, inside the link itself. One cookie remembers your language, and only if you change it. Display settings stay on your device.",
     "alertsTitle": "Fire drills only",
-    "alerts": "Other alerts, like a lockdown, mean other things. Ask your teacher."
-  },
-  "building": {
-    "page": "We are still building this page."
+    "alerts": "Other alerts, like a lockdown, mean other things. Ask your teacher.",
+    "host": "The site is delivered through Cloudflare, which, like any web host, sees your IP address when you load a page.",
+    "access": {
+      "title": "Accessibility",
+      "target": "Our target is WCAG 2.2, level AA. We check these on every version:",
+      "checks": {
+        "keyboard": "The whole drill and the plan work with a keyboard only.",
+        "silent": "Every step works with the sound off.",
+        "contrast": "Text has a contrast of at least 7 to 1 on the page, in Light and in Dim.",
+        "touch": "Buttons and choices are at least 44 pixels high and wide.",
+        "narrow": "Nothing scrolls sideways on a narrow phone, also at the largest text size."
+      },
+      "limitsTitle": "Known limits",
+      "limits": {
+        "people": "People who use a screen reader have not tested it yet. Neither have autistic students.",
+        "browsers": "We test in Chromium and WebKit, the engines behind Chrome and Safari. Firefox is not tested.",
+        "loudness": "The page can't tell how loud your device is. That is why there is a volume check."
+      }
+    },
+    "coga": {
+      "title": "Made for different ways of thinking",
+      "lead": "{w3c} lists eight objectives for people with cognitive and learning disabilities. This is what {name} does for each one. It is our own reading, not a certificate.",
+      "objective": "Objective",
+      "what": "What {name} does",
+      "notYet": "Not yet: {gap}",
+      "rows": {
+        "understand": {
+          "does": "Each dial says its level in words, and the picture shows what it does."
+        },
+        "find": {
+          "does": "The drill is the first thing on the first page. The other pages are linked from every page."
+        },
+        "clear": {
+          "does": "Short sentences, everyday words and one step at a time, in English or Malay.",
+          "gap": "a button that reads a step aloud."
+        },
+        "mistakes": {
+          "does": "You can go back a step, and Stop always works. The volume check comes before any alarm.",
+          "gap": "undo after you clear the plan."
+        },
+        "focus": {
+          "does": "Nothing flashes. During a drill the menu is hidden, so only the step and its buttons stay."
+        },
+        "memory": {
+          "does": "No account and no password. Every step shows what to do, and the plan puts what helps you on paper."
+        },
+        "help": {
+          "does": "A teacher's link adds the meeting place and who leads the line. The plan tells a teacher what helps.",
+          "gap": "a person to ask on this site. Practice with an adult you trust."
+        },
+        "adapt": {
+          "does": "Sound, surprise, crowd, text size, colors and movement are all yours to set.",
+          "gap": "a setting with more contrast."
+        }
+      }
+    },
+    "sources": {
+      "title": "Sources",
+      "lead": "What this site says about studies, laws, alarms and other tools comes from these pages.",
+      "source": "Source",
+      "supports": "What we use it for",
+      "read": "Read on {date}"
+    }
   },
   "dev": {
     "title": "Component states",
@@ -220,7 +280,7 @@
   "footer": {
     "built": "Built for {event}.",
     "video": "Demo video",
-    "source": "Source code"
+    "source": "Repository"
   },
   "notFound": {
     "title": "This page does not exist",
@@ -361,5 +421,100 @@
     "leader": "{leader} is at the front of the line.",
     "place": "Your class meets at: {place}.",
     "minutes": "This often takes about {n} minutes."
+  },
+  "display": {
+    "title": "Display",
+    "size": {
+      "label": "Text size",
+      "value": "{n}%"
+    },
+    "theme": {
+      "label": "Colors",
+      "system": "Same as my device",
+      "light": "Light",
+      "dim": "Dim"
+    },
+    "motion": {
+      "label": "Movement",
+      "system": "Same as my device",
+      "off": "Off"
+    },
+    "note": "These stay on this device.",
+    "forget": "Forget everything on this device",
+    "forgotten": "Done. Language and display are back to the start."
+  },
+  "story": {
+    "why": {
+      "title": "Why three dials",
+      "sound": {
+        "says": "About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That comes from interviews and questionnaires. Observation studies give 27.3%. ({williams-2021})",
+        "does": "Starts at off. You raise it one step at a time, or not at all."
+      },
+      "surprise": {
+        "says": "In a small US survey, parents and special-education staff worried about the strobe, the sound, and not knowing when it would come. ({hoskins-2017})",
+        "does": "Start the alarm yourself, watch a countdown, or wait without knowing when."
+      },
+      "crowd": {
+        "says": "Our sources are about sound and surprise, not crowds. We added this dial because in a drill, everyone leaves at once.",
+        "does": "Choose who is in the hallway, from just you and your teacher to 40 other students."
+      }
+    },
+    "different": {
+      "title": "What is different",
+      "text": "Picture schedules and social stories for fire drills exist, and a few rehearsal apps for children include a school fire drill as one story among many. One VR study worked on sound sensitivity ({johnston-2022}). I looked for a tool that lets a student control the sound, the timing and the crowd separately, and did not find one."
+    },
+    "plan": {
+      "title": "You leave with a plan",
+      "text": "One page that says what helps you. Print it and give it to a teacher you trust.",
+      "picture": "An example of the printed plan for a student called {student}.",
+      "example": {
+        "name": "Sam",
+        "helpsOther": "My blue coat",
+        "walkWith": "Ms. Rivera",
+        "meetAt": "The big oak by the gate"
+      }
+    },
+    "teachers": {
+      "title": "For teachers",
+      "text": "Make one link with your school's alarm sound, meeting place and next drill. It cannot turn up a dial: those belong to the student."
+    },
+    "know": {
+      "title": "What we know, and what we don't",
+      "yes": {
+        "title": "What we know",
+        "inPerson": "In one small study, step-by-step practice in person taught young autistic children to leave when an alarm sounds. The skill carried over to new places and held at a five-week check. ({garcia-2016})",
+        "predict": "How bearable a sound is changes with predictability, mood and tiredness, in a study with 8 autistic adults. ({vega-2026})"
+      },
+      "no": {
+        "title": "What we don't know yet",
+        "carry": "Whether practice on this page carries over to a real drill.",
+        "tested": "What autistic students think of it. They have not tested it yet."
+      },
+      "measure": {
+        "title": "What we want to measure next",
+        "stress": "How stressful the real drill felt, before and after",
+        "steps": "Steps done without help",
+        "plan": "Whether the plan was used"
+      }
+    },
+    "questions": {
+      "title": "Questions",
+      "therapy": {
+        "q": "Is this therapy?",
+        "a": "No. It is a way to practice the steps. It does not treat anything."
+      },
+      "flash": {
+        "q": "Why no flashing light?",
+        "a": "Many real alarms flash a bright light. We left it out, because flashing can be unsafe for some people. Ask a teacher if the alarm at your school flashes."
+      },
+      "store": {
+        "q": "What do you store?",
+        "a": "Nothing you type. One cookie remembers your language if you change it. Display settings stay on your device."
+      },
+      "silent": {
+        "q": "Does it work without sound?",
+        "a": "Yes. Sound starts at zero, and every step works that way."
+      }
+    }
   }
 }

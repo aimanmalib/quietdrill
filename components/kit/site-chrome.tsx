@@ -2,6 +2,7 @@ import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { Logo } from "@/components/kit/logo";
 import { LangToggle } from "@/components/kit/lang-toggle";
+import { DisplayPanel } from "@/components/site/display-panel";
 import { SiteLink } from "@/components/site/site-state";
 
 // prefetch={false} on every <Link> (SiteLink sets it): a prefetch still in flight when the visitor navigates is reported by WebKit as a
@@ -21,14 +22,24 @@ export async function PracticeStrip() {
   );
 }
 
+/** A circle, half light and half dark. */
+function DisplayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6 shrink-0" aria-hidden="true">
+      <circle cx={12} cy={12} r={9} fill="none" stroke="currentColor" strokeWidth={2.4} />
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export async function SiteHeader() {
   const { t } = await getT();
   return (
-    <header data-chrome className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-1 sm:px-8">
+    <header data-chrome className="relative mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-2 px-5 py-1 sm:px-8">
       <SiteLink href="/" aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
-        <Logo />
+        <Logo className="max-phone:text-lg" />
       </SiteLink>
-      <div className="flex items-center gap-6 text-sm">
+      <div className="flex flex-wrap items-center gap-x-2 text-sm md:gap-x-6">
         {/* On a phone the same links are in the footer, so the header stays one short row. */}
         <nav aria-label={t("nav.main")} className="flex gap-6 max-md:hidden">
           {PAGES.map((page) => (
@@ -38,6 +49,7 @@ export async function SiteHeader() {
           ))}
         </nav>
         <LangToggle />
+        <DisplayPanel icon={<DisplayIcon />} />
       </div>
     </header>
   );

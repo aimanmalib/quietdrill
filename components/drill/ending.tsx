@@ -2,8 +2,8 @@
 
 // How a drill ends (PRD 5.7): Stopped, or the whole drill with one optional question. No points, no badges,
 // and never a suggestion to turn a dial up.
-import Link from "next/link";
 import { useT } from "@/components/kit/providers";
+import { SiteLink } from "@/components/site/site-state";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, useFocusOnChange, wrap } from "@/components/drill/steps";
 import type { DialId, Feel, Level, State } from "@/lib/drill/types.ts";
@@ -54,7 +54,7 @@ export function Ending({ state, onFeel, onDown, onHome }: {
         </div>
       ) : null}
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/plan" prefetch={false} className={buttonVariants({ size: "lg", className: `${wrap} min-h-touch text-lg` })}>{t("drill.plan")}</Link>
+        <SiteLink href="/plan" className={buttonVariants({ size: "lg", className: `${wrap} min-h-touch text-lg` })}>{t("drill.plan")}</SiteLink>
         <Button type="button" variant="outline" size="lg" className={`${wrap} min-h-touch text-lg`} onClick={onHome}>{t("check.back")}</Button>
       </div>
     </Card>

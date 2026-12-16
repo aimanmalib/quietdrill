@@ -121,6 +121,9 @@ export function build(tokens, config) {
     "  --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));",
     `  --strip: ${strip.background};`,
     `  --strip-foreground: ${strip.text};`,
+    // A QR code stays dark on white in both themes, so every phone camera reads it.
+    `  --qr-dark: ${light.text};`,
+    `  --qr-light: ${light.surface};`,
     "  --destructive: var(--primary);",
     ...THEMED.map(([name, color]) => `  --${name}: var(--in-light, ${color(light)}) var(--in-dim, ${color(dim)});`),
     "}",

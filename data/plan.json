@@ -18,6 +18,9 @@
     "leaderMax": 30,
     "minutes": [5, 10, 15, 20],
     "times": ["morning", "afternoon"],
-    "noteMax": 140
+    "noteMax": 140,
+    "qrEcc": "L",
+    "qrMargin": 4,
+    "previewS": 8
   }
 }

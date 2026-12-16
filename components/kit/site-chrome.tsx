@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { Logo } from "@/components/kit/logo";
 import { LangToggle } from "@/components/kit/lang-toggle";
+import { SiteLink } from "@/components/site/site-state";
 
-// prefetch={false} on every <Link>: a prefetch still in flight when the visitor navigates is reported by WebKit as a
+// prefetch={false} on every <Link> (SiteLink sets it): a prefetch still in flight when the visitor navigates is reported by WebKit as a
 // page error ("... due to access control checks"). On a site this small the prefetch buys nothing.
 const linkClass = "inline-flex min-h-touch min-w-touch items-center font-semibold underline-offset-4 hover:underline";
 const PAGES = ["plan", "teacher", "about"] as const;
@@ -25,16 +25,16 @@ export async function SiteHeader() {
   const { t } = await getT();
   return (
     <header data-chrome className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-1 sm:px-8">
-      <Link href="/" prefetch={false} aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
+      <SiteLink href="/" aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
         <Logo />
-      </Link>
+      </SiteLink>
       <div className="flex items-center gap-6 text-sm">
         {/* On a phone the same links are in the footer, so the header stays one short row. */}
         <nav aria-label={t("nav.main")} className="flex gap-6 max-md:hidden">
           {PAGES.map((page) => (
-            <Link key={page} href={`/${page}`} prefetch={false} className={linkClass}>
+            <SiteLink key={page} href={`/${page}`} className={linkClass}>
               {t(`nav.${page}`)}
-            </Link>
+            </SiteLink>
           ))}
         </nav>
         <LangToggle />
@@ -55,9 +55,9 @@ export async function SiteFooter() {
         <p className="text-muted-foreground">{t("footer.built")}</p>
         <nav aria-label={t("nav.footer")} className="flex flex-wrap items-center gap-x-6">
           {PAGES.map((page) => (
-            <Link key={page} href={`/${page}`} prefetch={false} className={linkClass}>
+            <SiteLink key={page} href={`/${page}`} className={linkClass}>
               {t(`nav.${page}`)}
-            </Link>
+            </SiteLink>
           ))}
           {outside.map((link) => (
             <a key={link.href} href={link.href} className={linkClass}>

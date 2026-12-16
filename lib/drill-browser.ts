@@ -16,8 +16,9 @@ const after = (seconds: number, fn: () => void) => {
   return () => window.clearTimeout(id);
 };
 
-export function createBrowserSession({ alarm, onProblem }: { alarm: () => SoundId; onProblem: () => void }) {
-  const player = createPlayer({
+/** The sound chain with its limits, in this browser. The teacher's Listen button uses it too. */
+export function createBrowserPlayer(onProblem: () => void) {
+  return createPlayer({
     config: soundConfig,
     createContext: () => new (window.AudioContext ?? (window as WithWebkitAudio).webkitAudioContext!)(),
     loadFile: async (path) => {
@@ -28,6 +29,10 @@ export function createBrowserSession({ alarm, onProblem }: { alarm: () => SoundI
     after,
     onProblem,
   });
+}
+
+export function createBrowserSession({ alarm, onProblem }: { alarm: () => SoundId; onProblem: () => void }) {
+  const player = createBrowserPlayer(onProblem);
   return createSession({
     rules,
     sound: soundConfig,

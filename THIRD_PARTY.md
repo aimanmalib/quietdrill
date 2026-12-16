@@ -19,6 +19,7 @@ Code and assets in this repository that we did not write. Our own starter kit is
 | radix-ui | 1.8.1 | MIT |
 | cn | 0.5.2 | MIT |
 | class-variance-authority | 0.7.1 | Apache-2.0 |
+| qrcode-generator | 2.0.4 | MIT |
 | fast-check (tests only) | 4.11.0 | MIT |
 | @playwright/test (tests only) | 1.65.1 | Apache-2.0 |
 | typescript (build only) | 5.9.3 | Apache-2.0 |

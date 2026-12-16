@@ -111,12 +111,94 @@
   },
   "plan": {
     "title": "Pelan latihan saya",
-    "lead": "Satu halaman tentang apa yang membantu kamu semasa latihan kebakaran. Isi apa yang kamu mahu, cetak, dan beri kepada cikgu yang kamu percaya."
+    "lead": "Isi apa yang kamu mahu. Langkau yang lain. Cetak dan beri kepada cikgu yang kamu percaya. Halaman ini tidak menyimpannya.",
+    "formLabel": "Apa yang masuk dalam pelan kamu",
+    "preview": "Pelan kamu, seperti yang akan dicetak",
+    "headings": {
+      "name": "Nama saya",
+      "helps": "Apa yang membantu saya",
+      "tell": "Tolong beritahu saya sebelum latihan",
+      "walkWith": "Saya berjalan dengan",
+      "meetAt": "Kami berkumpul di",
+      "signals": "Jika terlalu berat, saya terus bersama kelas dan saya",
+      "before": "Sebelum latihan seterusnya",
+      "practiced": "Apa yang saya cuba"
+    },
+    "other": {
+      "helps": "Perkara lain yang membantu",
+      "signals": "Perkara lain"
+    },
+    "helps": {
+      "ear-muffs": "Pelindung telinga atau fon kepala",
+      "cover-ears": "Menutup telinga",
+      "walk-with": "Berjalan di sebelah orang yang saya kenal",
+      "first": "Jadi yang pertama dalam barisan",
+      "last": "Jadi yang terakhir dalam barisan",
+      "leave-early": "Keluar sedikit lebih awal daripada orang lain (latihan yang dirancang sahaja)",
+      "hold": "Memegang sesuatu",
+      "how-long": "Tahu berapa lama ia akan ambil masa",
+      "quiet-place": "Tempat yang tenang selepas itu"
+    },
+    "tell": {
+      "day-before": "Sehari sebelum",
+      "that-morning": "Pagi itu",
+      "five-minutes": "5 minit sebelum",
+      "rather-not": "Saya lebih suka tidak tahu"
+    },
+    "tellNone": "Tiada jawapan",
+    "signals": {
+      "raise-hand": "angkat tangan",
+      "show-page": "tunjuk halaman ini",
+      "tap-arm": "sentuh lengan cikgu"
+    },
+    "before": {
+      "walk-route": "Jalan ikut laluan keluar sebenar sekali, pada hari yang senyap, dengan orang dewasa yang saya percaya",
+      "see-alarm": "Lihat di mana penggera kebakaran, dengan orang dewasa. Lihat, jangan sentuh.",
+      "ask-flash": "Tanya sama ada penggera itu berkelip",
+      "ask-elsewhere": "Tanya ke mana perlu pergi jika saya tiada dalam kelas bila ia berbunyi"
+    },
+    "beforeNote": "Ini dicetak sebagai kotak untuk ditanda dengan pen.",
+    "practicedAdd": "Tambah apa yang saya cuba",
+    "practicedNote": "Tiga dail ketika latihan terakhir kamu bermula.",
+    "practicedItem": "{dial}: {level}",
+    "print": "Cetak pelan saya",
+    "copy": "Salin sebagai teks",
+    "copied": "Sudah disalin. Kamu boleh tampal di mana-mana.",
+    "copyFailed": "Salin tidak berjaya di sini. Cetak pelan sahaja.",
+    "clear": "Kosongkan",
+    "cleared": "Pelan kosong semula.",
+    "footer": "Bila penggera kebakaran berbunyi, saya keluar dari bangunan. Setiap kali, latihan atau tidak.",
+    "chars": "Paling banyak {n} huruf"
   },
   "teacher": {
     "title": "Sediakan seperti sekolah anda",
-    "lead": "Pilih bunyi penggera, tempat berkumpul dan siapa yang memimpin barisan. Anda mendapat satu pautan untuk dikongsi. Semua tetapan ada dalam pautan itu, jadi tiada apa dihantar ke mana-mana.",
-    "warning": "Ini untuk latihan kebakaran sahaja. Sila ajar amaran lain, seperti lockdown, secara berasingan."
+    "lead": "Kira-kira seminit. Anda dapat satu pautan untuk dikongsi. Pautan itu memegang tetapan, jadi tiada apa dihantar ke mana-mana.",
+    "privacy": "Tolong jangan tulis nama atau butiran kesihatan pelajar di sini. Sesiapa yang ada pautan boleh membacanya.",
+    "warning": "Ini untuk latihan kebakaran sahaja. Tolong ajar amaran lain, seperti sekatan keselamatan, secara berasingan.",
+    "formLabel": "Tetapan sekolah anda",
+    "listen": "Dengar",
+    "stopListen": "Hentikan bunyi",
+    "listenNote": "Dimainkan perlahan, pada aras Perlahan.",
+    "meetAt": "Tempat berkumpul",
+    "leader": "Siapa memimpin barisan",
+    "minutes": "Minit di luar",
+    "minutesValue": "{n} minit",
+    "notSet": "Tidak dinyatakan",
+    "date": "Latihan seterusnya",
+    "dateNote": "Hanya jika anda boleh berkongsinya.",
+    "time": "Masa",
+    "morning": "Pagi",
+    "afternoon": "Petang",
+    "note": "Nota",
+    "result": "Pautan anda",
+    "linkLabel": "Pautan untuk dikongsi",
+    "copy": "Salin pautan",
+    "copied": "Pautan disalin.",
+    "copyFailed": "Salin tidak berjaya di sini. Pilih pautan dan salin.",
+    "open": "Buka sebagai pelajar",
+    "qr": "Kod QR untuk pautan",
+    "tooLong": "Pautan ini terlalu panjang untuk kod QR. Salin pautan sahaja.",
+    "resultNote": "Pautan berubah semasa anda menaip. Pelajar masih boleh memilih bunyi lain, dan setiap dail bermula pada kosong."
   },
   "about": {
     "title": "Tentang {name}",
@@ -266,5 +348,18 @@
         "body": "Cikgu beritahu sekarang. Latihan tamat."
       }
     }
+  },
+  "link": {
+    "came": "Tetapan ini datang bersama pautan kamu.",
+    "next": "Latihan seterusnya: {when}. Ia mungkin berubah.",
+    "when": {
+      "morning": "{day}, waktu pagi",
+      "afternoon": "{day}, waktu petang"
+    },
+    "note": "Nota dalam pautan kamu: {note}",
+    "broken": "Pautan ini tidak berjaya. Kamu masih boleh berlatih.",
+    "leader": "{leader} di depan barisan.",
+    "place": "Kelas kamu berkumpul di: {place}.",
+    "minutes": "Biasanya ini ambil masa kira-kira {n} minit."
   }
 }

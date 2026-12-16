@@ -111,12 +111,94 @@
   },
   "plan": {
     "title": "My drill plan",
-    "lead": "One page that says what helps you in a fire drill. You fill in what you want, print it, and give it to a teacher you trust."
+    "lead": "Fill in what you want. Skip the rest. Print it and give it to a teacher you trust. This page does not save it.",
+    "formLabel": "What goes on your plan",
+    "preview": "Your plan, as it will print",
+    "headings": {
+      "name": "My name",
+      "helps": "What helps me",
+      "tell": "Please tell me before a drill",
+      "walkWith": "I walk with",
+      "meetAt": "We meet at",
+      "signals": "If it gets too much, I keep going with my class and I",
+      "before": "Before the next drill",
+      "practiced": "What I practiced"
+    },
+    "other": {
+      "helps": "Something else that helps",
+      "signals": "Something else"
+    },
+    "helps": {
+      "ear-muffs": "Ear muffs or headphones",
+      "cover-ears": "Covering my ears",
+      "walk-with": "Walking next to someone I know",
+      "first": "Being first in line",
+      "last": "Being last in line",
+      "leave-early": "Leaving a little before everyone else (planned drills only)",
+      "hold": "Holding something",
+      "how-long": "Knowing how long it will take",
+      "quiet-place": "A quiet place afterwards"
+    },
+    "tell": {
+      "day-before": "The day before",
+      "that-morning": "That morning",
+      "five-minutes": "5 minutes before",
+      "rather-not": "I'd rather not know"
+    },
+    "tellNone": "No answer",
+    "signals": {
+      "raise-hand": "raise my hand",
+      "show-page": "show this page",
+      "tap-arm": "tap my teacher's arm"
+    },
+    "before": {
+      "walk-route": "Walk the real way out once, on a quiet day, with an adult I trust",
+      "see-alarm": "See where the fire alarm is, with an adult. Look, don't touch.",
+      "ask-flash": "Ask if the alarm flashes",
+      "ask-elsewhere": "Ask where to go if I am not in class when it sounds"
+    },
+    "beforeNote": "These print as boxes to tick with a pen.",
+    "practicedAdd": "Add what I practiced",
+    "practicedNote": "The three dials when your last drill started.",
+    "practicedItem": "{dial}: {level}",
+    "print": "Print my plan",
+    "copy": "Copy as text",
+    "copied": "Copied. You can paste it anywhere.",
+    "copyFailed": "Copy didn't work here. Print the plan instead.",
+    "clear": "Clear",
+    "cleared": "The plan is empty again.",
+    "footer": "When the fire alarm sounds, I leave the building. Every time, drill or not.",
+    "chars": "Up to {n} letters"
   },
   "teacher": {
     "title": "Set it up like your school",
-    "lead": "Choose the alarm sound, the meeting place and who leads the line. You get one link to share. The link holds the setup, so nothing is sent anywhere.",
-    "warning": "This is for fire drills only. Please teach other alerts, like a lockdown, separately."
+    "lead": "About a minute. You get one link to share. The link holds the setup, so nothing is sent anywhere.",
+    "privacy": "Please don't put a student's name or health details here. Anyone with the link can read it.",
+    "warning": "This is for fire drills only. Please teach other alerts, like a lockdown, separately.",
+    "formLabel": "Your school's setup",
+    "listen": "Listen",
+    "stopListen": "Stop the sound",
+    "listenNote": "Plays quietly, at the Quiet level.",
+    "meetAt": "Meeting place",
+    "leader": "Who leads the line",
+    "minutes": "Minutes outside",
+    "minutesValue": "{n} minutes",
+    "notSet": "Leave out",
+    "date": "Next drill",
+    "dateNote": "Only if you may share it.",
+    "time": "Time of day",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "note": "Note",
+    "result": "Your link",
+    "linkLabel": "The link to share",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "copyFailed": "Copy didn't work here. Select the link and copy it.",
+    "open": "Open it as a student",
+    "qr": "QR code for the link",
+    "tooLong": "This link is too long for a QR code. Copy the link instead.",
+    "resultNote": "The link changes as you type. Students can still pick another alarm sound, and every dial starts at zero."
   },
   "about": {
     "title": "About {name}",
@@ -266,5 +348,18 @@
         "body": "Your teacher says it now. The drill is over."
       }
     }
+  },
+  "link": {
+    "came": "This setup came with your link.",
+    "next": "Next drill: {when}. It may change.",
+    "when": {
+      "morning": "{day}, in the morning",
+      "afternoon": "{day}, in the afternoon"
+    },
+    "note": "Note in your link: {note}",
+    "broken": "This link didn't work. You can still practice.",
+    "leader": "{leader} is at the front of the line.",
+    "place": "Your class meets at: {place}.",
+    "minutes": "This often takes about {n} minutes."
   }
 }

@@ -9,6 +9,8 @@ import { Scene } from "@/components/drill/scene";
 import { VolumeCheck } from "@/components/drill/volume-check";
 import { DrillBar, Paused, SmallControls, StepCard, Waiting, wrap } from "@/components/drill/steps";
 import { Ending } from "@/components/drill/ending";
+import { LinkNote } from "@/components/drill/link-note";
+import { useSetup, useSiteState } from "@/components/site/site-state";
 import drillData from "@/data/drill.json";
 import { initialState, isActive, loudness } from "@/lib/drill/machine.ts";
 import type { Session, Snapshot } from "@/lib/drill/session.ts";
@@ -45,8 +47,19 @@ export function Drill() {
     return () => created.dispose();
   }, []);
 
+  // A teacher's link fills in the alarm sound first; the student can still change it.
+  const linkAlarm = useSetup().alarm;
+  useEffect(() => {
+    if (linkAlarm) setAlarm(linkAlarm);
+  }, [linkAlarm]);
+
   const snap = useSyncExternalStore(session?.subscribe ?? none, session?.getSnapshot ?? (() => FIRST), () => FIRST);
   const { state } = snap;
+  // My plan can add the dials of the last drill. They stay in page memory only.
+  const { setLastRun } = useSiteState();
+  useEffect(() => {
+    if (state.lastRun) setLastRun(state.lastRun);
+  }, [state.lastRun, setLastRun]);
   const send = (action: Parameters<Session["send"]>[0]) => session?.send(action);
 
   // Esc is Stop, from the moment Start is pressed.
@@ -81,6 +94,7 @@ export function Drill() {
         <div className="mx-auto max-w-content px-5 pt-2 sm:px-8 wide:grid wide:grid-cols-[1.25fr_1fr] wide:items-end wide:gap-10 wide:pt-2">
           <h1 id="home-title" className="text-7xl font-bold tracking-display">{t("home.title")}</h1>
           <p className="mt-2 max-w-line text-lg leading-[1.4] text-muted-foreground wide:mt-0">{t("home.lead")}</p>
+          <LinkNote />
         </div>
       ) : null}
       <div className={home ? "mt-2 wide:mt-3" : undefined}>

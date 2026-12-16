@@ -9,6 +9,8 @@ import { useT } from "@/components/kit/providers";
 import { Button } from "@/components/ui/button";
 import type { State } from "@/lib/drill/types.ts";
 import { rules } from "@/lib/drill-data";
+import { useSetup } from "@/components/site/site-state";
+import { stepExtra } from "@/components/drill/link-note";
 
 export const wrap = "h-auto max-w-full py-2 text-center whitespace-normal";
 const small = `${wrap} min-h-touch aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:text-muted-foreground`;
@@ -94,6 +96,7 @@ export function StepCard({ state }: { state: State }) {
   const alone = state.live.crowd === 0;
   const title = alone && id === "walk-out" ? "titleAlone" : "title";
   const body = alone && (id === "walk-out" || id === "line-up") ? "bodyAlone" : "body";
+  const extra = stepExtra(t, id, useSetup());
   return (
     <div className="mx-auto max-w-content px-5 pt-4 sm:px-8" data-testid="drill-step" data-step={state.step}>
       <div className="max-w-line">
@@ -105,6 +108,7 @@ export function StepCard({ state }: { state: State }) {
         </p>
         <h2 ref={heading} tabIndex={-1} className="mt-1 text-step font-bold tracking-display outline-none">{t(`drill.steps.${id}.${title}`)}</h2>
         <p className="mt-3 text-lg">{t(`drill.steps.${id}.${body}`)}</p>
+        {extra ? <p className="mt-2 text-lg [overflow-wrap:anywhere]" data-testid="step-extra">{extra}</p> : null}
       </div>
     </div>
   );

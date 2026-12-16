@@ -25,6 +25,7 @@
   --start-button: 3.25rem;
   --bar-h: 3.75rem;
   --line-max: 60ch;
+  --qr: 20rem;
   --accent-foreground: var(--foreground);
   --ring: var(--foreground);
   --card: var(--surface);
@@ -36,6 +37,8 @@
   --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));
   --strip: #F6D98B;
   --strip-foreground: #0E3B2E;
+  --qr-dark: #0E3B2E;
+  --qr-light: #FFFFFF;
   --destructive: var(--primary);
   --background: var(--in-light, #F1F6F3) var(--in-dim, #0F1F1A);
   --foreground: var(--in-light, #0E3B2E) var(--in-dim, #E6F2EC);

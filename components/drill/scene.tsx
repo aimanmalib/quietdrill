@@ -274,3 +274,18 @@ export function Scene({ dials, label, you, place, rings }: { dials: Dials; label
     </div>
   );
 }
+
+/** The strip on the printed plan: the whole school, nobody in the hallway, the student and teacher at the meeting place. */
+export function PlanStrip({ you }: { you: string }) {
+  return (
+    <svg viewBox="0 90 1600 240" preserveAspectRatio="xMidYMid slice" className="block w-full" aria-hidden="true" focusable="false">
+      <Backdrop />
+      <Classroom />
+      <Hallway />
+      <Outside />
+      <AlarmBox sound={0} />
+      <Person x={1530} kind="teacher" />
+      <Person x={1380} kind="student" label={you} />
+    </svg>
+  );
+}

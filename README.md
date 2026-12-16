@@ -93,6 +93,8 @@ what to do before the next drill. It can add a second page with the eight steps 
 
 ![A filled-in printed plan, "My drill plan" for Sam: what helps me, please tell me before a drill, I walk with Jordan, before the next drill, what I practiced, and the line "When the fire alarm sounds, I leave the building. Every time, drill or not."](docs/images/4-plan-print.png)
 
+![The second printed page, "The eight steps": eight small pictures of the school, from "The alarm starts." in the classroom to "Go back in only when your teacher says so." at the meeting place, each with its number and one short line](docs/images/8-picture-steps.png)
+
 **For teachers**: in about a minute, a teacher picks the school's alarm, the meeting place, who leads the line and the
 date of the next drill, and gets one link (and a QR code) to share. The setup travels inside the link itself, after
 the `#`, so nothing is sent anywhere. The link cannot set or suggest a dial.
@@ -179,6 +181,11 @@ system libraries the browsers need.
 [docs/EVIDENCE.md](docs/EVIDENCE.md) has twelve promises (H1 to H12), each with its goal and the measured result.
 [docs/SCREEN-READER.md](docs/SCREEN-READER.md) is the full transcript of a simulated screen reader going through a drill.
 [docs/VIDEO-TRANSCRIPT.md](docs/VIDEO-TRANSCRIPT.md) has every word of the demo video and what each scene shows.
+
+![A card titled "What we measured": 0 accessibility violations in 160 automated checks (axe-core, WCAG 2.2 A and AA); Lighthouse accessibility 100 on all four pages; 0 of 10,000 generated button sequences went above the chosen level; 5 alarm sounds within 0.12 dB(A) of each other (Chromium, Firefox and WebKit); the plan prints on exactly 1 page](docs/images/7-what-we-measured.png)
+
+The card is drawn by `scripts/capture.mjs` from [docs/EVIDENCE.md](docs/EVIDENCE.md), and `npm test` fails when the two
+no longer agree.
 
 ### Does it keep its promise?
 

@@ -7,29 +7,13 @@ import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALARMS } from "../lib/drill/synth.ts";
+import { measuredCard } from "../scripts/card.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 const film = JSON.parse(read("video/filem.json"));
 const evidence = read("docs/EVIDENCE.md");
-const row = (id) => evidence.split("\n").find((line) => line.startsWith(`| ${id} |`)).split("|").at(-2);
-const number = (id, pattern) => {
-  const found = row(id).match(pattern);
-  if (!found) throw new Error(`docs/EVIDENCE.md ${id} no longer says ${pattern}`);
-  return found[1];
-};
-const scores = [...row("H11").matchAll(/(\d+) \/ \d+/g)].map((m) => m[1]);
-const pages = [...row("H9").matchAll(/(?:A4|Letter): (\d+)/g)].map((m) => m[1]);
-if (scores.length !== 4 || new Set(scores).size !== 1 || pages.length !== 4 || new Set(pages).size !== 1) throw new Error("H9 or H11 is not one number any more");
-const card = {
-  card_1: `${number("H4", /^ (\d+) violations in/)} accessibility violations in ${number("H4", /in (\d+) checks/)} automated checks`,
-  card_1_note: "axe-core, WCAG 2.2 A and AA",
-  card_2: `Lighthouse accessibility ${scores[0]} on all four pages`,
-  card_3: `${number("H2", /^ (\d+) broken/)} of ${number("H2", /broken in ([\d,]+)/)} generated button sequences went above the chosen level`,
-  card_4: `5 alarm sounds within ${number("H3", /differ by ([\d.]+) dB/)} dB(A) of each other`,
-  card_4_note: number("H3", /in (Chromium, Firefox and WebKit)/),
-  card_5: `The plan prints on exactly ${pages[0]} page`,
-};
+const card = measuredCard(evidence);
 
 if (process.argv.includes("--check")) {
   const old = Object.keys(card).filter((key) => film.teks[key] !== card[key]);

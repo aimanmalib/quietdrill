@@ -97,3 +97,16 @@ With headphones, you can also turn Sound to Quiet. You will be asked to check yo
 ## Built with
 
 TypeScript · Next.js · React · Tailwind CSS · Web Audio API · Screen Wake Lock API · Node.js · Playwright · axe-core · Lighthouse · fast-check · Docker · Cloudflare · ElevenLabs · Claude Code
+
+## Image gallery
+
+Upload in this order, from `docs/images/` (each 1500×1000). The first one leads the gallery, so it is also drawn to be read when it is small.
+
+1. `1-start.png`: The first screen: one line, the school, and three dials that all start at zero.
+2. `2-crowd.png`: The Crowd dial turned all the way up: the hallway fills with students and teachers.
+3. `3-step-phone.png`: Step 5 of 8 on an iPhone, with Next and Stop always at the bottom.
+4. `4-plan-print.png`: My plan, printed on one page: what helps me, who I walk with, what to do next time.
+5. `5-teacher.png`: The teacher page: the school's alarm, the meeting place and one link with a QR code.
+6. `6-three-screens.png`: The same page on an iPhone, on a 320 px phone in Malay, and in the Dim colors.
+7. `7-what-we-measured.png`: What we measured: five numbers from docs/EVIDENCE.md in the repository.
+8. `8-picture-steps.png`: The optional second printed page: the eight steps as pictures.

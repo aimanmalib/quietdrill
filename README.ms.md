@@ -22,12 +22,14 @@ bermula pada kosong. Laman tidak menaikkannya, dan pautan guru juga tidak boleh.
 - Lapan langkah pendek, dari «Penggera berbunyi» hingga «Masuk semula hanya bila cikgu beritahu». **Berhenti**
   sentiasa ada di skrin.
 - **Pelan saya**: satu halaman bercetak tentang apa yang membantu, bila mahu diberitahu dan dengan siapa berjalan.
-  Laman tidak menyimpannya.
+  Halaman kedua boleh menunjukkan lapan langkah sebagai gambar. Laman tidak menyimpannya.
 - **Untuk guru**: satu pautan (dan kod QR) dengan bunyi penggera sekolah, tempat berkumpul dan siapa yang mengetuai
   barisan. Tetapan itu dibawa di dalam pautan sendiri.
 
 Tujuannya bukan memaksa sesiapa menahan bunyi yang lebih kuat. Tujuannya ialah tahu apa yang berlaku seterusnya, dan
 ada suara dalam hal itu. Kekal pada kosong pun latihan yang lengkap.
+
+![Halaman kedua yang dicetak, «The eight steps»: lapan gambar kecil sekolah, dari «The alarm starts.» di dalam kelas hingga «Go back in only when your teacher says so.» di tempat berkumpul, setiap satu dengan nombor dan satu baris pendek](docs/images/8-picture-steps.png)
 
 ## Cuba dalam satu minit
 
@@ -38,6 +40,8 @@ ada suara dalam hal itu. Kekal pada kosong pun latihan yang lengkap.
 5. Bila penggera berbunyi, tekan **Berhenti**, kemudian buat pelan kamu dan buka pratonton cetak.
 
 ## Apa yang kami tahu, dan apa yang belum
+
+![Kad «What we measured»: 0 pelanggaran kebolehcapaian dalam 160 semakan automatik (axe-core, WCAG 2.2 A dan AA); Lighthouse kebolehcapaian 100 pada keempat-empat halaman; 0 daripada 10,000 turutan butang yang dijana melepasi aras yang dipilih; 5 bunyi penggera dalam lingkungan 0.12 dB(A) antara satu sama lain (Chromium, Firefox dan WebKit); pelan dicetak pada tepat 1 halaman](docs/images/7-what-we-measured.png)
 
 Pelajar autistik belum menguji laman ini, dan kami belum tahu sama ada latihan di skrin terbawa ke latihan sebenar.
 Pembaca skrin hanya disimulasi. Sebab itu setiap pelan berakhir dengan langkah sebenar: jalan keluar sekali, pada

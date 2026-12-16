@@ -1,14 +1,25 @@
 {
   "site": "https://quietdrill.aimanmalib.com",
-  "tag": "v0.9.1",
-  "commit": "7704a454599493dc958ad80306e6c49c9405e6ce",
-  "at": "2026-12-16T16:36:58.355Z",
+  "tag": "v0.9.3",
+  "commit": "b268bae5666b7f7cc04c8739b1574c3925f20ad7",
+  "at": "2026-12-16T21:33:56.253Z",
   "images": [
     "1-start.png",
     "2-crowd.png",
     "3-step-phone.png",
     "4-plan-print.png",
     "5-teacher.png",
-    "6-three-screens.png"
-  ]
+    "6-three-screens.png",
+    "7-what-we-measured.png",
+    "8-picture-steps.png"
+  ],
+  "card": {
+    "card_1": "0 accessibility violations in 160 automated checks",
+    "card_1_note": "axe-core, WCAG 2.2 A and AA",
+    "card_2": "Lighthouse accessibility 100 on all four pages",
+    "card_3": "0 of 10,000 generated button sequences went above the chosen level",
+    "card_4": "5 alarm sounds within 0.12 dB(A) of each other",
+    "card_4_note": "Chromium, Firefox and WebKit",
+    "card_5": "The plan prints on exactly 1 page"
+  }
 }

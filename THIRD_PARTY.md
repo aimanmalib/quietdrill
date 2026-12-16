@@ -19,8 +19,11 @@ Code and assets in this repository that we did not write. Our own starter kit is
 | radix-ui | 1.8.1 | MIT |
 | cn | 0.5.2 | MIT |
 | class-variance-authority | 0.7.1 | Apache-2.0 |
+| fast-check (tests only) | 4.11.0 | MIT |
 | @playwright/test (tests only) | 1.65.1 | Apache-2.0 |
 | typescript (build only) | 5.9.3 | Apache-2.0 |
+
+`public/audio/practice-voice.mp3` is synthetic speech from a stock text-to-speech voice, made for this project. The sentence is ours. Every other sound is computed in `lib/drill/synth.ts`.
 
 Licenses were read from each package's `package.json` in `node_modules` at install time.
 
@@ -28,6 +31,6 @@ Licenses were read from each package's `package.json` in `node_modules` at insta
 
 This repository started from our own starter kit (`mula/app` at kit commit `11799f28398b2f0e8bb349bbae3a26566248f57b`, copied 2026-12-16): design tokens, `components/kit`, the test floor, the deploy template and a sample product (`components/product`, `messages/`, `data/demo.json`).
 
-Replaced during the event so far: the sample product is gone (`components/product`, `data/demo.json`, `/try`, `/stage`, and the kit parts only it used). Every page under `app/(site)`, both files in `messages/`, the share card, the mark, the colors in `design/tokens.json`, the header, practice strip and footer (`components/kit/site-chrome.tsx`), the content policy in `proxy.ts`, the browser tests and the test gate were rewritten for Quiet Drill.
+Replaced during the event so far: the sample product is gone (`components/product`, `data/demo.json`, `/try`, `/stage`, and the kit parts only it used). Every page under `app/(site)`, both files in `messages/`, the share card, the mark, the colors in `design/tokens.json`, the header, practice strip and footer (`components/kit/site-chrome.tsx`), the content policy in `proxy.ts`, the browser tests, the test gate and the color half of `scripts/tokens.mjs` were rewritten for Quiet Drill.
 
-Still from the starter, with small edits: `Dockerfile`, `deploy/`, `lib/i18n*.ts`, `scripts/tokens.mjs`, `scripts/og.mjs`, `components/kit/{lang-toggle,logo,providers}.tsx`, `tests/static.test.mjs` and the configuration files.
+Still from the starter, with small edits: `Dockerfile`, `deploy/`, `lib/i18n*.ts`, `scripts/og.mjs`, `components/kit/{lang-toggle,logo,providers}.tsx`, `tests/static.test.mjs` and the configuration files.

@@ -46,10 +46,13 @@ const random = fc.array(anyEvent, { minLength: 1, maxLength: 10 });
 const timing = fc.record({ wait: fc.constantFrom(0.1, 0.5, 1, 3, 10, 40, 200), chance: fc.double({ min: 0, max: 1, noNaN: true }) });
 
 /** One sequence: events, plus how long each one waits and its random number. */
-export const sequence = fc
-  .oneof(scripted, random)
+const timed = (events) => events
   .chain((events) => fc.tuple(fc.constant(events), fc.array(timing, { minLength: events.length, maxLength: events.length })))
   .map(([events, times]) => events.map((event, i) => ({ ...event, ...times[i] })));
+
+export const sequence = timed(fc.oneof(scripted, random));
+/** The baseline: only random presses, as many as a long scripted sequence has. It shows what the script adds. */
+export const randomOnly = timed(fc.array(anyEvent, { minLength: 1, maxLength: 40, size: "max" }));
 
 export const COVERAGE = ["step 6 with sound", "step 6 twice", "Carry on while waiting", "second drill"];
 const FLOAT = 1e-6;
@@ -103,12 +106,12 @@ export function play(machine, rules, events) {
 }
 
 /** Runs the property. Returns counts instead of throwing, so mutants can be measured the same way. */
-export function check(machine, rules, { runs, seed, stopAtFirst = false }) {
+export function check(machine, rules, { runs, seed, stopAtFirst = false, from = sequence }) {
   const broken = {};
   const coverage = Object.fromEntries(COVERAGE.map((name) => [name, 0]));
   let played = 0;
   const result = fc.check(
-    fc.property(sequence, (events) => {
+    fc.property(from, (events) => {
       const outcome = play(machine, rules, events);
       played++;
       for (const name of outcome.reached) coverage[name]++;

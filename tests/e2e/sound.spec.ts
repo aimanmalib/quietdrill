@@ -1,7 +1,7 @@
 // H3: the sound limit, measured on the real audio graph in this browser (an OfflineAudioContext renders it to numbers).
 import { expect, test, type Page } from "@playwright/test";
 import { openEngine, type Engine } from "../support/engine-in-page";
-import { watch } from "./helpers";
+import { record, watch } from "./helpers";
 
 declare global {
   interface Window { engine: Engine }
@@ -68,8 +68,16 @@ test("no sound goes above its limit, level 0 is exactly zero, and every alarm is
     spreads.push(Math.max(...loud) - Math.min(...loud));
   }
   for (const spread of spreads) expect(spread).toBeLessThanOrEqual(SPREAD_MAX_DB);
+  // The baseline: the same alarms at the same level without their trims.
+  const untrimmed = await page.evaluate(async (top) => {
+    const { render, loudnessDb, config, rate } = window.engine;
+    const loud = [];
+    for (const sound of Object.keys(config.trims)) loud.push(loudnessDb((await render({ sound, level: top, trim: 1, seconds: 8 })).subarray(rate / 10), rate));
+    return Math.max(...loud) - Math.min(...loud);
+  }, TOP);
+  expect(untrimmed, "the trims do something").toBeGreaterThan(Math.max(...spreads));
   const headroom = Math.min(...rows.filter((r) => r.level).map((r) => db(r.cap / r.peak)));
-  console.log(`H3 ${JSON.stringify({ browser: browserName, version: page.context().browser()!.version(), sounds: 5, levels: 5, overLimit: 0, level0: 0, smallestHeadroomDb: +headroom.toFixed(2), spreadDbA: +Math.max(...spreads).toFixed(2) })}`);
+  record("H3", { browser: browserName, version: page.context().browser()!.version(), sounds: 5, levels: 5, overLimit: rows.filter((r) => r.peak > r.cap * ROUNDING).length, peakAtLevel0: Math.max(...rows.filter((r) => r.level === 0).map((r) => r.peak)), smallestHeadroomDb: +headroom.toFixed(2), spreadDbA: +Math.max(...spreads).toFixed(2), spreadWithoutTrimsDbA: +untrimmed.toFixed(2) });
   log.expectClean();
 });
 
@@ -84,14 +92,16 @@ test("Stop is silence within 150 ms, and turning down arrives and stays down, ev
     expect(r.afterSecondDown, `turn down twice at ${r.at} s`).toBeLessThanOrEqual(ROUNDING);
     expect(r.endsAtNewLevel, "still audible at the new level").toBeGreaterThan(0.5);
   }
-  console.log(`H3 ${JSON.stringify({ browser: browserName, pressedAtS: PRESS_AT, afterStop: Math.max(...rows.map((r) => r.afterStop)), withinMs: 150 })}`);
+  record("H3", { browser: browserName, pressedAtS: PRESS_AT, afterStop: Math.max(...rows.map((r) => r.afterStop)), soundCameBack: rows.filter((r) => r.afterStop > 0).length, of: rows.length, withinMs: 150 });
 });
 
-test("the measurement notices a broken player: with one gain for fade and stop, the sound comes back", async ({ page }) => {
+test("the measurement notices a broken player: with one gain for fade and stop, the sound comes back", async ({ page, browserName }) => {
   await openEngine(page, {
     file: "lib/drill/player.ts",
     edit: (code) => code.replace("halt.gain.setValueAtTime(1, now);", "fade.gain.setValueAtTime(1, now);").replace("halt.gain.linearRampToValueAtTime(0, now", "fade.gain.linearRampToValueAtTime(0, now").replace("source.stop(now + config.settle)", "void source"),
   });
   const rows = await measureStops(page);
-  expect(Math.max(...rows.map((r) => r.afterStop))).toBeGreaterThan(0);
+  const back = rows.filter((r) => r.afterStop > 0);
+  expect(back.length).toBeGreaterThan(0);
+  record("H3", { browser: browserName, oneGain: { soundCameBack: back.length, of: rows.length, loudestDbfs: +db(Math.max(...rows.map((r) => r.afterStop))).toFixed(1) } });
 });

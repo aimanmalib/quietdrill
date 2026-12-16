@@ -49,13 +49,13 @@ export async function openEngine(page: Page, change?: { file: string; edit: (cod
         return made.get(id)!;
       };
       /** Renders a chain the way the player builds it. `presses` are the moments Stop or "turn down" is pressed. */
-      const render = async (o: { sound: string; level: number; crowd?: number; fadeIn?: number; seconds: number; presses?: [number, "stop" | number][] }) => {
+      const render = async (o: { sound: string; level: number; trim?: number; crowd?: number; fadeIn?: number; seconds: number; presses?: [number, "stop" | number][] }) => {
         const ctx = new OfflineAudioContext(1, o.seconds * rate, rate);
         const tone = o.sound === "check-tone";
         const chain = player.buildChain(ctx, {
           config,
           main: player.toBuffer(ctx, await samples(o.sound)),
-          trim: tone ? config.checkToneTrim : config.trims[o.sound],
+          trim: o.trim ?? (tone ? config.checkToneTrim : config.trims[o.sound]),
           crowd: o.crowd ? { buffer: player.toBuffer(ctx, await samples("murmur")), level: o.crowd } : undefined,
           level: o.level,
           fadeIn: o.fadeIn ?? 0.001,
@@ -78,7 +78,7 @@ export async function openEngine(page: Page, change?: { file: string; edit: (cod
 export type Engine = {
   config: { caps: number[]; trims: Record<string, number>; fadeIn: number[]; settle: number };
   rate: number;
-  render: (o: { sound: string; level: number; crowd?: number; fadeIn?: number; seconds: number; presses?: [number, "stop" | number][] }) => Promise<Float32Array>;
+  render: (o: { sound: string; level: number; trim?: number; crowd?: number; fadeIn?: number; seconds: number; presses?: [number, "stop" | number][] }) => Promise<Float32Array>;
   peak: (y: Float32Array, from?: number, to?: number) => number;
   loudnessDb: (y: Float32Array, rate: number) => number;
 };

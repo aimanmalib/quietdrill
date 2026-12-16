@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import planData from "../../data/plan.json";
-import { en, fill, ms } from "./helpers";
+import { en, fill, ms, record } from "./helpers";
 
 // H9, the printed plan. page.pdf() exists in Chromium only, so playwright.config.ts runs this file there and nowhere else.
 const up = (page: Page, id: string) => page.getByTestId(`dial-${id}`).getByRole("button", { name: fill(en.dials.up, { dial: en.dials[id].label }) });
@@ -51,6 +51,6 @@ test("H9: the full plan prints on exactly one A4 and one Letter page, EN and BM,
     expect(hidden, `${lang}: px of the plan cut off on paper`).toBeLessThanOrEqual(1);
     await page.emulateMedia({ media: null }); // back to normal; "screen" would also apply to page.pdf()
   }
-  console.log(`H9 ${JSON.stringify(counts)}`);
+  record("H9", { browser: "chromium", pages: counts });
   expect(counts).toEqual(["EN A4: 1", "EN Letter: 1", "BM A4: 1", "BM Letter: 1"]);
 });

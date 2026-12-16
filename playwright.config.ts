@@ -15,8 +15,8 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: BASE, trace: "retain-on-failure" },
   projects: [
-    // page.pdf() is Chromium only: the print check (H9) runs there.
-    { name: "webkit-iphone13", use: { ...devices["iPhone 13"] }, testIgnore: "**/print.spec.ts" },
+    // page.pdf() (H9) and recording every frame (H6) exist in Chromium only: those two files run there.
+    { name: "webkit-iphone13", use: { ...devices["iPhone 13"] }, testIgnore: ["**/print.spec.ts", "**/flash.spec.ts"] },
     { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: LIVE ? undefined : {

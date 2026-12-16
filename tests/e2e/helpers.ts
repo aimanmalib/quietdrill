@@ -62,3 +62,82 @@ export async function expectFloor(page: Page) {
   expect(result.overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
   expect(result.small, "touch targets under 44 px").toEqual([]);
 }
+
+/** One measured result, printed as `H4 {…}`. scripts/evidence.mjs reads these lines and writes docs/EVIDENCE.md from them. */
+export const record = (id: string, result: object) => console.log(`${id} ${JSON.stringify(result)}`);
+
+export const phase = (page: Page) => page.locator("section[data-phase]");
+export const dialUp = (page: Page, id: string, m = en) => page.getByTestId(`dial-${id}`).getByRole("button", { name: fill(m.dials.up, { dial: m.dials[id].label }) });
+
+/** What the page sees when the visitor switches to another tab, or comes back. */
+export const setVisibility = (page: Page, state: "hidden" | "visible") =>
+  page.evaluate((value) => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => value });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, state);
+
+/** The start screen, ready for input, with these dial levels set by pressing the buttons. */
+export async function openDrill(page: Page, levels: Record<string, number> = {}, m = en) {
+  await page.goto("/");
+  await expect(page.locator("[data-ready]")).toBeAttached();
+  for (const [id, level] of Object.entries(levels)) for (let i = 0; i < level; i++) await dialUp(page, id, m).click();
+}
+
+/** Every state the drill can show, reached the way a student reaches it. Used by the accessibility and layout checks. */
+export const DRILL_STATES: { name: string; go: (page: Page, m: typeof en) => Promise<void> }[] = [
+  { name: "ready", go: (page, m) => openDrill(page, {}, m) },
+  { name: "ready, dials up", go: (page, m) => openDrill(page, { sound: 4, surprise: 4, crowd: 4 }, m) },
+  { name: "check", go: async (page, m) => { await openDrill(page, { sound: 1 }, m); await start(page, m, "check"); } },
+  { name: "waiting, countdown", go: async (page, m) => { await openDrill(page, { surprise: 1 }, m); await start(page, m, "waiting"); } },
+  { name: "waiting, time bar", go: async (page, m) => { await openDrill(page, { surprise: 2 }, m); await start(page, m, "waiting"); } },
+  { name: "waiting, no clock", go: async (page, m) => { await openDrill(page, { surprise: 4 }, m); await start(page, m, "waiting"); } },
+  { name: "running", go: async (page, m) => { await openDrill(page, { crowd: 2 }, m); await start(page, m, "running"); } },
+  {
+    name: "running, with sound",
+    go: async (page, m) => {
+      await openDrill(page, { sound: 1, crowd: 4 }, m);
+      await start(page, m, "check");
+      await page.getByRole("button", { name: m.check.done }).click();
+      await page.getByRole("button", { name: m.drill.next, exact: true }).click();
+      await expect(page.getByTestId("drill-step")).toHaveAttribute("data-step", "2");
+    },
+  },
+  {
+    name: "paused",
+    go: async (page, m) => {
+      await openDrill(page, {}, m);
+      await start(page, m, "running");
+      await setVisibility(page, "hidden");
+      await setVisibility(page, "visible");
+      await expect(phase(page)).toHaveAttribute("data-phase", "paused");
+    },
+  },
+  {
+    name: "stopped",
+    go: async (page, m) => {
+      await openDrill(page, {}, m);
+      await start(page, m, "running");
+      await page.keyboard.press("Escape");
+      await expect(phase(page)).toHaveAttribute("data-phase", "stopped");
+    },
+  },
+  {
+    name: "after",
+    go: async (page, m) => {
+      await openDrill(page, { crowd: 1 }, m);
+      await start(page, m, "running");
+      for (let step = 1; step < 8; step++) await page.getByRole("button", { name: m.drill.next, exact: true }).click();
+      await page.getByRole("button", { name: m.drill.finish }).click();
+      await page.getByRole("button", { name: m.drill.after.feel.bit }).click();
+      await expect(page.getByTestId("feel-reply")).toBeVisible();
+    },
+  },
+];
+
+async function start(page: Page, m: typeof en, expected: string) {
+  await page.getByRole("button", { name: m.home.start }).click();
+  await expect(phase(page)).toHaveAttribute("data-phase", expected);
+}
+
+/** Opens the site in one language from the first request on, the way a returning visitor has it. */
+export const useLanguage = (page: Page, lang: "en" | "ms", base: string) => page.context().addCookies([{ name: "lang", value: lang, url: base }]);

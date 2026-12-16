@@ -1,14 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import drillData from "../../data/drill.json";
-import { en, expectFloor, fill, watch } from "./helpers";
+import { dialUp as up, en, expectFloor, fill, phase, setVisibility, watch } from "./helpers";
 
 // The drill itself (PRD 5.5 to 5.7): waiting, eight steps, Stop, and the screen after. Once with the mouse,
 // once with the keyboard only. The step texts are read from the data and message files, never typed here.
 const STEPS = drillData.steps.map((s) => s.id);
-const phase = (page: Page) => page.locator("section[data-phase]");
 const step = (page: Page) => page.getByTestId("drill-step");
 const bar = (page: Page) => page.getByTestId("drill-bar");
-const up = (page: Page, id: string) => page.getByTestId(`dial-${id}`).getByRole("button", { name: fill(en.dials.up, { dial: en.dials[id].label }) });
 
 async function open(page: Page) {
   await page.goto("/");
@@ -140,15 +138,9 @@ test("waiting: the countdown, Start it now, a hidden page pauses, and Carry on r
   await expectDrillScreen(page);
 
   // The page is hidden: the clock waits. Coming back shows Carry on, never the alarm.
-  await page.evaluate(() => {
-    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
-    document.dispatchEvent(new Event("visibilitychange"));
-  });
+  await setVisibility(page, "hidden");
   await expect(phase(page)).toHaveAttribute("data-phase", "paused");
-  await page.evaluate(() => {
-    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
-    document.dispatchEvent(new Event("visibilitychange"));
-  });
+  await setVisibility(page, "visible");
   await expect(page.getByRole("heading", { name: en.drill.paused })).toBeFocused();
   await expect(phase(page)).toHaveAttribute("data-phase", "paused");
   await page.getByRole("button", { name: en.drill.carryOn }).click();

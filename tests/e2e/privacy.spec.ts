@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Request } from "@playwright/test";
 import displayData from "../../data/display.json";
-import { en, ms } from "./helpers";
+import { en, ms, record } from "./helpers";
 
 // H7, the privacy sentence measured: 12 marked texts go into every field and into a teacher's link. None may show up in
 // a request, in storage or in a cookie; no other host is called, nothing but GET is sent, and the only cookie is `lang`.
@@ -42,7 +42,7 @@ test("the search itself finds a mark in every form it could travel in", () => {
   expect(found("a page without any of them")).toEqual([]);
 });
 
-test("H7: nothing typed is sent or stored, no other host, only GET, one cookie", async ({ page, context, baseURL }) => {
+test("H7: nothing typed is sent or stored, no other host, only GET, one cookie", async ({ page, context, baseURL, browserName }) => {
   const requests: Request[] = [];
   context.on("request", (r) => requests.push(r));
   const type = async (id: string, text: string) => {
@@ -92,11 +92,17 @@ test("H7: nothing typed is sent or stored, no other host, only GET, one cookie",
     const sent = [url.href, JSON.stringify(await r.allHeaders().catch(() => r.headers())), r.postData() ?? ""].join("\n");
     for (const mark of found(sent)) problems.push(`${mark} in ${url}`);
   }
+  const cookies = await context.cookies();
+  const inStorage = found(JSON.stringify([left, cookies]));
+  const count = (pattern: RegExp) => problems.filter((p) => pattern.test(p)).length;
+  record("H7", {
+    browser: browserName, live: Boolean(process.env.E2E_BASE), marks: MARKS.length, requests: requests.length,
+    otherHosts: count(/^other host/), notGet: count(/^(?!GET)[A-Z]+ /), marksSent: count(/ in https?:/), marksStored: inStorage.length, cookies: cookies.map((c) => c.name),
+  });
   expect(requests.length).toBeGreaterThan(20);
   expect(problems).toEqual([]);
 
   expect(left).toEqual({ local: { [displayData.storageKey]: expect.any(String) }, session: {}, databases: [], caches: [], workers: 0 });
-  const cookies = await context.cookies();
   expect(cookies.map((c) => c.name)).toEqual(["lang"]);
-  expect(found(JSON.stringify([left, cookies]))).toEqual([]);
+  expect(inStorage).toEqual([]);
 });

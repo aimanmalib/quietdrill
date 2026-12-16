@@ -22,9 +22,14 @@ Code and assets in this repository that we did not write. Our own starter kit is
 | qrcode-generator | 2.0.4 | MIT |
 | fast-check (tests only) | 4.11.0 | MIT |
 | @playwright/test (tests only) | 1.65.1 | Apache-2.0 |
+| @axe-core/playwright, with axe-core (tests only) | 4.14.1 | MPL-2.0 |
+| @guidepup/virtual-screen-reader (tests only) | 0.33.0 | MIT |
+| syllable (tests only) | 5.0.1 | MIT |
 | typescript (build only) | 5.9.3 | Apache-2.0 |
 
 `public/audio/practice-voice.mp3` is synthetic speech from a stock text-to-speech voice, made for this project. The sentence is ours. Every other sound is computed in `lib/drill/synth.ts`.
+
+`scripts/live-checks.mjs` also runs [Lighthouse](https://github.com/GoogleChrome/lighthouse) 13.8.0 (Apache-2.0) with `npx`. It is not a dependency.
 
 Licenses were read from each package's `package.json` in `node_modules` at install time.
 

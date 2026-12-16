@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import * as machine from "../lib/drill/machine.ts";
-import { check, COVERAGE } from "./support/drill-property.mjs";
+import { check, COVERAGE, randomOnly } from "./support/drill-property.mjs";
 import { root, rules } from "./support/data.mjs";
 
 const SEED = 20261216;
@@ -51,7 +51,7 @@ test("every rule has a mutant, and the property catches all of them", async (t) 
   assert.deepEqual([...new Set(MUTANTS.map(([name]) => name[0]))], ["1", "2", "3", "4", "5", "6", "7", "8"]);
   const dir = mkdtempSync(join(tmpdir(), "quietdrill-mutants-"));
   try {
-    const missed = [];
+    const missed = [], missedByRandom = [];
     for (const [i, [name, file, code, change]] of MUTANTS.entries()) {
       const copy = join(dir, String(i));
       cpSync(join(root, "lib", "drill"), copy, { recursive: true });
@@ -60,10 +60,13 @@ test("every rule has a mutant, and the property catches all of them", async (t) 
       writeFileSync(join(copy, file), source.replace(code, () => change));
       const mutant = await import(pathToFileURL(join(copy, "machine.ts")).href);
       const { broken, played } = check(mutant, rules, { runs: RUNS, seed: SEED, stopAtFirst: true });
+      const random = check(mutant, rules, { runs: RUNS, seed: SEED, stopAtFirst: true, from: randomOnly });
+      if (Object.keys(random.broken).length === 0) missedByRandom.push(name);
       if (Object.keys(broken).length === 0) missed.push(name);
       else t.diagnostic(`caught after ${played}: ${name} -> ${Object.keys(broken).join("; ")}`);
     }
-    t.diagnostic(`H2 ${JSON.stringify({ mutants: MUTANTS.length, caught: MUTANTS.length - missed.length })}`);
+    const reached = check(machine, rules, { runs: RUNS, seed: SEED, from: randomOnly }).coverage["step 6 with sound"];
+    t.diagnostic(`H2 ${JSON.stringify({ mutants: MUTANTS.length, caught: MUTANTS.length - missed.length, caughtByRandomPresses: MUTANTS.length - missedByRandom.length, missedByRandom, randomReachedStep6WithSound: reached })}`);
     assert.deepEqual(missed, []);
   } finally {
     rmSync(dir, { recursive: true, force: true });

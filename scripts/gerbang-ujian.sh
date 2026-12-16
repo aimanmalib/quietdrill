@@ -29,6 +29,9 @@ run_tests() { # $1 = label, $2 = pattern of the summary line that proves tests r
   echo "gate: $label ok: $line"
 }
 
+# scripts/evidence.mjs reads this line: the numbers below belong to this commit, and to nothing else.
+printf 'gate: commit %s, %s uncommitted\n' "$(git rev-parse HEAD)" "$(git status --porcelain | wc -l | tr -d ' ')"
+
 step "unit tests"
 run_tests unit '(^|[^a-z])pass [1-9][0-9]*' npm test
 

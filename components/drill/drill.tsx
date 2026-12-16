@@ -62,10 +62,11 @@ export function Drill() {
   }, [state.lastRun, setLastRun]);
   const send = (action: Parameters<Session["send"]>[0]) => session?.send(action);
 
-  // Esc is Stop, from the moment Start is pressed.
+  // Esc is Stop, from the moment Start is pressed. In the volume check nothing has started yet: Esc goes back to the dials.
   useEffect(() => {
-    if (!isActive(state)) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && session?.send({ type: "STOP" });
+    const inCheck = state.phase === "check";
+    if (!inCheck && !isActive(state)) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && session?.send({ type: inCheck ? "HOME" : "STOP" });
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [state, session]);

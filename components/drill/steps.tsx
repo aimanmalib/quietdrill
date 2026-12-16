@@ -14,6 +14,8 @@ import { stepExtra } from "@/components/drill/link-note";
 
 export const wrap = "h-auto max-w-full py-2 text-center whitespace-normal";
 const small = `${wrap} min-h-touch aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:text-muted-foreground`;
+// Large text on a narrow phone: both bar buttons shrink as far as their word, so Stop never leaves the screen.
+const barButton = "h-14 min-w-min shrink grow-0 basis-28 px-1.5 text-lg";
 const SURPRISE = dialData.dials.find((d) => d.id === "surprise")!.levels.map((l) => l.id);
 
 /** Moves keyboard and screen reader focus to a heading each time `key` changes. */
@@ -120,11 +122,11 @@ export function DrillBar({ state, onNext, onStop }: { state: State; onNext: () =
   const last = state.step === drillData.steps.length;
   return (
     <div role="group" aria-label={t("drill.controls")} className="fixed inset-x-0 bottom-0 z-20 h-bar border-t-2 border-border bg-background" data-testid="drill-bar">
-      <div className="mx-auto flex h-full max-w-content items-center gap-3 px-5 sm:px-8">
+      <div className="mx-auto flex h-full max-w-content items-center gap-2 px-[min(1.25rem,6vw)] sm:px-8">
         {state.phase === "running" ? (
-          <Button type="button" size="lg" className="h-14 min-w-28 text-lg" onClick={onNext}>{t(last ? "drill.finish" : "drill.next")}</Button>
+          <Button type="button" size="lg" className={barButton} onClick={onNext}>{t(last ? "drill.finish" : "drill.next")}</Button>
         ) : null}
-        <Button type="button" size="lg" className="ml-auto h-14 min-w-28 bg-stop text-lg text-stop-foreground hover:bg-stop/90" onClick={onStop}>
+        <Button type="button" size="lg" className={`${barButton} ml-auto bg-stop text-stop-foreground hover:bg-stop/90`} onClick={onStop}>
           {t("drill.stop")}
         </Button>
       </div>

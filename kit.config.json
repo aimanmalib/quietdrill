@@ -1,0 +1,18 @@
+{
+  "name": "Quiet Drill",
+  "slug": "quietdrill",
+  "url": "http://localhost:3000",
+  "repo": "",
+  "slides": "",
+  "video": "",
+  "event": "Sample Hackathon 2026",
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "ms"
+  ],
+  "theme": "light",
+  "accent": "",
+  "radius": 14,
+  "currencySymbol": "RM"
+}

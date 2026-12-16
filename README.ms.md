@@ -6,7 +6,8 @@
 <a href="https://quietdrill.aimanmalib.com">▶︎ Laman hidup, tanpa daftar</a> · <a href="README.md">English</a></p>
 
 Dibina untuk **Hack4Service: AcessHack** (Disember 2026). README penuh, bukti dan panduan juri ditulis dalam bahasa
-Inggeris: [README.md](README.md), [JUDGE.md](JUDGE.md), [docs/EVIDENCE.md](docs/EVIDENCE.md).
+Inggeris: [README.md](README.md), [JUDGE.md](JUDGE.md), [docs/EVIDENCE.md](docs/EVIDENCE.md),
+[docs/VIDEO-TRANSCRIPT.md](docs/VIDEO-TRANSCRIPT.md).
 
 ![Tiga skrin: halaman pertama pada iPhone, halaman yang sama dalam bahasa Melayu pada telefon selebar 320 px, dan tema warna Malap](docs/images/6-three-screens.png)
 

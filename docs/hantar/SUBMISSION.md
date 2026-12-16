@@ -48,7 +48,7 @@ The goal is not to make anyone put up with more noise. It is to know what happen
 
 ### Privacy, autonomy and diverse needs
 
-It works with no sound, with a keyboard, and with large text. It never flashes. Colors and movement can be changed on the page, or follow the device. I have checked it with automated tools and a simulated screen reader, not yet with people who use one. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up, and nothing a student types is saved or sent. There is a Malay version too.
+It works with no sound, with a keyboard, and with large text. It never flashes. Colors and movement can be changed on the page, or follow the device. I have checked it with automated tools and a simulated screen reader, not yet with people who use one. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up, and nothing a student types is saved or sent. There is a Malay version too. The video has captions, and every word of it, with what each scene shows, is written out at https://github.com/aimanmalib/quietdrill/blob/main/docs/VIDEO-TRANSCRIPT.md
 
 ### What we know, and what we don't
 
@@ -60,7 +60,7 @@ In one small study, step-by-step practice in person taught young autistic childr
 
 *Creativity & Originality.* Social stories and picture schedules for fire drills exist. I did not find a tool that gives the student separate control of the sound, the timing and the crowd. Here the student holds all three dials, and a teacher's link cannot move them.
 
-*Execution & Functionality.* The whole drill runs in the browser with no account: eight steps, five alarm sounds, a printable plan and a teacher link. One rule, "nothing goes above what you set", is checked across 10,000 generated button sequences. The sound limit is measured in two browser engines.
+*Execution & Functionality.* The whole drill runs in the browser with no account: eight steps, five alarm sounds, a printable plan and a teacher link. One rule, "nothing goes above what you set", is checked across 10,000 generated button sequences. The sound limit is measured in three browser engines.
 
 *Accessibility & Inclusive Design.* It works with no sound, with a keyboard, and with large text. It never flashes. The student sets every level and can stop at any moment. Nothing they type is saved or sent.
 

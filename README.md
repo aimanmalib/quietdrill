@@ -176,6 +176,7 @@ system libraries the browsers need.
 
 [docs/EVIDENCE.md](docs/EVIDENCE.md) has twelve promises (H1 to H12), each with its goal and the measured result.
 [docs/SCREEN-READER.md](docs/SCREEN-READER.md) is the full transcript of a simulated screen reader going through a drill.
+[docs/VIDEO-TRANSCRIPT.md](docs/VIDEO-TRANSCRIPT.md) has every word of the demo video and what each scene shows.
 
 ### Does it keep its promise?
 

@@ -63,7 +63,7 @@ export function Dial({ id, level, moved, onSet, children }: { id: DialId; level:
             className="qd-range"
           />
           {/* Five marks show the levels; no numbers. */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-0 flex justify-between" aria-hidden="true">
+          <div className="qd-ticks pointer-events-none absolute inset-x-3 bottom-0 flex justify-between" aria-hidden="true">
             {LEVELS[id].map((step, i) => (
               <span key={step} className={cn("h-1.5 w-0.5 rounded-full", i <= level ? "bg-primary" : "bg-input")} />
             ))}

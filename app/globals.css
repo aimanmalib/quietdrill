@@ -341,3 +341,43 @@ html {
     break-inside: avoid;
   }
 }
+
+/* Forced colors (Windows contrast themes). The browser paints every background as the page color, so a filled button
+   would read as plain text and a chosen option would look like the others. Every control gets a line, a chosen one is
+   filled with the reader's own highlight color, and the dial and the scene keep the system colors from app/tokens.css. */
+@media (forced-colors: active) {
+  button,
+  [data-slot="button"],
+  label:has(> input[type="radio"]) {
+    forced-color-adjust: none;
+    background-color: ButtonFace;
+    color: ButtonText;
+    border-style: solid;
+    border-color: ButtonText;
+    border-width: calc(var(--space-unit) / 4);
+  }
+  [aria-pressed="true"],
+  label:has(> input:checked) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .qd-range,
+  .qd-ticks,
+  svg {
+    forced-color-adjust: none;
+  }
+  /* The buttons' own focus ring is a shadow, which forced colors remove. */
+  :focus-visible {
+    outline-style: solid;
+    outline-color: Highlight;
+    outline-width: calc(var(--space-unit) / 4);
+    outline-offset: calc(var(--space-unit) / 4);
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

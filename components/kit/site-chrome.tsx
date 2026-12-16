@@ -24,7 +24,7 @@ export async function PracticeStrip() {
 export async function SiteHeader() {
   const { t } = await getT();
   return (
-    <header className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-1 sm:px-8">
+    <header data-chrome className="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-1 sm:px-8">
       <Link href="/" prefetch={false} aria-label={t("nav.home")} className="inline-flex min-h-touch items-center">
         <Logo />
       </Link>
@@ -50,7 +50,7 @@ export async function SiteFooter() {
     { href: config.repo, label: t("footer.source") },
   ].filter((link) => link.href);
   return (
-    <footer className="mt-section border-t">
+    <footer data-chrome className="mt-section border-t">
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
         <p className="text-muted-foreground">{t("footer.built")}</p>
         <nav aria-label={t("nav.footer")} className="flex flex-wrap items-center gap-x-6">

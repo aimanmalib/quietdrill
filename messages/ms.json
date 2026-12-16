@@ -180,7 +180,91 @@
     "problem": "Bunyi tidak boleh dimainkan di sini. Setiap langkah boleh dibuat tanpa bunyi."
   },
   "drill": {
-    "interim": "Latihan sudah bermula. Langkah-langkahnya akan datang dalam versi seterusnya laman ini.",
-    "stop": "Berhenti"
+    "stop": "Berhenti",
+    "next": "Seterusnya",
+    "finish": "Selesai",
+    "back": "Kembali",
+    "quieter": "Perlahankan bunyi",
+    "soundIsOff": "Bunyi sudah tiada",
+    "stepOf": "Langkah {n} daripada {total}",
+    "silent": "Penggera berbunyi, tanpa suara",
+    "controls": "Kawalan latihan",
+    "wait": {
+      "countdown": "Penggera berbunyi dalam 10 saat.",
+      "half-minute": "Penggera akan berbunyi bila-bila masa dalam 30 saat lagi.",
+      "two-minutes": "Penggera akan berbunyi bila-bila masa dalam 2 minit lagi.",
+      "five-minutes": "Penggera akan berbunyi bila-bila masa dalam 5 minit lagi.",
+      "fiveBody": "Biarkan laman ini terbuka dan buat perkara lain berdekatan, seperti membaca atau melukis. Jika kamu buka laman lain, latihan menunggu kamu.",
+      "now": "Mulakan sekarang",
+      "dark": "Jika skrin kamu gelap, latihan berhenti sekejap.",
+      "seconds": "{n} s"
+    },
+    "paused": "Berhenti sekejap, kerana laman ini tersembunyi.",
+    "carryOn": "Teruskan",
+    "stopped": {
+      "title": "Sudah berhenti.",
+      "body": "Bunyi sudah tiada. Tiada apa lagi akan berlaku."
+    },
+    "after": {
+      "title": "Kamu sudah melalui seluruh latihan.",
+      "ask": "Bagaimana tadi? Kamu boleh langkau soalan ini.",
+      "feel": {
+        "okay": "Okey",
+        "bit": "Agak banyak",
+        "much": "Terlalu banyak"
+      },
+      "reply": {
+        "okay": "Baik untuk tahu. Kamu boleh buat yang sama lagi, atau berhenti di sini. Kedua-duanya okey.",
+        "bit": "Terima kasih kerana beritahu. Kamu boleh turunkan satu dail sebelum kali seterusnya.",
+        "bitZero": "Terima kasih kerana beritahu. Ketiga-tiga dail sudah di kosong. Kamu boleh berhenti di sini.",
+        "much": "Okey. Itu cukup untuk hari ini. Ketiga-tiga dail di kosong."
+      }
+    },
+    "volumeUp": "Kelantangan kamu mungkin masih tinggi. Turunkan dahulu sebelum buka apa-apa lagi.",
+    "plan": "Buat pelan saya",
+    "scene": "Latihan. {where}",
+    "where": {
+      "classroom": "Di dalam kelas.",
+      "door": "Di pintu kelas.",
+      "hallway": "Di koridor.",
+      "outside": "Di luar."
+    },
+    "steps": {
+      "alarm": {
+        "title": "Penggera berbunyi.",
+        "body": "Penggera kebakaran bermaksud keluar dari bangunan. Yang ini latihan."
+      },
+      "leave-work": {
+        "title": "Tinggalkan kerja. Bersedia untuk keluar.",
+        "body": "Kerja kamu tidak perlu disiapkan dahulu."
+      },
+      "leave-things": {
+        "title": "Tinggalkan barang.",
+        "body": "Beg kekal di sini. Jika pelindung telinga atau fon kepala dalam capaian tangan, ambil. Jangan patah balik untuknya."
+      },
+      "line-up": {
+        "title": "Beratur di pintu.",
+        "body": "Kamu boleh minta jadi yang pertama atau terakhir.",
+        "bodyAlone": "Di sini cuma kamu dan cikgu. Di sekolah, kelas kamu beratur juga."
+      },
+      "walk-out": {
+        "title": "Keluar bersama kelas.",
+        "body": "Jalan, jangan lari. Kamu boleh tutup telinga.",
+        "titleAlone": "Keluar bersama cikgu.",
+        "bodyAlone": "Jalan, jangan lari. Kamu boleh tutup telinga. Di sekolah, kelas kamu keluar bersama."
+      },
+      "meeting-place": {
+        "title": "Pergi ke tempat berkumpul.",
+        "body": "Tempatnya di luar, jauh dari bangunan."
+      },
+      "names": {
+        "title": "Tunggu nama dipanggil.",
+        "body": "Kekal di sini walaupun penggera berhenti. Bila dengar nama kamu, jawab atau angkat tangan."
+      },
+      "go-back": {
+        "title": "Masuk semula hanya bila cikgu beritahu.",
+        "body": "Cikgu beritahu sekarang. Latihan tamat."
+      }
+    }
   }
 }

@@ -7,7 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Dial, levelName } from "@/components/drill/dial";
 import { Scene } from "@/components/drill/scene";
 import { VolumeCheck } from "@/components/drill/volume-check";
-import { initialState, isActive } from "@/lib/drill/machine.ts";
+import { DrillBar, Paused, SmallControls, StepCard, Waiting, wrap } from "@/components/drill/steps";
+import { Ending } from "@/components/drill/ending";
+import drillData from "@/data/drill.json";
+import { initialState, isActive, loudness } from "@/lib/drill/machine.ts";
 import type { Session, Snapshot } from "@/lib/drill/session.ts";
 import type { DialId, Level } from "@/lib/drill/types.ts";
 import { createBrowserSession } from "@/lib/drill-browser";
@@ -16,7 +19,14 @@ import { defaultAlarm, soundOf } from "@/lib/drill-data";
 const DIALS: DialId[] = ["sound", "surprise", "crowd"];
 const FIRST: Snapshot = { state: initialState(), tone: false, awake: false };
 const none = () => () => {};
-const wrap = "h-auto max-w-full py-2 text-center whitespace-normal";
+type Zone = keyof typeof drillData.camera.zones;
+
+/** Where the drill is in the scene. Before the first step (waiting), the student is still in the classroom. */
+function placeOf(state: Snapshot["state"]) {
+  const step = drillData.steps[Math.max(1, state.step) - 1];
+  const zone = step.scene as Zone;
+  return { zone, place: { zone: drillData.camera.zones[zone] as [number, number], you: step.you, teacher: step.teacher, moveS: drillData.camera.moveS } };
+}
 
 /** The product: scene, three dials and Start on one screen. The drill itself runs on the same page. */
 export function Drill() {
@@ -47,6 +57,12 @@ export function Drill() {
     return () => window.removeEventListener("keydown", onKey);
   }, [state, session]);
 
+  // A drill starts at the top of the page, with the scene in view.
+  const active = isActive(state);
+  useEffect(() => {
+    if (active) window.scrollTo({ top: 0 });
+  }, [active]);
+
   const setDial = (dial: DialId, level: Level) => {
     send({ type: "SET", dial, level });
     setMoved((before) => (before.has(dial) ? before : new Set(before).add(dial)));
@@ -57,14 +73,22 @@ export function Drill() {
     crowd: levelName(t, "crowd", state.dials.crowd),
   });
 
+  const home = state.phase === "ready" || state.phase === "check";
+  const { zone, place } = placeOf(state);
   return (
-    <section aria-labelledby="home-title" data-phase={state.phase} data-ready={session ? "true" : undefined}>
-      <div className="mx-auto max-w-content px-5 pt-2 sm:px-8 wide:grid wide:grid-cols-[1.25fr_1fr] wide:items-end wide:gap-10 wide:pt-2">
-        <h1 id="home-title" className="text-7xl font-bold tracking-display">{t("home.title")}</h1>
-        <p className="mt-2 max-w-line text-lg leading-[1.4] text-muted-foreground wide:mt-0">{t("home.lead")}</p>
-      </div>
-      <div className="mt-2 wide:mt-3">
-        <Scene dials={state.dials} label={t("home.scene")} you={t("home.you")} />
+    <section aria-labelledby={home ? "home-title" : undefined} aria-label={home ? undefined : t("home.title")} data-phase={state.phase} data-ready={session ? "true" : undefined} data-drill-active={active || undefined}>
+      {home ? (
+        <div className="mx-auto max-w-content px-5 pt-2 sm:px-8 wide:grid wide:grid-cols-[1.25fr_1fr] wide:items-end wide:gap-10 wide:pt-2">
+          <h1 id="home-title" className="text-7xl font-bold tracking-display">{t("home.title")}</h1>
+          <p className="mt-2 max-w-line text-lg leading-[1.4] text-muted-foreground wide:mt-0">{t("home.lead")}</p>
+        </div>
+      ) : null}
+      <div className={home ? "mt-2 wide:mt-3" : undefined}>
+        {home ? (
+          <Scene dials={state.dials} label={t("home.scene")} you={t("home.you")} />
+        ) : (
+          <Scene dials={state.live} rings={loudness(state)} place={place} label={t("drill.scene", { where: t(`drill.where.${zone}`) })} you={t("home.you")} />
+        )}
       </div>
 
       {problem ? (
@@ -127,20 +151,32 @@ export function Drill() {
             </div>
           </div>
         </>
+      ) : state.phase === "waiting" ? (
+        <>
+          <Waiting state={state} awake={snap.awake} onStartNow={() => send({ type: "START_NOW" })} />
+          <DrillBar state={state} onNext={() => send({ type: "NEXT" })} onStop={() => send({ type: "STOP" })} />
+          <div className="h-bar" />
+        </>
+      ) : state.phase === "paused" ? (
+        <>
+          <Paused onCarryOn={() => send({ type: "RESUME" })} />
+          <DrillBar state={state} onNext={() => send({ type: "NEXT" })} onStop={() => send({ type: "STOP" })} />
+          <div className="h-bar" />
+        </>
+      ) : state.phase === "running" ? (
+        <>
+          <StepCard state={state} />
+          {/* In the DOM after the step and before the small buttons: Tab goes Next, Stop, Back, Turn the sound down. */}
+          <DrillBar state={state} onNext={() => send({ type: "NEXT" })} onStop={() => send({ type: "STOP" })} />
+          <SmallControls state={state} onBack={() => send({ type: "BACK" })} onQuieter={() => send({ type: "QUIETER" })} />
+        </>
       ) : (
-        // Until the eight steps arrive (next slice): the drill is running, and Stop ends it.
-        <div className="mx-auto max-w-content px-5 py-6 sm:px-8" data-testid="drill-interim">
-          {isActive(state) ? (
-            <div className="flex flex-wrap items-center gap-4">
-              <p className="max-w-line">{t("drill.interim")}</p>
-              <Button type="button" size="lg" className="bg-stop text-stop-foreground hover:bg-stop/90" onClick={() => send({ type: "STOP" })}>
-                {t("drill.stop")}
-              </Button>
-            </div>
-          ) : (
-            <Button type="button" variant="outline" size="lg" onClick={() => send({ type: "HOME" })}>{t("check.back")}</Button>
-          )}
-        </div>
+        <Ending
+          state={state}
+          onFeel={(feel) => send({ type: "FEEL", feel })}
+          onDown={(dial, level) => send({ type: "SET", dial, level })}
+          onHome={() => send({ type: "HOME" })}
+        />
       )}
     </section>
   );

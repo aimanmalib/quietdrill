@@ -212,11 +212,36 @@ function Camera({ view, className, children }: { view: readonly [number, number]
   );
 }
 
+/** Where the drill is: the zone the camera shows on a phone, and where the student and the teacher stand. */
+export type DrillPlace = { zone: readonly [number, number]; you: number; teacher: number; moveS: number };
+
+/** Moves smoothly to x, but only when x changes because the student pressed something. */
+function Mover({ x, seconds, children }: { x: number; seconds: number; children: ReactNode }) {
+  return (
+    <g className="qd-move" style={{ transform: `translateX(${x}px)`, transitionDuration: `${seconds}s` }}>
+      {children}
+    </g>
+  );
+}
+
 /**
- * The scene for the start screen. Two cameras: the whole strip from the `wide` breakpoint up, and on smaller
+ * The scene. On the start screen it has two cameras: the whole strip from the `wide` breakpoint up, and on smaller
  * screens the part with the clock, the alarm and the hallway, so the effect of all three dials is visible at once.
+ * During a drill (`place`), the small camera follows the current zone and the student and teacher walk through it.
+ * `rings` is how loud the alarm is right now; without it the rings show the Sound dial.
  */
-export function Scene({ dials, label, you }: { dials: Dials; label: string; you: string }) {
+export function Scene({ dials, label, you, place, rings }: { dials: Dials; label: string; you: string; place?: DrillPlace; rings?: number }) {
+  const people = place ? (
+    <>
+      <Mover x={place.teacher} seconds={place.moveS}><Person x={0} kind="teacher" /></Mover>
+      <Mover x={place.you} seconds={place.moveS}><Person x={0} kind="student" label={you} /></Mover>
+    </>
+  ) : (
+    <>
+      <Person x={470} kind="teacher" />
+      <Person x={372} kind="student" label={you} />
+    </>
+  );
   const content = (
     <>
       <Backdrop />
@@ -224,15 +249,27 @@ export function Scene({ dials, label, you }: { dials: Dials; label: string; you:
       <Hallway />
       <Outside />
       <ClockSector deg={clockDegs[dials.surprise]} />
-      <AlarmBox sound={dials.sound} />
+      <AlarmBox sound={rings ?? dials.sound} />
       <Crowd level={dials.crowd} />
-      <Person x={470} kind="teacher" />
-      <Person x={372} kind="student" label={you} />
+      {people}
     </>
   );
+  const small = place ? (
+    <Camera view={[0, place.zone[1] - place.zone[0]]} className="wide:hidden">
+      <Mover x={-place.zone[0]} seconds={place.moveS}>{content}</Mover>
+    </Camera>
+  ) : (
+    <Camera view={CAMERAS.start} className="wide:hidden">{content}</Camera>
+  );
   return (
-    <div role="img" aria-label={label} className="relative h-scene-start overflow-hidden bg-wall wide:h-scene-wide" data-testid="scene">
-      <Camera view={CAMERAS.start} className="wide:hidden">{content}</Camera>
+    <div
+      role="img"
+      aria-label={label}
+      className={`relative overflow-hidden bg-wall wide:h-scene-wide ${place ? "h-scene-drill" : "h-scene-start"}`}
+      data-testid="scene"
+      data-you={place?.you}
+    >
+      {small}
       <Camera view={CAMERAS.whole} className="max-wide:hidden">{content}</Camera>
     </div>
   );

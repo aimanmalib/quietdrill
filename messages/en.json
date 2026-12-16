@@ -180,7 +180,91 @@
     "problem": "Sound isn't available here. Every step works without sound."
   },
   "drill": {
-    "interim": "The drill has started. The steps are coming in the next version of this page.",
-    "stop": "Stop"
+    "stop": "Stop",
+    "next": "Next",
+    "finish": "Finish",
+    "back": "Back",
+    "quieter": "Turn the sound down",
+    "soundIsOff": "The sound is off",
+    "stepOf": "Step {n} of {total}",
+    "silent": "Alarm on, silent",
+    "controls": "Drill controls",
+    "wait": {
+      "countdown": "The alarm starts in 10 seconds.",
+      "half-minute": "The alarm will start some time in the next 30 seconds.",
+      "two-minutes": "The alarm will start some time in the next 2 minutes.",
+      "five-minutes": "The alarm will start some time in the next 5 minutes.",
+      "fiveBody": "Leave this page open and do something else nearby, like reading or drawing. If you switch to another page, the drill waits for you.",
+      "now": "Start it now",
+      "dark": "If your screen goes dark, the drill pauses.",
+      "seconds": "{n} s"
+    },
+    "paused": "Paused, because this page was hidden.",
+    "carryOn": "Carry on",
+    "stopped": {
+      "title": "Stopped.",
+      "body": "The sound is off. Nothing else will happen."
+    },
+    "after": {
+      "title": "You went through the whole drill.",
+      "ask": "How was it? You can skip this.",
+      "feel": {
+        "okay": "Okay",
+        "bit": "A bit much",
+        "much": "Too much"
+      },
+      "reply": {
+        "okay": "Good to know. You can do the same again, or stop here. Both are fine.",
+        "bit": "Thanks for saying so. You could turn one dial down before the next time.",
+        "bitZero": "Thanks for saying so. All three dials are already at zero. You can stop here.",
+        "much": "Okay. That is enough for today. All three dials are at zero."
+      }
+    },
+    "volumeUp": "Your volume may still be up. Turn it down before you open anything else.",
+    "plan": "Make my plan",
+    "scene": "The drill. {where}",
+    "where": {
+      "classroom": "In the classroom.",
+      "door": "At the classroom door.",
+      "hallway": "In the hallway.",
+      "outside": "Outside."
+    },
+    "steps": {
+      "alarm": {
+        "title": "The alarm starts.",
+        "body": "A fire alarm means leave the building. This one is practice."
+      },
+      "leave-work": {
+        "title": "Leave your work. Get ready to go.",
+        "body": "You do not need to finish it."
+      },
+      "leave-things": {
+        "title": "Leave your things.",
+        "body": "Your bag stays here. If your ear muffs or headphones are within reach, take them. Do not go back for them."
+      },
+      "line-up": {
+        "title": "Line up at the door.",
+        "body": "You can ask to be first or last in line.",
+        "bodyAlone": "Here it is just you and your teacher. At school, your class lines up too."
+      },
+      "walk-out": {
+        "title": "Walk out with your class.",
+        "body": "Walk, don't run. You can cover your ears.",
+        "titleAlone": "Walk out with your teacher.",
+        "bodyAlone": "Walk, don't run. You can cover your ears. At school, your class comes too."
+      },
+      "meeting-place": {
+        "title": "Go to the meeting place.",
+        "body": "It is outside, away from the building."
+      },
+      "names": {
+        "title": "Wait while names are called.",
+        "body": "Stay here, even if the alarm stops. When you hear your name, answer or put up your hand."
+      },
+      "go-back": {
+        "title": "Go back in only when your teacher says so.",
+        "body": "Your teacher says it now. The drill is over."
+      }
+    }
   }
 }

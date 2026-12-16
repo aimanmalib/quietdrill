@@ -10,7 +10,7 @@ export default async function Home() {
     <>
       <Drill />
       {/* The story under the product (why three dials, the plan, questions) arrives with the about page. */}
-      <div className="mx-auto mt-8 flex max-w-content flex-wrap gap-x-8 px-5 sm:px-8">
+      <div data-chrome data-start-only className="mx-auto mt-8 flex max-w-content flex-wrap gap-x-8 px-5 sm:px-8">
         <Link href="/plan" prefetch={false} className={linkClass}>{t("home.planLink")}</Link>
         <Link href="/teacher" prefetch={false} className={linkClass}>{t("home.teacherLink")}</Link>
       </div>

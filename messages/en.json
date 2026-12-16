@@ -527,5 +527,11 @@
         "a": "Yes. Sound starts at zero, and every step works that way."
       }
     }
+  },
+  "share": {
+    "dials": "Three dials",
+    "zero": "All start at zero",
+    "flash": "Never flashes",
+    "event": "Hack4Service: AcessHack 2026"
   }
 }

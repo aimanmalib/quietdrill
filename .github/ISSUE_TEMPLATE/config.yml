@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A safety problem (a dial going up, a loud sound, a flash)
+    url: https://github.com/aimanmalib/quietdrill/security/advisories/new
+    about: Report it privately, please.

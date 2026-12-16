@@ -1,0 +1,39 @@
+# Changelog
+
+Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
+(`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
+
+## v0.9.1, 2026-12-16
+
+- The share card and the repository card show the real scene with every dial at zero.
+- A UK source on how often schools hold fire drills, listed on the About page.
+- README, Malay README, judge guide, community files and six pictures taken from the live site.
+
+## v0.9.0, 2026-12-16 (feature freeze)
+
+- The outside of the scene has its own daylight color, a sun and a hedge.
+- The example plan on the first page is shown as the sheet alone.
+
+## v0.4.1, 2026-12-16
+
+- My plan can add a second printed page with the eight drill steps as pictures.
+
+## v0.4.0, 2026-12-16
+
+- Works with Windows contrast themes (forced colors). A "More contrast" choice in Display.
+- Text spacing (WCAG 1.4.12) checked on every page at 320 px. Firefox runs the drill and the sound tests.
+
+## v0.3.0 to v0.3.3, 2026-12-16
+
+- The rest of the first page, the About page with sources and the eight W3C objectives, and the Display panel.
+- Fixes found by measuring: Stop off the screen at large text, a Malay button that overflowed, Esc in the volume
+  check, and a phone camera that moved too fast.
+
+## v0.2.0 and v0.2.1, 2026-12-16
+
+- The drill: waiting, eight steps, Stop, Back, Turn the sound down, and what comes after.
+- My plan, the printed sheet, and the teacher link with a QR code.
+
+## v0.1.0 and v0.1.1, 2026-12-16
+
+- First deploy, and the first rollback test.

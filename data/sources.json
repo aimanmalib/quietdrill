@@ -12,6 +12,17 @@
       }
     },
     {
+      "id": "uk-schools-fire",
+      "name": "UK Department for Communities and Local Government",
+      "url": "https://assets.publishing.service.gov.uk/media/5a79a9b9e5274a684690b2f7/fsra-educational-premises.pdf",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "UK fire safety guidance for schools says there should be a fire drill at least once a year, and preferably one a term.",
+        "ms": "Panduan keselamatan kebakaran UK untuk sekolah menyatakan latihan kebakaran patut diadakan sekurang-kurangnya sekali setahun, dan sebaik-baiknya sekali setiap penggal."
+      }
+    },
+    {
       "id": "shaw-2025",
       "name": "Shaw et al., 2025",
       "url": "https://doi.org/10.15585/mmwr.ss7402a1",

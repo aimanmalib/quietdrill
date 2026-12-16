@@ -527,5 +527,11 @@
         "a": "Boleh. Bunyi bermula pada kosong, dan setiap langkah boleh dibuat begitu."
       }
     }
+  },
+  "share": {
+    "dials": "Tiga dail",
+    "zero": "Semua bermula pada kosong",
+    "flash": "Tiada kilatan",
+    "event": "Hack4Service: AcessHack 2026"
   }
 }

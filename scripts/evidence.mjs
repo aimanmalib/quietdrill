@@ -1,5 +1,5 @@
 // Writes docs/EVIDENCE.md and docs/SCREEN-READER.md from what the tests printed. No number is typed by hand.
-//   node scripts/evidence.mjs gate.log live.log   read two finished runs
+//   node scripts/evidence.mjs gate.log live.log …  read finished runs
 //   node scripts/evidence.mjs                     run the test gate and the live checks now, then write
 //   node scripts/evidence.mjs --check             is the evidence still about this code? (only docs/ may have changed)
 // Ends with an error, and writes nothing, when a result is missing, misses its goal, or belongs to another commit.
@@ -111,8 +111,8 @@ const ROWS = [
     both(h10) && both(h10Pages) && h10.every((r) => r.stopOnScreen === r.of),
     `Stop on the screen in ${sum(h10, "stopOnScreen")} of ${sum(h10, "of")} layouts, 0 pages scroll sideways in ${sum(h10Pages, "pagesWithoutSidewaysScroll")} checks; ${browsers(h10)}`],
   ["H11", "Lighthouse on the live site, mobile", "Accessibility 100; Performance 90 or more, median of 3 runs",
-    h11.length === 4 && h11.every((r) => r.accessibility === 100 && r.performance >= 90),
-    h11.map((r) => `\`${r.page}\` ${r.accessibility} / ${r.performance}`).join(", ") + ` (Lighthouse ${h11[0].version})`],
+    h11.length === 4 && h11.every((r) => r.accessibility === 100 && r.performance >= 90 && r.slowestMachineIndex >= 1000),
+    h11.map((r) => `\`${r.page}\` ${r.accessibility} / ${r.performance}`).join(", ") + ` (accessibility / performance, Lighthouse ${h11[0].version}, on a machine with a speed index of ${n(Math.min(...h11.map((r) => r.slowestMachineIndex)))}; 1,000 is the least Lighthouse asks for)`],
   ["H12", "Going back to the last version", "Up, back and up again; every page answers 200 each time",
     h12.steps.length === 3 && h12.steps.every((s) => s.codes.length === 4 && s.codes.every((c) => c === 200)),
     h12.steps.map((s) => `${s.what} ${s.version}: ${s.codes.join(" ")}`).join("; ")],

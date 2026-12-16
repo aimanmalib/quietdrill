@@ -2,18 +2,15 @@
 // with a rollback in between (H12). Prints `H1 {…}` lines for scripts/evidence.mjs.
 //   node scripts/live-checks.mjs                  measure what is live now
 //   node scripts/live-checks.mjs --deploy v1.2.3  put this commit live, roll back, put it live again, then measure
+//   … --no-lighthouse                             leave Lighthouse to another machine: node scripts/lighthouse.mjs
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const { url } = JSON.parse(readFileSync(join(root, "kit.config.json"), "utf8"));
 const PAGES = ["/", "/plan", "/teacher", "/about"];
-const LIGHTHOUSE = "lighthouse@13.8.0"; // run with npx, not installed: it would double the size of node_modules
-const RUNS = 3;
 const record = (id, result) => console.log(`${id} ${JSON.stringify(result)}`);
 const run = (command, args, env = {}) => {
   const { status } = spawnSync(command, args, { cwd: root, stdio: "inherit", env: { ...process.env, ...env } });
@@ -53,21 +50,5 @@ if (deployAt > 0) {
 
 run("npx", ["playwright", "test", "judge", "privacy"], { E2E_BASE: url });
 
-const dir = mkdtempSync(join(tmpdir(), "quietdrill-lighthouse-"));
-try {
-  for (const page of PAGES) {
-    const scores = [];
-    let version = "";
-    for (let i = 0; i < RUNS; i++) {
-      const out = join(dir, `${i}.json`);
-      run("npx", ["--yes", LIGHTHOUSE, url + page, "--quiet", "--only-categories=performance,accessibility", "--output=json", `--output-path=${out}`, "--chrome-flags=--headless=new --no-sandbox"], { CHROME_PATH: chromium.executablePath() });
-      const report = JSON.parse(readFileSync(out, "utf8"));
-      version = report.lighthouseVersion;
-      scores.push({ accessibility: Math.round(report.categories.accessibility.score * 100), performance: Math.round(report.categories.performance.score * 100) });
-    }
-    const median = (key) => scores.map((s) => s[key]).sort((a, b) => a - b)[Math.floor(RUNS / 2)];
-    record("H11", { page, version, device: "mobile", accessibility: Math.min(...scores.map((s) => s.accessibility)), performance: median("performance"), performanceRuns: scores.map((s) => s.performance) });
-  }
-} finally {
-  rmSync(dir, { recursive: true, force: true });
-}
+// Lighthouse needs a machine that is not busy with other work; scripts/lighthouse.mjs can also run alone on one.
+if (!process.argv.includes("--no-lighthouse")) run(process.execPath, ["scripts/lighthouse.mjs"]);

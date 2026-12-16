@@ -35,7 +35,7 @@ test("the Display setting, the device setting and forced colors each reach the c
   assert.match(css, /@media \(prefers-contrast: more\) \{ :root \{ --foreground:/);
   assert.match(css, /:root\[data-contrast="more"\] \{ --foreground:/);
   const forced = css.match(/@media \(forced-colors: active\) \{[^\n]*/)?.[0] ?? "";
-  for (const name of ["background", "foreground", "wall", "floor", "crowd", "alarm", "primary", "input", "strip"]) {
+  for (const name of ["background", "foreground", "wall", "floor", "outside", "crowd", "alarm", "primary", "input", "strip"]) {
     assert.match(forced, new RegExp(`--${name}: [A-Za-z]+;`), `--${name} is a system color in forced colors`);
   }
   const display = read("data/display.json");

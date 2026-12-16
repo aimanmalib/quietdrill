@@ -51,7 +51,7 @@ const problems = (page: Page, at: string) =>
     if (scene && shown(scene)) {
       const fill = (sel: string) => [...scene.querySelectorAll(sel)].filter(shown).map((el) => getComputedStyle(el).fill);
       const parts = [
-        ["wall", ".fill-wall", "Canvas"], ["floor", ".fill-floor", "Canvas"],
+        ["wall", ".fill-wall", "Canvas"], ["floor", ".fill-floor", "Canvas"], ["outside", ".fill-outside", "Canvas"],
         ["student", ".fill-primary", "Highlight"], ["teacher", ".fill-foreground", "CanvasText"],
         ["crowd", ".fill-crowd", "CanvasText"], ["alarm box", ".fill-alarm", "CanvasText"],
       ];

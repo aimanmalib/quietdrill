@@ -33,6 +33,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-surface: var(--surface);
   --color-wall: var(--wall);
+  --color-outside: var(--outside);
   --color-floor: var(--floor);
   --color-crowd: var(--crowd);
   --color-alarm: var(--alarm);
@@ -211,11 +212,9 @@ html {
 }
 
 /* A sheet of paper on the home page: a white margin around the plan and a soft shadow under it. */
+/* The example plan on the home page is the printed sheet itself: its own thick frame is the only edge, no card around it. */
 .qd-paper {
-  background: var(--surface);
-  padding: clamp(var(--space-unit), 3%, calc(var(--space-unit) * 3));
-  border-radius: calc(var(--space-unit) / 2);
-  box-shadow: 0 calc(var(--space-unit) / 2) calc(var(--space-unit) * 3) color-mix(in oklab, var(--foreground) 18%, transparent);
+  max-width: 100%;
 }
 
 /* The printed plan (PRD 5.8). One sheet, framed like the evacuation plan on a classroom wall; every size inside is in em,

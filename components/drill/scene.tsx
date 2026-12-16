@@ -104,7 +104,7 @@ function Backdrop() {
   return (
     <>
       <rect x={-4000} y={-2000} width={4000 + 1120} height={2000 + VIEW.floor} className="fill-wall" />
-      <rect x={1120} y={-2000} width={6000} height={2000 + VIEW.floor} className="fill-surface" />
+      <rect x={1120} y={-2000} width={6000} height={2000 + VIEW.floor} className="fill-outside" />
       <rect x={-4000} y={VIEW.floor} width={12000} height={2000} className="fill-floor" />
       <line x1={-4000} y1={VIEW.floor} x2={8000} y2={VIEW.floor} className="stroke-input" strokeWidth={3} />
     </>
@@ -162,9 +162,19 @@ function Hallway() {
   );
 }
 
+/** A row of round bushes standing on the floor line, from x0 to x1. */
+function hedge(x0: number, x1: number, bush: number, tall: number) {
+  let d = `M${x0} ${VIEW.floor}`;
+  for (let x = x0; x < x1; x += bush) d += `A${bush / 2} ${tall} 0 0 1 ${x + bush} ${VIEW.floor}`;
+  return d + "Z";
+}
+
 function Outside() {
   return (
     <g>
+      {/* Daylight: a sun with no rays, and a low hedge along the schoolyard, both behind the people and in checked colors. */}
+      <circle cx={1556} cy={62} r={22} className="fill-strip stroke-input" strokeWidth={3} />
+      <path d={hedge(1290, 2400, 60, 26)} className="fill-floor stroke-input" strokeWidth={3} />
       <rect x={1236} y={218} width={12} height={82} className="fill-input" />
       <circle cx={1242} cy={196} r={44} className="fill-floor stroke-input" strokeWidth={4} />
       {/* The meeting place. */}

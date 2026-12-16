@@ -40,7 +40,7 @@ const textOn = (c, fill) => [c.surface, c.background, c.text].sort((x, y) => con
 
 function checksFor(theme, c, strip, controlMin = LARGE_CONTRAST_MIN) {
   const grounds = { page: c.background, surface: c.surface };
-  const scene = { ...grounds, wall: c.wall, floor: c.floor };
+  const scene = { ...grounds, wall: c.wall, floor: c.floor, outside: c.outside };
   const on = (name, color, behind, min) => Object.entries(behind).map(([ground, bg]) => [`${theme}: ${name} on ${ground}`, contrast(color, bg), min]);
   return [
     ...on("text", c.text, grounds, TEXT_CONTRAST_MIN),
@@ -62,6 +62,7 @@ const THEMED = [
   ["surface", (c) => c.surface],
   ["wall", (c) => c.wall],
   ["floor", (c) => c.floor],
+  ["outside", (c) => c.outside],
   ["crowd", (c) => c.crowd],
   ["alarm", (c) => c.alarm],
   ["stop", (c) => c.stop],
@@ -76,7 +77,7 @@ const THEMED = [
 
 /** Forced colors (Windows contrast themes): the same variables become the system colors in design/tokens.json color.forced. */
 const FORCED = {
-  background: "background", foreground: "text", surface: "surface", wall: "wall", floor: "floor", crowd: "crowd", alarm: "alarm",
+  background: "background", foreground: "text", surface: "surface", wall: "wall", floor: "floor", outside: "outside", crowd: "crowd", alarm: "alarm",
   stop: "stop", "stop-foreground": "stopText", primary: "accent", "primary-foreground": "accentText", accent: "accentSoft",
   border: "border", input: "control", "muted-foreground": "soft", strip: "strip", "strip-foreground": "stripText", ring: "text",
 };

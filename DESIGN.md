@@ -19,9 +19,10 @@ The mark is a doorway whose arch is a dial. The knob rests at zero, and a person
 | Second text | `muted-foreground` | `#2B5545` | lead sentences, notes |
 | Accent | `primary` | `#0B5F43` | the one primary button, the student |
 | Control line | `input` | `#567A6B` | outlines of controls |
-| Practice strip | `strip` | `#F6D98B` | the strip on top of every page, text selection |
+| Practice strip | `strip` | `#F6D98B` | the strip on top of every page, text selection, the sun |
+| Outside | `outside` | `#F5F1DE` | daylight behind the door in the scene (Dim `#21362A`) |
 
-Text is at least 7:1 on the page, controls at least 3:1.
+Text is at least 7:1 on the page, controls at least 3:1. The student, the crowd and the alarm box are at least 3:1 on every ground of the scene: wall, floor and outside.
 
 ## Rules
 

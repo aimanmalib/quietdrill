@@ -46,6 +46,7 @@
   --surface: var(--in-light, #FFFFFF) var(--in-dim, #162B24);
   --wall: var(--in-light, #E7F0EB) var(--in-dim, #1A332B);
   --floor: var(--in-light, #DCE9E2) var(--in-dim, #1D3A31);
+  --outside: var(--in-light, #F5F1DE) var(--in-dim, #21362A);
   --crowd: var(--in-light, #5F8474) var(--in-dim, #7FA494);
   --alarm: var(--in-light, #A8483B) var(--in-dim, #E08A7B);
   --stop: var(--in-light, #8C3327) var(--in-dim, #F2B8AC);
@@ -65,5 +66,5 @@
 @media (prefers-contrast: more) { :root { --foreground: var(--in-light, #072A20) var(--in-dim, #F4FAF7); --crowd: var(--in-light, #2F5A49) var(--in-dim, #C4DCD1); --alarm: var(--in-light, #7A2A20) var(--in-dim, #F5C9BF); --stop: var(--in-light, #6E2519) var(--in-dim, #F2B8AC); --primary: var(--in-light, #0A4A34) var(--in-dim, #A6E3C8); --border: var(--in-light, #1E4A3A) var(--in-dim, #B3CFC3); --input: var(--in-light, #1E4A3A) var(--in-dim, #B3CFC3); --muted-foreground: var(--in-light, #174535) var(--in-dim, #CFE3DA); } }
 :root[data-contrast="more"] { --foreground: var(--in-light, #072A20) var(--in-dim, #F4FAF7); --crowd: var(--in-light, #2F5A49) var(--in-dim, #C4DCD1); --alarm: var(--in-light, #7A2A20) var(--in-dim, #F5C9BF); --stop: var(--in-light, #6E2519) var(--in-dim, #F2B8AC); --primary: var(--in-light, #0A4A34) var(--in-dim, #A6E3C8); --border: var(--in-light, #1E4A3A) var(--in-dim, #B3CFC3); --input: var(--in-light, #1E4A3A) var(--in-dim, #B3CFC3); --muted-foreground: var(--in-light, #174535) var(--in-dim, #CFE3DA); }
 /* Forced colors: the reader's own system colors, also inside the scene, which a browser does not recolor by itself. */
-@media (forced-colors: active) { :root, :root[data-contrast] { --background: Canvas; --foreground: CanvasText; --surface: Canvas; --wall: Canvas; --floor: Canvas; --crowd: CanvasText; --alarm: CanvasText; --stop: ButtonText; --stop-foreground: ButtonFace; --primary: Highlight; --primary-foreground: HighlightText; --accent: Canvas; --border: CanvasText; --input: CanvasText; --muted-foreground: CanvasText; --strip: Canvas; --strip-foreground: CanvasText; --ring: CanvasText; } }
+@media (forced-colors: active) { :root, :root[data-contrast] { --background: Canvas; --foreground: CanvasText; --surface: Canvas; --wall: Canvas; --floor: Canvas; --outside: Canvas; --crowd: CanvasText; --alarm: CanvasText; --stop: ButtonText; --stop-foreground: ButtonFace; --primary: Highlight; --primary-foreground: HighlightText; --accent: Canvas; --border: CanvasText; --input: CanvasText; --muted-foreground: CanvasText; --strip: Canvas; --strip-foreground: CanvasText; --ring: CanvasText; } }
 @theme { --breakpoint-phone: 22.5rem; --breakpoint-wide: 68.75rem; }

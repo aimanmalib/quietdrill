@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# deploy.sh — TEMPLATE for a hackathon entry on a Docker + Traefik host. Read it once before the first run.
+# deploy.sh: build, start, verify and roll back the one container on a Docker + Traefik host.
 #
 #   ./deploy/deploy.sh vX.Y.Z      build -> start -> verify; a failed verify rolls back by itself
 #   ./deploy/deploy.sh --status    what is recorded, what is running, what answers
 #   ./deploy/deploy.sh --rollback  back to the previous tag
 #
-# Site values live in deploy/site.env (copy site.env.example). Assumed on the host, all overridable by env:
+# Site values live in deploy/site.env. Assumed on the host, all overridable by env:
 #   BUILD_BIN   image builder that takes `docker build` arguments   (default $HOME/bin/bina-imej.sh, else docker build)
 #   PROXY_CTR   Traefik container with a file provider              (default coolify-proxy)
 #   PROXY_DIR   its dynamic-config folder                           (default /traefik/dynamic)
@@ -14,7 +14,7 @@
 main() {
   set -euo pipefail
   local ROOT; ROOT=$(cd "$(dirname "$0")/.." && pwd)
-  [ -f "$ROOT/deploy/site.env" ] || { echo "deploy/site.env missing: copy deploy/site.env.example" >&2; return 2; }
+  [ -f "$ROOT/deploy/site.env" ] || { echo "deploy/site.env missing" >&2; return 2; }
   # shellcheck disable=SC1091
   . "$ROOT/deploy/site.env"
   : "${SITE_ID:?site.env: SITE_ID}" "${SITE_URL:?site.env: SITE_URL}"

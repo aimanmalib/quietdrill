@@ -6,16 +6,12 @@ const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..
 export const en = read("messages/en.json");
 export const ms = read("messages/ms.json");
 export const config = read("kit.config.json");
-export const demo = read("data/demo.json");
 
 /** Fill `{name}`-style placeholders the way lib/i18n.ts does. */
 export const fill = (text: string, vars: Record<string, string | number> = {}) => {
   const all: Record<string, string | number> = { name: config.name, event: config.event, ...vars };
   return text.replace(/\{(\w+)\}/g, (whole, key: string) => String(all[key] ?? whole));
 };
-
-export const money = (value: number) =>
-  `${config.currencySymbol} ${value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 
 /** Collects console errors, page errors and failed requests; call `expectClean()` at the end of a test. */
 export function watch(page: Page) {
@@ -45,7 +41,7 @@ export async function expectFloor(page: Page) {
       const box = el.getBoundingClientRect();
       const style = getComputedStyle(el);
       if (!box.width || !box.height || style.visibility === "hidden") return;
-      if (el.closest(".sr-only") || el.closest("[aria-hidden=true]") || el.closest("[data-sonner-toaster]")) return;
+      if (el.closest(".sr-only") || el.closest("[aria-hidden=true]")) return;
       if (el.matches("input[type=radio], input[type=checkbox]")) return; // measured through their label
       if (el.matches("a") && style.display.startsWith("inline") && el.closest("p, li, dd")) return; // links inside a sentence
       if (box.height < min - 0.5 || box.width < min - 0.5) {

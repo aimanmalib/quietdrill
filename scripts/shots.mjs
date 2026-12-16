@@ -1,6 +1,6 @@
-// First-screen screenshots, the two sizes a judge uses: desktop 1440 (Chromium) and iPhone 13 (WebKit).
+// First-screen screenshots at the sizes people use: laptop 1440 (Chromium), iPhone 13 and a 320 px phone (WebKit).
 //   node scripts/shots.mjs <base-url> <out-dir> [prefix]
-// Start the app first (npm run build && npm run start). Shots are viewport-sized on purpose: the first screen is the pitch.
+// Start the app first (npm run build && npm run start).
 import { chromium, webkit, devices } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -8,30 +8,22 @@ import { join } from "node:path";
 const [base = "http://127.0.0.1:3000", out = "shots", prefix = "shot"] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 
-const SETTLE_MS = 9000; // one full run of the hero / stage demo (see data/demo.json step timings) plus the stamp
 const targets = [
-  { name: "desktop", launch: () => chromium.launch(), context: { viewport: { width: 1440, height: 900 } } },
-  { name: "iphone", launch: () => webkit.launch(), context: { ...devices["iPhone 13"] } },
+  { name: "desktop", browser: chromium, context: { viewport: { width: 1440, height: 900 } } },
+  { name: "iphone", browser: webkit, context: { ...devices["iPhone 13"] } },
+  { name: "narrow", browser: webkit, context: { ...devices["iPhone 13"], viewport: { width: 320, height: 568 } } },
 ];
-const pages = [
-  { name: "home", path: "/", wait: SETTLE_MS },
-  { name: "stage", path: "/stage", play: true, wait: SETTLE_MS },
-  { name: "try", path: "/try", wait: 500 },
-];
+const paths = ["/", "/plan", "/teacher", "/about", "/dev"];
 
 for (const target of targets) {
-  const browser = await target.launch();
+  const browser = await target.browser.launch();
   const context = await browser.newContext(target.context);
-  for (const p of pages) {
-    const page = await context.newPage();
-    await page.goto(base + p.path, { waitUntil: "networkidle" });
-    if (p.play) await page.locator("button:has(svg.lucide-play)").click();
-    await page.waitForTimeout(p.wait);
-    const file = join(out, `${prefix}-${p.name}-${target.name}.png`);
-    await page.screenshot({ path: file });
-    if (p.name !== "try") await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true });
+  const page = await context.newPage();
+  for (const path of paths) {
+    await page.goto(base + path, { waitUntil: "networkidle" });
+    const file = join(out, `${prefix}-${path.slice(1) || "home"}-${target.name}.png`);
+    await page.screenshot({ path: file, fullPage: true });
     console.log(file);
-    await page.close();
   }
   await browser.close();
 }

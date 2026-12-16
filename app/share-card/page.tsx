@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
 import { Logo, Mark } from "@/components/kit/logo";
-import { Stamp } from "@/components/kit/stamp";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -11,16 +10,15 @@ export default async function ShareCardPage() {
   const { t } = await getT();
   return (
     <main className="flex flex-col items-start gap-8 p-8">
-      <div data-og="card" className="flex aspect-[1200/630] w-300 flex-col justify-between border-b-8 border-primary bg-background p-16">
-        <div className="flex items-center justify-between">
+      <div data-og="card" className="flex aspect-[1200/630] w-300 flex-col justify-between bg-background">
+        <div className="px-16 pt-14">
           <Logo className="text-3xl" />
-          <Stamp className="text-3xl">{t("stamp.arrived")}</Stamp>
         </div>
-        <p className="max-w-240 text-7xl font-bold tracking-display">{t("hero.title")}</p>
-        <p className="max-w-240 text-xl text-muted-foreground">{t("hero.lead")}</p>
+        <p className="px-16 text-7xl font-bold tracking-display text-balance">{t("home.title")}</p>
+        <p className="bg-strip px-16 py-7 text-3xl font-semibold text-strip-foreground">{t("home.dialsTitle")}</p>
       </div>
-      <div data-og="icon" className="grid size-45 place-items-center bg-background">
-        <Mark className="size-32" />
+      <div data-og="icon" className="grid size-45 place-items-center bg-primary">
+        <Mark className="size-40" />
       </div>
     </main>
   );

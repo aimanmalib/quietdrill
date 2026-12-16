@@ -11,14 +11,6 @@
   font-display: swap;
   src: url("/fonts/figtree-latin.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
-}
-
 @theme inline {
   --color-*: initial;
   --color-background: var(--background);
@@ -39,10 +31,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-frame: var(--frame);
+  --color-strip: var(--strip);
+  --color-strip-foreground: var(--strip-foreground);
 
   --font-sans: var(--font-display);
-  --font-mono: var(--font-data);
 
   /* The whole type scale. Tailwind's names are kept so shadcn components land on token sizes. */
   --text-*: initial;
@@ -59,9 +51,8 @@
   --text-3xl: var(--size-h2);
   --text-3xl--line-height: 1.1;
   --text-7xl: var(--size-h1);
-  --text-7xl--line-height: 0.96;
-  --tracking-display: -0.035em;
-  --tracking-stamp: 0.14em;
+  --text-7xl--line-height: 1.08;
+  --tracking-display: -0.02em;
 
   --spacing: calc(var(--space-unit) / 2);
   --spacing-section: var(--space-section);
@@ -75,10 +66,6 @@
   --radius-md: calc(var(--radius) * 0.65);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-screen: calc(var(--radius) * 2);
-  --radius-frame: calc(var(--radius) * 2.5);
-
-  --shadow-frame: var(--frame-shadow);
 }
 
 @layer base {
@@ -97,6 +84,10 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+  ::selection {
+    background: var(--strip);
+    color: var(--strip-foreground);
   }
   :focus-visible {
     outline: calc(var(--space-unit) / 4) solid var(--ring);

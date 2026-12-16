@@ -1,92 +1,40 @@
 import Link from "next/link";
-import { demo } from "@/lib/config";
+import dialData from "@/data/dials.json";
 import { getT } from "@/lib/i18n-server";
-import { BuildStatus } from "@/components/kit/build-status";
+import { StillBuilding } from "@/components/kit/page-intro";
 import { Button } from "@/components/ui/button";
-import { HeroCard, HeroPhone, HeroRail, HeroRun } from "@/components/product/hero-run";
 
-const section = "mx-auto max-w-content px-5 sm:px-8";
 // A long translation wraps inside the button instead of pushing the page wider than a small phone.
 const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-sm:w-full";
 
-// First screen, in the order a stranger reads it: ONE sentence that names the problem, what the product is, the product
-// itself (in a frame on a laptop, as its key card on a phone), the one thing to click, then how it works in one sentence.
-// Two blind readers scored the earlier version 3/5 on a phone because the product was below the fold: keep it above.
 export default async function Home() {
   const { t } = await getT();
-
   return (
-    <>
-      <HeroRun>
-        <section className={`${section} pt-4 lg:pt-6`}>
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-            <div className="min-w-0">
-              <h1 className="text-7xl font-bold tracking-display">{t("hero.title")}</h1>
-              <p className="mt-4 max-w-prose text-muted-foreground lg:mt-6 lg:text-lg">{t("hero.lead")}</p>
-              <div className="mt-4">
-                <HeroCard />
-              </div>
-              {/* on a phone the reassurance sits above the buttons it belongs to, inside the first screen */}
-              <p className="mt-3 text-sm text-muted-foreground lg:hidden">{t("hero.proofTry")}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2.5 lg:mt-8">
-                <Button asChild size="lg" className={cta}>
-                  <Link href="/try" prefetch={false}>{t("hero.primary")}</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className={cta}>
-                  <Link href="/stage" prefetch={false}>{t("hero.secondary")}</Link>
-                </Button>
-              </div>
-              <div className="mt-8 max-w-prose border-l-2 border-primary pl-4">
-                <p>{t("hero.how")}</p>
-                <p className="mt-2 text-sm text-muted-foreground max-lg:hidden">{t("hero.proofTry")}</p>
-              </div>
-            </div>
-            <HeroPhone note={t("try.notePlaceholder")} />
-          </div>
-          <div className="mt-10 border-t border-foreground pt-6 lg:mt-6">
-            <HeroRail />
-          </div>
-        </section>
-      </HeroRun>
+    <div className="mx-auto max-w-content px-5 pt-6 sm:px-8 lg:pt-10">
+      <h1 className="text-7xl font-bold tracking-display">{t("home.title")}</h1>
+      <p className="mt-4 max-w-prose text-muted-foreground">{t("home.lead")}</p>
 
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("how.title")}</h2>
-        <p className="mt-3 text-lg text-muted-foreground">{t("how.lead")}</p>
-        <ol className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-          {demo.steps.map((step) => (
-            <li key={step.id} className="border-t border-foreground pt-4">
-              <h3 className="font-semibold">{t(`steps.${step.id}.label`)}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t(`steps.${step.id}.detail`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={`${section} mt-section pt-section`}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
-            <h2 className="text-3xl font-bold tracking-display">{t("endings.title")}</h2>
-            <p className="mt-3 text-lg text-muted-foreground">{t("endings.lead")}</p>
-            <Button asChild variant="outline" className="mt-6">
-              <Link href="/stage" prefetch={false}>{t("endings.cta")}</Link>
-            </Button>
+      <h2 className="mt-12 text-3xl font-bold tracking-display">{t("home.dialsTitle")}</h2>
+      <dl className="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-3">
+        {dialData.dials.map(({ id }) => (
+          <div key={id} className="border-t-2 border-input pt-4">
+            <dt className="text-muted-foreground">{t(`dials.${id}.label`)}</dt>
+            <dd className="text-xl font-bold">{t(`dials.${id}.zero`)}</dd>
+            <dd className="mt-1">{t(`dials.${id}.effect`)}</dd>
           </div>
-          <dl className="flex flex-col">
-            {(["short", "expired"] as const).map((id) => (
-              <div key={id} className="border-t border-foreground py-5">
-                <dt className="text-xl font-semibold">{t(`endings.${id}Title`)}</dt>
-                <dd className="mt-2 max-w-prose text-muted-foreground">{t(`endings.${id}Body`)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+        ))}
+      </dl>
+      <StillBuilding>{t("building.home")}</StillBuilding>
 
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("build.title")}</h2>
-        <p className="mt-3 mb-8 text-lg text-muted-foreground">{t("build.lead")}</p>
-        <BuildStatus />
-      </section>
-    </>
+      <p className="mt-section max-w-prose text-lg">{t("home.principle")}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Button asChild size="lg" className={cta}>
+          <Link href="/plan" prefetch={false}>{t("home.planLink")}</Link>
+        </Button>
+        <Button asChild size="lg" variant="outline" className={cta}>
+          <Link href="/teacher" prefetch={false}>{t("home.teacherLink")}</Link>
+        </Button>
+      </div>
+    </div>
   );
 }

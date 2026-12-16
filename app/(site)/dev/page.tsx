@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
-import { Gallery } from "@/components/product/gallery";
+import { Mark } from "@/components/kit/logo";
+import { PageIntro } from "@/components/kit/page-intro";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { robots: { index: false } };
+
+const VARIANTS = ["default", "outline", "secondary"] as const;
 
 export default async function DevPage() {
   const { t } = await getT();
   return (
-    <div className="mx-auto max-w-content px-5 pt-8 sm:px-8 lg:pt-12">
-      <h1 className="text-3xl font-bold tracking-display">{t("dev.title")}</h1>
-      <p className="mt-3 max-w-prose text-lg text-muted-foreground">{t("dev.lead")}</p>
-      <Gallery note={t("try.notePlaceholder")} />
-    </div>
+    <PageIntro title={t("dev.title")} lead={t("dev.lead")}>
+      <h2 className="mt-10 text-xl font-bold">{t("dev.buttons")}</h2>
+      <div className="mt-4 flex flex-wrap gap-3">
+        {VARIANTS.flatMap((variant) => [
+          <Button key={variant} variant={variant}>{variant}</Button>,
+          <Button key={`${variant}-off`} variant={variant} disabled>{`${variant} disabled`}</Button>,
+        ])}
+      </div>
+      <h2 className="mt-10 text-xl font-bold">{t("dev.mark")}</h2>
+      <div className="mt-4 flex items-end gap-4">
+        <Mark />
+        <Mark className="size-32" />
+      </div>
+    </PageIntro>
   );
 }

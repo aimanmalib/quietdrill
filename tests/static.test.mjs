@@ -66,9 +66,9 @@ test("every literal t() key exists", () => {
 });
 
 test("no visible text is hard-coded in pages and kit components", () => {
-  // JSX text nodes with two or more words. Labels in /dev (state names for developers) are the one exception.
+  // JSX text nodes with two or more words.
   const found = [];
-  for (const file of sources.filter((f) => f.endsWith(".tsx") && !f.includes("gallery"))) {
+  for (const file of sources.filter((f) => f.endsWith(".tsx"))) {
     readFileSync(join(root, file), "utf8").split("\n").forEach((line, i) => {
       const m = line.match(/>\s*([A-Z][a-z]+(?: [A-Za-z]+)+[.!?]?)\s*</);
       if (m) found.push(`${file}:${i + 1} ${m[1]}`);
@@ -103,4 +103,11 @@ test("robots.txt does not hide the share card or the icons from preview bots", (
 
 test("generated files are listed and reproducible", () => {
   for (const file of GENERATED) assert.ok(statSync(join(root, file)).size > 0, relative(root, file));
+});
+
+test("the practice strip and the safety sentences never say a school alarm can be ignored", () => {
+  // Literal readers must not conclude that an alarm is "not real", so these words stay out of the strip.
+  const en = json("messages/en.json");
+  assert.match(en.strip.text, /means go/);
+  assert.doesNotMatch(en.strip.text, /\breal\b|\bdrill\b/i);
 });

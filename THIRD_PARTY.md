@@ -1,34 +1,33 @@
 # Third-party code
 
-Code and assets in this repository that we did not write. Everything else was written for this entry.
+Code and assets in this repository that we did not write. Our own starter kit is listed at the end. Everything else was written for this entry.
 
 ## Copied into the repository
 
-| Path | Source | Licence | Changes |
+| Path | Source | License | Changes |
 |---|---|---|---|
-| `components/ui/{badge,button,input,label,sonner}.tsx` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) @ `0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4`, added with `shadcn` CLI 4.23.1 (style `new-york`) | MIT, © 2023 shadcn (`components/ui/LICENSE-shadcn.md`) | Sizes raised to the 44 px touch floor; colours limited to tokens; dark-mode classes and `next-themes` removed (one theme). `label.tsx` is unchanged. |
+| `components/ui/button.tsx` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) @ `0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4`, added with `shadcn` CLI 4.23.1 (style `new-york`) | MIT, © 2023 shadcn (`components/ui/LICENSE-shadcn.md`) | Sizes raised to the 44 px touch floor; colors limited to tokens; dark-mode classes removed |
 | `public/fonts/figtree-latin.woff2` | [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1 (`public/fonts/OFL-Figtree.txt`) | Latin subset, variable weight |
-| `public/fonts/geist-mono-latin.woff2` | [Geist Mono](https://github.com/vercel/geist-font) | SIL OFL 1.1 (`public/fonts/OFL-GeistMono.txt`) | Latin subset, variable weight |
 
 ## Installed from npm (not copied)
 
-| Package | Version | Licence |
+| Package | Version | License |
 |---|---|---|
 | next | 16.4.6 | MIT |
 | react, react-dom | 19.3.1 | MIT |
 | tailwindcss, @tailwindcss/postcss | 4.3.5 | MIT |
-| motion | 14.14.0 | MIT |
 | radix-ui | 1.8.1 | MIT |
 | cn | 0.5.2 | MIT |
 | class-variance-authority | 0.7.1 | Apache-2.0 |
-| lucide-react | 1.83.0 | ISC |
-| sonner | 2.0.8 | MIT |
 | @playwright/test (tests only) | 1.65.1 | Apache-2.0 |
 | typescript (build only) | 5.9.3 | Apache-2.0 |
 
-Licences were read from each package's `package.json` in `node_modules` at install time.
+Licenses were read from each package's `package.json` in `node_modules` at install time.
 
 ## Our own pre-event code
 
 This repository started from our own starter kit (`mula/app` at kit commit `11799f28398b2f0e8bb349bbae3a26566248f57b`, copied 2026-12-16): design tokens, `components/kit`, the test floor, the deploy template and a sample product (`components/product`, `messages/`, `data/demo.json`).
-Replaced during the event: _list every file you rewrote here before you submit_.
+
+Replaced during the event so far: the sample product is gone (`components/product`, `data/demo.json`, `/try`, `/stage`, and the kit parts only it used). Every page under `app/(site)`, both files in `messages/`, the share card, the mark, the colors in `design/tokens.json`, the header, practice strip and footer (`components/kit/site-chrome.tsx`), the content policy in `proxy.ts`, the browser tests and the test gate were rewritten for Quiet Drill.
+
+Still from the starter, with small edits: `Dockerfile`, `deploy/`, `lib/i18n*.ts`, `scripts/tokens.mjs`, `scripts/og.mjs`, `components/kit/{lang-toggle,logo,providers}.tsx`, `tests/static.test.mjs` and the configuration files.

@@ -1,11 +1,11 @@
 {
   "name": "Quiet Drill",
   "slug": "quietdrill",
-  "url": "http://localhost:3000",
+  "url": "https://quietdrill.aimanmalib.com",
   "repo": "",
   "slides": "",
   "video": "",
-  "event": "Sample Hackathon 2026",
+  "event": "Hack4Service: AcessHack",
   "defaultLocale": "en",
   "locales": [
     "en",
@@ -13,6 +13,5 @@
   ],
   "theme": "light",
   "accent": "",
-  "radius": 14,
-  "currencySymbol": "RM"
+  "radius": 14
 }

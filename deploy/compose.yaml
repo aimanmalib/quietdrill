@@ -3,10 +3,14 @@
 name: ${SITE_ID:?set SITE_ID}
 
 services:
-  web:
+  quietdrill-web:
     image: ${SITE_ID}-web:${IMAGE_TAG:?set IMAGE_TAG}
     container_name: ${SITE_ID}-web
     restart: unless-stopped
+    labels:
+      entri: 2026-hack4service-acesshack
+    cpus: 0.5
+    mem_limit: 512m
     networks: [coolify]
     read_only: true
     tmpfs: [/tmp, /app/.next/cache]

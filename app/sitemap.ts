@@ -2,5 +2,5 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/try", "/stage"].map((path) => ({ url: `${siteUrl}${path}` }));
+  return ["", "/plan", "/teacher", "/about"].map((path) => ({ url: `${siteUrl}${path}` }));
 }

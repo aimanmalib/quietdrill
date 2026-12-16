@@ -88,7 +88,7 @@
         1600
       ]
     },
-    "moveS": 1.2
+    "moveS": 2.2
   },
   "waiting": {
     "_note": "How often the countdown and the time bar redraw, in seconds.",

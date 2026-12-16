@@ -121,7 +121,7 @@ html {
 /* Starts and stops gently, for people and for the camera. A fast start sweeps the whole picture past in a few frames,
    which the flash check measures as a flash (tests/e2e/flash.spec.ts). */
 :root {
-  --ease-walk: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-walk: cubic-bezier(0.3, 0, 0.7, 1);
 }
 
 /* A person who just arrived walks in from the left (DESIGN.md: motion only answers the student). */

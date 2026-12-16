@@ -7,14 +7,12 @@ import planData from "@/data/plan.json";
 import { useT } from "@/components/kit/providers";
 import { useSetup, useSiteState } from "@/components/site/site-state";
 import { Button } from "@/components/ui/button";
-import { levelName } from "@/components/drill/dial";
 import { wrap } from "@/components/drill/steps";
+import { planLabel } from "@/components/plan/plan-label";
 import { PlanSheet, PrintCopy } from "@/components/plan/plan-sheet";
-import { emptyPlan, planSections, planText, type Label, type Plan } from "@/lib/drill/plan.ts";
-import type { DialId, Level } from "@/lib/drill/types.ts";
+import { emptyPlan, planSections, planText, type Plan } from "@/lib/drill/plan.ts";
 
 const rules = planData.plan;
-const DIALS = new Set(["sound", "surprise", "crowd"]);
 export const field = "min-h-touch w-full min-w-0 rounded-lg border-2 border-input bg-surface px-3 py-2 text-foreground";
 const choice = "flex min-h-touch items-center gap-3 py-1";
 const box = "size-5 shrink-0 accent-primary";
@@ -58,11 +56,7 @@ export function PlanForm() {
     if (setup.meetAt) setPlan((p) => (p.meetAt ? p : { ...p, meetAt: setup.meetAt! }));
   }, [setup.meetAt]);
 
-  const label: Label = (group, id) =>
-    DIALS.has(group)
-      ? t("plan.practicedItem", { dial: t(`dials.${group}.label`), level: levelName(t, group as DialId, Number(id) as Level) })
-      : t(`plan.${group}.${id}`);
-  const sections = planSections(plan, rules, lastRun, label);
+  const sections = planSections(plan, rules, lastRun, planLabel(t));
 
   const copy = async () => {
     const text = planText(sections, t("plan.title"), t("plan.footer"), (id) => t(`plan.headings.${id}`));

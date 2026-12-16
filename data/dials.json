@@ -109,6 +109,7 @@
   "scene": {
     "seed": 7,
     "walkInS": 1.5,
+    "pictureLevel": { "sound": 3, "surprise": 3, "crowd": 2 },
     "wheelchairEvery": 12
   }
 }

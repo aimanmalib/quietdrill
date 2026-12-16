@@ -1,0 +1,71 @@
+{
+  "name": "W3C, Making Content Usable for People with Cognitive and Learning Disabilities",
+  "url": "https://www.w3.org/TR/coga-usable/",
+  "read": "2026-12-16",
+  "objectives": [
+    {
+      "id": "understand",
+      "name": {
+        "en": "Help users understand what things are and how to use them",
+        "ms": "Bantu pengguna memahami apa sesuatu itu dan cara menggunakannya"
+      },
+      "gap": false
+    },
+    {
+      "id": "find",
+      "name": {
+        "en": "Help users find what they need",
+        "ms": "Bantu pengguna mencari apa yang mereka perlukan"
+      },
+      "gap": false
+    },
+    {
+      "id": "clear",
+      "name": {
+        "en": "Use clear and understandable content",
+        "ms": "Guna kandungan yang jelas dan mudah difahami"
+      },
+      "gap": true
+    },
+    {
+      "id": "mistakes",
+      "name": {
+        "en": "Help users avoid mistakes and know how to correct them",
+        "ms": "Bantu pengguna mengelak kesilapan dan tahu cara membetulkannya"
+      },
+      "gap": true
+    },
+    {
+      "id": "focus",
+      "name": {
+        "en": "Help users focus",
+        "ms": "Bantu pengguna menumpukan perhatian"
+      },
+      "gap": false
+    },
+    {
+      "id": "memory",
+      "name": {
+        "en": "Ensure processes do not rely on memory",
+        "ms": "Pastikan proses tidak bergantung pada ingatan"
+      },
+      "gap": false
+    },
+    {
+      "id": "help",
+      "name": {
+        "en": "Provide help and support",
+        "ms": "Beri bantuan dan sokongan"
+      },
+      "gap": true
+    },
+    {
+      "id": "adapt",
+      "name": {
+        "en": "Support adaptation and personalization",
+        "ms": "Sokong penyesuaian dan pilihan peribadi"
+      },
+      "gap": true
+    }
+  ]
+}

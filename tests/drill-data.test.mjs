@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { soundFor } from "../lib/drill/schedule.ts";
 import { emptyPlan, planSections, planText } from "../lib/drill/plan.ts";
-import { data, root, rules, sound } from "./support/data.mjs";
+import { data, json, root, rules, sound } from "./support/data.mjs";
 
 test("the engine folder stays free of React, Next and the page", () => {
   for (const file of readdirSync(join(root, "lib/drill"))) {
@@ -49,6 +49,34 @@ test("every source has a link, a reading date and its sentence in both languages
     assert.ok(s.name && s.supports.en && s.supports.ms, s.id);
     for (const dial of s.dials) assert.ok(data.dials.dials.some((d) => d.id === dial));
   }
+});
+
+test("sources named inside a sentence exist, in both languages", () => {
+  const ids = new Set(data.sources.sources.map((s) => s.id));
+  for (const lang of ["en", "ms"]) {
+    const text = JSON.stringify(json(`messages/${lang}.json`).story);
+    const named = [...text.matchAll(/\(\{([\w-]+)\}\)/g)].map((m) => m[1]);
+    assert.ok(named.length > 0, lang);
+    for (const id of named) assert.ok(ids.has(id), `${lang}: ${id}`);
+  }
+});
+
+test("all eight W3C objectives are covered, with a gap exactly where the data says so", () => {
+  const { objectives } = json("data/coga.json");
+  assert.equal(objectives.length, 8);
+  const { rows } = json("messages/en.json").about.coga;
+  assert.deepEqual(objectives.map((o) => o.id).sort(), Object.keys(rows).sort());
+  for (const { id, name, gap } of objectives) {
+    assert.ok(name.en && name.ms && rows[id].does, id);
+    assert.equal(Boolean(rows[id].gap), gap, id);
+  }
+});
+
+test("the example plan on the home page only uses choices that exist", () => {
+  const { plan, example } = data.plan;
+  for (const id of example.helps) assert.ok(plan.helps.includes(id), id);
+  for (const id of example.signals) assert.ok(plan.signals.includes(id), id);
+  assert.ok(plan.tell.includes(example.tell));
 });
 
 const label = (group, id) => `${group}:${id}`;

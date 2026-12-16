@@ -203,6 +203,14 @@ html {
   outline-offset: 0;
 }
 
+/* A sheet of paper on the home page: a white margin around the plan and a soft shadow under it. */
+.qd-paper {
+  background: var(--surface);
+  padding: clamp(var(--space-unit), 3%, calc(var(--space-unit) * 3));
+  border-radius: calc(var(--space-unit) / 2);
+  box-shadow: 0 calc(var(--space-unit) / 2) calc(var(--space-unit) * 3) color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
 /* The printed plan (PRD 5.8). One sheet, framed like the evacuation plan on a classroom wall; every size inside is in em,
    so the screen preview follows the text size and paper uses the pt base set under @media print. */
 .qd-sheet {

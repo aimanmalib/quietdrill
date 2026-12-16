@@ -179,7 +179,7 @@ function Outside() {
   );
 }
 
-function Crowd({ level }: { level: number }) {
+function Crowd({ level, still = false }: { level: number; still?: boolean }) {
   const people = crowdPeople[level];
   const shown = CROWD.slice(0, people);
   const order = [...shown.filter((p) => p.back), ...shown.filter((p) => !p.back)];
@@ -189,7 +189,7 @@ function Crowd({ level }: { level: number }) {
         // A person who just arrived walks in from the left; the ones already there stay put.
         // The front row stands nearer, on the floor band; the back row is smaller, so heads stay apart.
         <g key={`${p.x}`} transform={p.back ? undefined : `translate(0 ${FRONT_ROW})`}>
-          <g className="qd-walk-in" style={{ animationDuration: `${dialData.scene.walkInS}s` }}>
+          <g className={still ? undefined : "qd-walk-in"} style={still ? undefined : { animationDuration: `${dialData.scene.walkInS}s` }}>
             <Person x={p.x} kind="crowd" wheelchair={p.wheelchair} scale={p.back ? 0.72 : 0.84} />
           </g>
         </g>
@@ -272,6 +272,23 @@ export function Scene({ dials, label, you, place, rings }: { dials: Dials; label
       {small}
       <Camera view={CAMERAS.whole} className="max-wide:hidden">{content}</Camera>
     </div>
+  );
+}
+
+const PICTURES = { sound: "440 30 120 80", surprise: "360 20 120 80", crowd: "700 144 288 192" } as const;
+
+/** A close-up of the part of the scene one dial changes, with that dial turned up (data/dials.json: pictureLevel). */
+export function DialPicture({ dial }: { dial: keyof typeof PICTURES }) {
+  const level = dialData.scene.pictureLevel[dial];
+  return (
+    <svg viewBox={PICTURES[dial]} className="block w-full rounded-lg" aria-hidden="true" focusable="false">
+      <Backdrop />
+      <Classroom />
+      <Hallway />
+      {dial === "surprise" ? <ClockSector deg={clockDegs[level]} /> : null}
+      <AlarmBox sound={dial === "sound" ? level : 0} />
+      {dial === "crowd" ? <Crowd level={level} still /> : null}
+    </svg>
   );
 }
 

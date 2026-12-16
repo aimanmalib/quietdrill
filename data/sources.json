@@ -146,6 +146,28 @@
         "en": "Three-pulse pattern: 0.5 s on, 0.5 s off, three times, then 1.5 s off. Bells are common in schools.",
         "ms": "Corak tiga denyut: 0.5 s berbunyi, 0.5 s senyap, tiga kali, kemudian 1.5 s senyap. Loceng biasa digunakan di sekolah."
       }
+    },
+    {
+      "id": "rehearsal-room",
+      "name": "Rehearsal Room",
+      "url": "https://manbau10.github.io/rehearsal-room/",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "A web page where children practice an outing before it happens. One of its outings is “The fire drill at school”, in 7 steps.",
+        "ms": "Laman web untuk kanak-kanak berlatih sebelum keluar ke sesuatu tempat. Salah satu latihannya ialah “The fire drill at school”, dalam 7 langkah."
+      }
+    },
+    {
+      "id": "lumi",
+      "name": "Lumi",
+      "url": "https://github.com/makiyakinabe/lumi",
+      "read": "2026-12-16",
+      "dials": [],
+      "supports": {
+        "en": "A playable prototype of a tablet game about routines, communication and emotional regulation. One of its stories is a fire drill at school.",
+        "ms": "Prototaip permainan tablet tentang rutin, komunikasi dan pengawalan emosi. Salah satu ceritanya ialah latihan kebakaran di sekolah."
+      }
     }
   ]
 }

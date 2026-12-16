@@ -22,5 +22,6 @@
     "qrEcc": "L",
     "qrMargin": 4,
     "previewS": 8
-  }
+  },
+  "example": { "helps": ["ear-muffs", "walk-with"], "tell": "that-morning", "signals": ["show-page"] }
 }

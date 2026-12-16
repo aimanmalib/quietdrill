@@ -10,12 +10,3 @@ export function PageIntro({ title, lead, children }: { title: string; lead: stri
     </div>
   );
 }
-
-/** Says plainly that a part of the page is not there yet. */
-export function StillBuilding({ children }: { children: ReactNode }) {
-  return (
-    <p data-testid="building" className="mt-8 max-w-prose rounded-lg border border-input px-5 py-4">
-      {children}
-    </p>
-  );
-}

@@ -1,0 +1,72 @@
+{
+  "site": "https://quietdrill.aimanmalib.com",
+  "at": "2026-12-16T19:26:32.322Z",
+  "version": "v0.9.3",
+  "clips": {
+    "home": {
+      "frames": 149,
+      "seconds": 21.2,
+      "mostLate": 0.03
+    },
+    "steps": {
+      "frames": 372,
+      "seconds": 10.4,
+      "mostLate": 0.04
+    },
+    "turn": {
+      "frames": 258,
+      "seconds": 12,
+      "mostLate": 0.06
+    },
+    "plan": {
+      "frames": 49,
+      "seconds": 6.4,
+      "mostLate": 0.04
+    },
+    "teacher": {
+      "frames": 83,
+      "seconds": 8.4,
+      "mostLate": 0.02
+    },
+    "keys": {
+      "frames": 109,
+      "seconds": 4.2,
+      "mostLate": 0.01
+    },
+    "display": {
+      "frames": 65,
+      "seconds": 5.4,
+      "mostLate": 0.03
+    },
+    "outside": {
+      "frames": 243,
+      "seconds": 4.8,
+      "mostLate": 0.03
+    }
+  },
+  "sheet": {
+    "width": 702.984375,
+    "height": 519.796875,
+    "lines": {
+      "walk": {
+        "x": 0.5174479340312507,
+        "y": 0.5972284846845222,
+        "width": 0.44784512458047165,
+        "height": 0.0766825983707578
+      },
+      "go": {
+        "x": 0.008535040341401614,
+        "y": 0.8950912315507861,
+        "width": 0.9829299193171968,
+        "height": 0.09336579793789641
+      }
+    }
+  },
+  "phone": {
+    "dials": [
+      "0",
+      "0",
+      "0"
+    ]
+  }
+}

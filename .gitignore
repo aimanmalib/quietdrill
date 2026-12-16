@@ -16,6 +16,12 @@ next-env.d.ts
 /playwright-report/
 /shots/
 /video/mentah/
+/video/work/
+/video/.hyperframes/
+/video/garis.json
+/video/index.html
+/video/assets/*.mp4
+/video/assets/whisper.wav
 deploy/CURRENT_TAG
 deploy/PREVIOUS_TAG
 deploy/HISTORY.log

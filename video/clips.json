@@ -1,0 +1,87 @@
+{
+ "_nota": "What each clip does on the live site. `before` runs off camera; `actions` = [second in the clip, action, target, value]. Actions: point, click, choose, type, paste, press, focus, scroll. The words are explained in video/record.mjs.",
+ "clips": {
+  "film": {
+   "home": {
+    "path": "/", "seconds": 21.2,
+    "before": [
+     ["click", "up:sound"], ["click", "up:sound"], ["click", "up:sound"], ["click", "up:sound"],
+     ["click", "up:surprise"], ["click", "up:surprise"], ["click", "up:surprise"], ["click", "up:surprise"],
+     ["click", "up:crowd"], ["click", "up:crowd"], ["click", "up:crowd"], ["click", "up:crowd"]
+    ],
+    "actions": [
+     [5.2, "point", "down:sound"],
+     [5.8, "click", "down:sound"], [6.1, "click", "down:sound"], [6.4, "click", "down:sound"], [6.7, "click", "down:sound"],
+     [7.2, "point", "down:surprise"],
+     [7.7, "click", "down:surprise"], [8.0, "click", "down:surprise"], [8.3, "click", "down:surprise"], [8.6, "click", "down:surprise"],
+     [9.1, "point", "down:crowd"],
+     [9.6, "click", "down:crowd"], [10.1, "click", "down:crowd"], [10.6, "click", "down:crowd"], [11.1, "click", "down:crowd"],
+     [14.9, "point", "dial:sound"], [15.6, "point", "dial:surprise"], [16.5, "point", "dial:crowd"]
+    ]
+   },
+   "steps": {
+    "path": "/", "seconds": 10.4,
+    "actions": [
+     [0.2, "point", "start"], [0.9, "click", "start"],
+     [2.6, "point", "next"], [3.2, "click", "next"], [3.7, "click", "next"], [4.5, "click", "next"], [5.2, "click", "next"]
+    ]
+   },
+   "turn": {
+    "path": "/", "seconds": 12,
+    "actions": [
+     [1.2, "point", "up:crowd"], [1.8, "click", "up:crowd"], [2.2, "click", "up:crowd"], [2.6, "click", "up:crowd"], [3.0, "click", "up:crowd"],
+     [4.1, "point", "up:sound"], [4.7, "click", "up:sound"],
+     [5.1, "point", "start"], [5.7, "click", "start"],
+     [6.1, "point", "checked"], [6.8, "click", "checked"],
+     [8.3, "point", "stop"], [9.4, "click", "stop"]
+    ]
+   },
+   "plan": {
+    "path": "/plan", "seconds": 6.4,
+    "before": [["scroll", 150], ["click", "plan-name"], ["type", "Sam"]],
+    "actions": [
+     [0.1, "point", "label:Ear muffs or headphones"], [0.6, "click", "label:Ear muffs or headphones"],
+     [0.9, "point", "label:Covering my ears"], [1.3, "click", "label:Covering my ears"]
+    ]
+   },
+   "teacher": {
+    "path": "/teacher", "seconds": 8.4,
+    "before": [["scroll", 270]],
+    "actions": [
+     [0.5, "point", "alarm"], [1.1, "choose", "alarm", "bell"],
+     [1.5, "point", "meet-at"], [2.2, "click", "meet-at"], [2.6, "paste", "The big oak by the gate"],
+     [3.4, "point", "qr"]
+    ]
+   },
+   "keys": {
+    "path": "/", "seconds": 4.2,
+    "before": [["focus", "up:crowd"], ["press", "Tab"]],
+    "actions": [[0.8, "press", "Enter"], [1.7, "press", "Tab"], [2.4, "press", "Enter"], [2.9, "press", "Tab"]]
+   },
+   "display": {
+    "path": "/", "seconds": 5.4,
+    "before": [["click", "display"]],
+    "actions": [
+     [0.7, "point", "panel:150%"], [1.5, "click", "panel:150%"],
+     [2.2, "point", "panel:Dim"], [3.0, "click", "panel:Dim"]
+    ]
+   },
+   "outside": {
+    "path": "/", "seconds": 4.8,
+    "before": [["click", "start"], ["click", "next"], ["click", "next"], ["click", "next"], ["click", "next"], ["click", "next"]],
+    "actions": [[0.6, "point", "next"], [1.2, "click", "next"], [2.7, "click", "next"]]
+   }
+  },
+  "sheet": {
+   "path": "/plan",
+   "before": [
+    ["click", "plan-name"], ["type", "Sam"],
+    ["click", "label:Ear muffs or headphones"], ["click", "label:Covering my ears"], ["click", "label:Knowing how long it will take"],
+    ["click", "label:That morning"], ["click", "label:raise my hand"], ["click", "walk-with"], ["type", "Jordan"]
+   ]
+  },
+  "phone": {
+   "before": [["choose", "alarm", "bell"], ["click", "meet-at"], ["type", "The big oak by the gate"]]
+  }
+ }
+}

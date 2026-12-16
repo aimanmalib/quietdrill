@@ -3,6 +3,7 @@
 <h1 align="center">Quiet Drill</h1>
 
 <p align="center"><b>Cuba dahulu sebelum latihan kebakaran. Tiga dail, semua bermula pada kosong, dan hanya kamu boleh menaikkannya.</b><br>
+<a href="video/demo.mp4">▶︎ video demo, 88 s</a> · <a href="https://youtu.be/6aZ-_zeGKkU">di YouTube</a> · <a href="docs/VIDEO-TRANSCRIPT.md">transkrip (bahasa Inggeris)</a><br>
 <a href="https://quietdrill.aimanmalib.com">▶︎ Laman hidup, tanpa daftar</a> · <a href="README.md">English</a></p>
 
 Dibina untuk **Hack4Service: AcessHack** (Disember 2026). README penuh, bukti dan panduan juri ditulis dalam bahasa

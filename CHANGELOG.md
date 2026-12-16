@@ -3,6 +3,11 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v1.0.0, 2026-12-17
+
+- The version sent to Hack4Service: AcessHack. The twelve promises are measured again on this version, and the About
+  page lists the CDC source on how many children are identified with autism. Every deployed version now has a git tag.
+
 ## v0.9.4, 2026-12-16
 
 - A page that does not exist sends the same headers as every other page, so the network in front of the site

@@ -24,7 +24,7 @@ A school fire drill you can practice with the sound, the surprise and the crowd 
 <!-- description start -->
 ### The barrier
 
-A school fire drill is loud, sudden and crowded, all at once. [New Jersey law](https://www.nj.gov/education/security/drill) asks every school for at least one a month.
+A school fire drill is loud, sudden and crowded, all at once. [New Jersey law](https://www.nj.gov/education/security/drill) asks every school for at least one a month. In the UK, [government fire safety guidance for schools](https://assets.publishing.service.gov.uk/media/5a79a9b9e5274a684690b2f7/fsra-educational-premises.pdf) says there should be one at least once a year, and preferably one a term.
 
 In the CDC's latest estimate, about 1 in 31 children aged 8 has been identified with autism ([CDC](https://www.cdc.gov/autism/data-research/index.html)). About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That figure comes from interviews and questionnaires; observation studies give 27.3% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)). In a small US survey of parents and special-education staff, the main worries about fire alarms were the strobe, the sound, and not knowing when it would come, along with too little practice ([Fire Protection Research Foundation, 2017](https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/research/documents/fire_alarms_at_risk_populations.pdf)). Writing for [NeuroClastic](https://neuroclastic.com/autism-fire-alarms-school-fire-drills/), Alex Sprague remembered school drills this way: "I was constantly on alert, trying to be prepared for the sound."
 

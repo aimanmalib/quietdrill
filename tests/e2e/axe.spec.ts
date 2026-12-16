@@ -34,10 +34,11 @@ const OTHER_STATES = [
   {
     name: "page not found",
     go: async (page: Page, m: typeof en) => {
-      // WebKit does not always report "load" for a 404, so the page itself is asked.
+      // With the files already in its cache, WebKit fetches everything for a 404 and still never reports "load". So this
+      // waits for what axe looks at: the text, the styles and the font.
       await page.goto("/no-such-page", { waitUntil: "commit" });
       await expect(page.getByRole("heading", { name: m.notFound.title })).toBeVisible();
-      await expect.poll(() => page.evaluate(() => document.readyState)).toBe("complete");
+      await expect.poll(() => page.evaluate(() => `${document.readyState !== "loading"} ${document.styleSheets.length > 0} ${document.fonts.status}`)).toBe("true true loaded");
     },
   },
 ];

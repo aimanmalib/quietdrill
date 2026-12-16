@@ -169,6 +169,11 @@
     "clear": "Clear",
     "cleared": "The plan is empty again.",
     "footer": "When the fire alarm sounds, I leave the building. Every time, drill or not.",
+    "pictures": {
+      "title": "The eight steps",
+      "add": "Add the eight steps as pictures",
+      "note": "They print on a second page."
+    },
     "chars": "Up to {n} letters"
   },
   "teacher": {
@@ -253,7 +258,7 @@
           "does": "Nothing flashes. During a drill the menu is hidden, so only the step and its buttons stay."
         },
         "memory": {
-          "does": "No account and no password. Every step shows what to do, and the plan puts what helps you on paper."
+          "does": "No account and no password. Every step shows what to do, and the plan puts what helps you on paper, with the eight steps as pictures if you want them."
         },
         "help": {
           "does": "A teacher's link adds the meeting place and who leads the line. The plan tells a teacher what helps.",

@@ -142,8 +142,31 @@ test("with the keyboard only: from Stop to My plan, fill it in, and Print opens 
 
 test("switching the language keeps what was typed in the plan", async ({ page }) => {
   await page.goto("/plan");
+  // The print copy is placed by an effect, so it exists once the form has hydrated; typing earlier is undone by React.
+  await expect(page.getByTestId("print-copy")).toBeAttached();
   await page.getByTestId("plan-name").fill("Sam");
   await page.getByRole("button", { name: "BM" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.plan.title);
   await expect(page.getByTestId("plan-name")).toHaveValue("Sam");
+});
+
+test("the eight steps as pictures: off at first, shown in the preview when ticked, and nothing scrolls sideways at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/plan");
+  await expect(page.getByTestId("print-copy")).toBeAttached();
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.plan.title);
+  await page.evaluate(() => void (document.documentElement.style.fontSize = "150%"));
+  const box = page.getByRole("checkbox", { name: ms.plan.pictures.add });
+  await expect(box).not.toBeChecked();
+  await expect(page.locator("main").getByTestId("step-sheet")).toHaveCount(0);
+  await box.check();
+  const preview = page.locator("main").getByTestId("step-sheet");
+  await expect(preview.locator("li")).toHaveCount(drillData.steps.length);
+  await preview.scrollIntoViewIfNeeded();
+  await expectFloor(page);
+  // Clear empties the plan, pictures included.
+  await page.getByRole("button", { name: ms.plan.clear }).click();
+  await expect(box).not.toBeChecked();
+  await expect(preview).toHaveCount(0);
 });

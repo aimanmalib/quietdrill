@@ -36,7 +36,7 @@ Quiet Drill is for autistic and sound-sensitive students, about 8 to 18, with an
 
 Press Start and go through eight short steps, from "The alarm starts" to "Go back in only when your teacher says so". Stop whenever you like. At the end, the page asks how it was, and you can skip that question.
 
-Then you can make a one-page plan: what helps you, when you want to be told, who you walk with, and boxes to tick before the next drill. Print it and give it to a teacher you trust. The page does not save it.
+Then you can make a one-page plan: what helps you, when you want to be told, who you walk with, and boxes to tick before the next drill. It can add a second page with the eight steps as pictures. Print it and give it to a teacher you trust. The page does not save it.
 
 A teacher can make one link with the school's alarm sound, the meeting place, who leads the line and the next drill date. The link carries that setup inside itself, and it cannot set or suggest a dial.
 

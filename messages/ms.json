@@ -169,6 +169,11 @@
     "clear": "Kosongkan",
     "cleared": "Pelan kosong semula.",
     "footer": "Bila penggera kebakaran berbunyi, saya keluar dari bangunan. Setiap kali, latihan atau tidak.",
+    "pictures": {
+      "title": "Lapan langkah",
+      "add": "Tambah lapan langkah sebagai gambar",
+      "note": "Ia dicetak pada halaman kedua."
+    },
     "chars": "Paling banyak {n} huruf"
   },
   "teacher": {
@@ -253,7 +258,7 @@
           "does": "Tiada apa berkelip. Semasa latihan, menu disembunyikan, jadi hanya langkah dan butangnya kekal."
         },
         "memory": {
-          "does": "Tiada akaun dan tiada kata laluan. Setiap langkah menunjukkan apa perlu dibuat, dan pelan menulis apa yang membantu kamu."
+          "does": "Tiada akaun dan tiada kata laluan. Setiap langkah menunjukkan apa perlu dibuat, dan pelan menulis apa yang membantu kamu, dengan lapan langkah sebagai gambar jika kamu mahu."
         },
         "help": {
           "does": "Pautan cikgu menambah tempat berkumpul dan siapa mengetuai barisan. Pelan memberitahu cikgu apa yang membantu.",

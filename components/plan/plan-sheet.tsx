@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useT } from "@/components/kit/providers";
 import { PlanStrip } from "@/components/drill/scene";
+import { StepSheet } from "@/components/plan/step-sheet";
 import type { PlanSection } from "@/lib/drill/plan.ts";
 
 export function PlanSheet({ sections }: { sections: PlanSection[] }) {
@@ -39,14 +40,16 @@ export function PlanSheet({ sections }: { sections: PlanSection[] }) {
   );
 }
 
-/** A second copy straight under <body>, the only thing on paper. Hidden on screen, so it is never read twice. */
-export function PrintCopy({ sections }: { sections: PlanSection[] }) {
+/** A second copy straight under <body>, the only thing on paper. Hidden on screen, so it is never read twice.
+ * With `pictures`, the eight steps follow on a page of their own. */
+export function PrintCopy({ sections, pictures }: { sections: PlanSection[]; pictures: boolean }) {
   const [body, setBody] = useState<HTMLElement | null>(null);
   useEffect(() => setBody(document.body), []);
   if (!body) return null;
   return createPortal(
     <div className="qd-print" data-testid="print-copy">
       <PlanSheet sections={sections} />
+      {pictures ? <StepSheet /> : null}
     </div>,
     body,
   );

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { wrap } from "@/components/drill/steps";
 import { planLabel } from "@/components/plan/plan-label";
 import { PlanSheet, PrintCopy } from "@/components/plan/plan-sheet";
+import { StepSheet } from "@/components/plan/step-sheet";
 import { emptyPlan, planSections, planText, type Plan } from "@/lib/drill/plan.ts";
 
 const rules = planData.plan;
@@ -128,6 +129,13 @@ export function PlanForm() {
           </Group>
         ) : null}
 
+        <Group legend={t("plan.pictures.title")} note={t("plan.pictures.note")}>
+          <label className={choice}>
+            <input type="checkbox" className={box} checked={plan.pictures} onChange={(e) => set("pictures", e.target.checked)} data-testid="plan-pictures" />
+            <span>{t("plan.pictures.add")}</span>
+          </label>
+        </Group>
+
         <div className="mt-8 flex flex-wrap gap-3">
           <Button type="button" size="lg" className={`${wrap} min-h-touch text-lg`} onClick={() => window.print()}>{t("plan.print")}</Button>
           <Button type="button" variant="outline" size="lg" className={`${wrap} min-h-touch text-lg`} onClick={copy}>{t("plan.copy")}</Button>
@@ -139,8 +147,9 @@ export function PlanForm() {
       <div className="mt-10 wide:sticky wide:top-4 wide:mt-0">
         <h2 className="mb-3 font-semibold text-muted-foreground">{t("plan.preview")}</h2>
         <PlanSheet sections={sections} />
+        {plan.pictures ? <div className="mt-6"><StepSheet /></div> : null}
       </div>
-      <PrintCopy sections={sections} />
+      <PrintCopy sections={sections} pictures={plan.pictures} />
     </div>
   );
 }

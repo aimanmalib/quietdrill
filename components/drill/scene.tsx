@@ -306,3 +306,34 @@ export function PlanStrip({ you }: { you: string }) {
     </svg>
   );
 }
+
+/**
+ * One step of the drill as a still picture for the printed plan: the camera zone of that step, nobody else in the
+ * hallway, the student and the teacher where they stand in the drill. `rows` crops the scene top to bottom.
+ */
+export function StepPicture({ zone, rows, you, teacher, rings, youLabel }: {
+  zone: readonly [number, number];
+  rows: readonly [number, number];
+  you: number;
+  teacher: number;
+  rings: number;
+  youLabel: string;
+}) {
+  return (
+    <svg
+      viewBox={`${zone[0]} ${rows[0]} ${zone[1] - zone[0]} ${rows[1] - rows[0]}`}
+      preserveAspectRatio="xMidYMid slice"
+      className="block w-full"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <Backdrop />
+      <Classroom />
+      <Hallway />
+      <Outside />
+      <AlarmBox sound={rings} />
+      <Person x={teacher} kind="teacher" />
+      <Person x={you} kind="student" label={youLabel} />
+    </svg>
+  );
+}

@@ -308,6 +308,43 @@ html {
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
+/* The second page: the eight steps as pictures, two across, in the order of the drill. */
+.qd-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7em 1.4em;
+  padding: 0.6em 1.2em 1em;
+}
+.qd-steps-grid li {
+  min-width: 0;
+}
+.qd-steps-frame {
+  border: 0.15em solid var(--foreground);
+  border-radius: 0.35em;
+  overflow: hidden;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.qd-steps-grid p {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin-top: 0.4em;
+  font-weight: 700;
+}
+.qd-steps-n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--foreground);
+  color: var(--surface);
+  line-height: 1;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
 .qd-print {
   display: none;
 }
@@ -339,6 +376,9 @@ html {
     border-width: 1.6mm;
     border-radius: 2mm;
     break-inside: avoid;
+  }
+  .qd-print .qd-steps {
+    break-before: page;
   }
 }
 

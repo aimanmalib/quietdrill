@@ -23,5 +23,10 @@
     "qrMargin": 4,
     "previewS": 8
   },
+  "pictures": {
+    "_note": "The second printed page: one frame per drill step, showing that step's camera zone (data/drill.json) cut to the scene rows [top, bottom]. Rings around the alarm follow what the step's sound does: on (no sound field), lower or off.",
+    "rows": [38, 304],
+    "rings": { "on": 2, "lower": 1, "off": 0 }
+  },
   "example": { "helps": ["ear-muffs", "walk-with"], "tell": "that-morning", "signals": ["show-page"] }
 }

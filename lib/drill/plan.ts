@@ -26,6 +26,8 @@ export type Plan = {
   signalOther: string;
   /** Add the dials of the last drill. Off until the student turns it on. */
   practiced: boolean;
+  /** Print the eight steps as pictures on a second page. Off until the student turns it on. */
+  pictures: boolean;
 };
 
 export type PlanSection = { id: "name" | "helps" | "tell" | "walkWith" | "meetAt" | "signals" | "before" | "practiced"; items: string[] };
@@ -43,6 +45,7 @@ export const emptyPlan = (setup: Setup = {}): Plan => ({
   signals: [],
   signalOther: "",
   practiced: false,
+  pictures: false,
 });
 
 const DIALS: DialId[] = ["sound", "surprise", "crowd"];

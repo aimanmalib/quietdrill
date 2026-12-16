@@ -100,3 +100,12 @@ test("an empty plan shows only the boxes to tick; a full one keeps the order of 
   assert.match(text, /\n\[ \] before:walk-route\n/);
   assert.ok(text.endsWith("I leave the building.\n"));
 });
+
+test("the steps page crops inside the scene, has a ring count for every step's sound, and starts off", () => {
+  const { rows, rings } = data.plan.pictures;
+  assert.ok(rows[0] >= 0 && rows[0] < rows[1], `rows ${rows}`);
+  for (const step of data.drill.steps) assert.ok(Number.isInteger(rings[step.sound ?? "on"]), step.id);
+  assert.ok(Object.values(rings).every((n) => n >= 0));
+  assert.equal(emptyPlan().pictures, false);
+  assert.equal(emptyPlan({ meetAt: "The big tree" }).pictures, false);
+});

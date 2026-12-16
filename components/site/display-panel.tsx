@@ -104,6 +104,7 @@ export function DisplayPanel({ icon }: { icon: ReactNode }) {
         <Choices legend={t("display.size.label")} name="display-size" options={displayData.sizes} value={display.size} text={(n) => t("display.size.value", { n })} onPick={(size) => change({ ...display, size })} />
         <Choices legend={t("display.theme.label")} name="display-theme" options={displayData.themes} value={display.theme} text={(id) => t(`display.theme.${id}`)} onPick={(theme) => change({ ...display, theme })} />
         <Choices legend={t("display.motion.label")} name="display-motion" options={displayData.motions} value={display.motion} text={(id) => t(`display.motion.${id}`)} onPick={(motion) => change({ ...display, motion })} />
+        <Choices legend={t("display.contrast.label")} name="display-contrast" options={displayData.contrasts} value={display.contrast} text={(id) => t(`display.contrast.${id}`)} onPick={(contrast) => change({ ...display, contrast })} />
         <p className="mt-5 text-muted-foreground">{t("display.note")}</p>
         <Button type="button" variant="outline" className="mt-3 h-auto min-h-touch max-w-full py-2 text-left whitespace-normal" onClick={forget}>
           {t("display.forget")}

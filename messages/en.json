@@ -260,8 +260,7 @@
           "gap": "a person to ask on this site. Practice with an adult you trust."
         },
         "adapt": {
-          "does": "Sound, surprise, crowd, text size, colors and movement are all yours to set.",
-          "gap": "a setting with more contrast."
+          "does": "Sound, surprise, crowd, text size, colors, contrast and movement are all yours to set. The site also follows the contrast settings of your device, and Windows contrast themes."
         }
       }
     },
@@ -440,6 +439,11 @@
       "label": "Movement",
       "system": "Same as my device",
       "off": "Off"
+    },
+    "contrast": {
+      "label": "Contrast",
+      "system": "Same as my device",
+      "more": "More"
     },
     "note": "These stay on this device.",
     "forget": "Forget everything on this device",

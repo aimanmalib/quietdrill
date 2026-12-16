@@ -2,6 +2,7 @@
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
 // Code reads tokens; code does not store values. Two themes: Light and Dim. The device decides, unless <html data-theme="light|dim"> is set.
+// More contrast and forced colors change the same variables (design/tokens.json color.more, color.forced).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -37,14 +38,14 @@ const fonts = (list) => list.map((f) => (f.includes(" ") ? `"${f}"` : f)).join("
 /** The most readable text color for a filled button. */
 const textOn = (c, fill) => [c.surface, c.background, c.text].sort((x, y) => contrast(y, fill) - contrast(x, fill))[0];
 
-function checksFor(theme, c, strip) {
+function checksFor(theme, c, strip, controlMin = LARGE_CONTRAST_MIN) {
   const grounds = { page: c.background, surface: c.surface };
   const scene = { ...grounds, wall: c.wall, floor: c.floor };
   const on = (name, color, behind, min) => Object.entries(behind).map(([ground, bg]) => [`${theme}: ${name} on ${ground}`, contrast(color, bg), min]);
   return [
     ...on("text", c.text, grounds, TEXT_CONTRAST_MIN),
     ...on("second text", c.soft, grounds, TEXT_CONTRAST_MIN),
-    ...on("control line", c.control, grounds, LARGE_CONTRAST_MIN),
+    ...on("control line", c.control, grounds, controlMin),
     ...on("accent (also the student)", c.accent, scene, LARGE_CONTRAST_MIN),
     ...on("crowd", c.crowd, scene, LARGE_CONTRAST_MIN),
     ...on("alarm box", c.alarm, scene, LARGE_CONTRAST_MIN),
@@ -73,6 +74,13 @@ const THEMED = [
   ["muted-foreground", (c) => c.soft],
 ];
 
+/** Forced colors (Windows contrast themes): the same variables become the system colors in design/tokens.json color.forced. */
+const FORCED = {
+  background: "background", foreground: "text", surface: "surface", wall: "wall", floor: "floor", crowd: "crowd", alarm: "alarm",
+  stop: "stop", "stop-foreground": "stopText", primary: "accent", "primary-foreground": "accentText", accent: "accentSoft",
+  border: "border", input: "control", "muted-foreground": "soft", strip: "strip", "strip-foreground": "stripText", ring: "text",
+};
+
 /**
  * Each color is written once, with both values: `var(--in-light, A) var(--in-dim, B)`. A switch set to `initial` uses its
  * value; an empty switch leaves nothing. Works in every browser that has CSS variables, which light-dark() does not.
@@ -83,8 +91,20 @@ const SWITCH = {
 };
 
 export function build(tokens, config) {
-  const { light, dim, strip } = tokens.color;
-  const checks = [...checksFor("light", light, strip), ...checksFor("dim", dim, strip)];
+  const { light, dim, strip, more = { light: {}, dim: {} }, forced = {} } = tokens.color;
+  // More contrast (Display): the changed colors over each theme. Text and control lines must reach the text floor.
+  const moreLight = { ...light, ...more.light }, moreDim = { ...dim, ...more.dim };
+  const checks = [
+    ...checksFor("light", light, strip),
+    ...checksFor("dim", dim, strip),
+    ...checksFor("light, more contrast", moreLight, strip, TEXT_CONTRAST_MIN),
+    ...checksFor("dim, more contrast", moreDim, strip, TEXT_CONTRAST_MIN),
+  ];
+  const missing = Object.values(FORCED).filter((key) => !forced[key]);
+  if (missing.length) throw new Error("design/tokens.json color.forced lacks: " + missing.join(", "));
+  const themed = (c1, c2) => THEMED.map(([name, color]) => [name, `var(--in-light, ${color(c1)}) var(--in-dim, ${color(c2)})`]);
+  const moreVars = themed(moreLight, moreDim).filter(([name], i) => themed(light, dim)[i][1] !== themed(moreLight, moreDim)[i][1]);
+  const moreBlock = moreVars.map(([name, value]) => `--${name}: ${value};`).join(" ");
   const failed = checks.filter(([, v, min]) => v < min);
   if (failed.length) throw new Error("contrast below floor: " + failed.map(([n, v, m]) => `${n} ${v.toFixed(2)} < ${m}`).join("; "));
   const accent = light.accent;
@@ -131,6 +151,11 @@ export function build(tokens, config) {
     "/* The device chooses the theme until <html data-theme> does. */",
     `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ${SWITCH.dim.join(" ")} } }`,
     `:root[data-theme="dim"] { ${SWITCH.dim.join(" ")} }`,
+    "/* More contrast: the device asks for it (prefers-contrast), or <html data-contrast=\"more\"> does. */",
+    `@media (prefers-contrast: more) { :root { ${moreBlock} } }`,
+    `:root[data-contrast="more"] { ${moreBlock} }`,
+    "/* Forced colors: the reader's own system colors, also inside the scene, which a browser does not recolor by itself. */",
+    `@media (forced-colors: active) { :root, :root[data-contrast] { ${Object.entries(FORCED).map(([name, key]) => `--${name}: ${forced[key]};`).join(" ")} } }`,
     // Breakpoints become Tailwind variants (`wide:`). Media queries cannot read CSS variables, so they are written as values.
     ...(tokens.breakpoints ? [`@theme { ${Object.entries(tokens.breakpoints).map(([n, px]) => `--breakpoint-${n}: ${rem(px)};`).join(" ")} }`] : []),
   ];

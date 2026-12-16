@@ -1,8 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import displayData from "../../data/display.json";
+import tokens from "../../design/tokens.json";
 import { en, expectFloor, ms, watch } from "./helpers";
 
-// The Display panel (PRD 5.10): text size, colors, movement, and Forget everything.
+// The Display panel (PRD 5.10): text size, colors, movement, contrast, and Forget everything.
 const PATHS = ["/", "/plan", "/teacher", "/about"];
 const largest = Math.max(...displayData.sizes);
 const button = (page: Page) => page.getByRole("button", { name: en.nav.display, exact: true });
@@ -11,18 +12,19 @@ const pick = (page: Page, text: string, group: string) => panel(page).getByRole(
 const look = (page: Page) =>
   page.evaluate(() => {
     const root = document.documentElement;
-    return { size: root.style.fontSize, theme: root.dataset.theme, motion: root.dataset.motion, stored: Object.keys(localStorage) };
+    return { size: root.style.fontSize, theme: root.dataset.theme, motion: root.dataset.motion, contrast: root.dataset.contrast, stored: Object.keys(localStorage) };
   });
 
 test("a choice works at once, is there before the next page is drawn, and Forget everything clears it", async ({ page, context }) => {
   const log = watch(page);
   await page.goto("/");
-  expect(await look(page)).toEqual({ size: "", theme: undefined, motion: undefined, stored: [] });
+  expect(await look(page)).toEqual({ size: "", theme: undefined, motion: undefined, contrast: undefined, stored: [] });
   await button(page).click();
   await pick(page, `${largest}%`, en.display.size.label);
   await pick(page, en.display.theme.dim, en.display.theme.label);
   await pick(page, en.display.motion.off, en.display.motion.label);
-  const chosen = { size: `${largest}%`, theme: "dim", motion: "off", stored: [displayData.storageKey] };
+  await pick(page, en.display.contrast.more, en.display.contrast.label);
+  const chosen = { size: `${largest}%`, theme: "dim", motion: "off", contrast: "more", stored: [displayData.storageKey] };
   expect(await look(page)).toEqual(chosen);
   await expectFloor(page);
 
@@ -41,7 +43,7 @@ test("a choice works at once, is there before the next page is drawn, and Forget
   await panel(page).getByRole("button", { name: ms.display.forget }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(panel(page).getByRole("status")).toHaveText(en.display.forgotten);
-  expect(await look(page)).toEqual({ size: "", theme: undefined, motion: undefined, stored: [] });
+  expect(await look(page)).toEqual({ size: "", theme: undefined, motion: undefined, contrast: undefined, stored: [] });
   expect(await context.cookies()).toEqual([]);
   log.expectClean();
 });
@@ -69,11 +71,11 @@ test("the panel works with the keyboard, and closes with Esc, a press outside, o
 
 test("a damaged saved setting is ignored", async ({ page }) => {
   const log = watch(page);
-  for (const raw of ["{", "null", '{"size":900,"theme":"neon","motion":7}']) {
+  for (const raw of ["{", "null", '{"size":900,"theme":"neon","motion":7,"contrast":"max"}']) {
     await page.goto("/");
     await page.evaluate(([key, value]) => localStorage.setItem(key, value), [displayData.storageKey, raw]);
     await page.reload();
-    expect(await look(page)).toMatchObject({ size: "", theme: undefined, motion: undefined });
+    expect(await look(page)).toMatchObject({ size: "", theme: undefined, motion: undefined, contrast: undefined });
   }
   log.expectClean();
 });
@@ -99,5 +101,25 @@ test("the largest text fits a 320 px phone and a laptop on every page, panel ope
         await expectFloor(page);
       }
     }
+  }
+});
+
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
+
+test("More contrast: the panel and the device's own setting both give the darker text and lines, in Light and Dim", async ({ page }) => {
+  const body = page.locator("body");
+  for (const [theme, scheme] of [["light", "light"], ["dim", "dark"]] as const) {
+    const more = { ...tokens.color[theme], ...tokens.color.more[theme] };
+    await page.emulateMedia({ colorScheme: scheme, contrast: "no-preference" });
+    await page.goto("/plan");
+    await expect(body).toHaveCSS("color", rgb(tokens.color[theme].text));
+    await button(page).click();
+    await pick(page, en.display.contrast.more, en.display.contrast.label);
+    await expect(body).toHaveCSS("color", rgb(more.text));
+    await expect(page.locator("main input[type=text]").first()).toHaveCSS("border-top-color", rgb(more.control));
+    await pick(page, en.display.contrast.system, en.display.contrast.label);
+    await expect(body).toHaveCSS("color", rgb(tokens.color[theme].text));
+    await page.emulateMedia({ colorScheme: scheme, contrast: "more" });
+    await expect(body).toHaveCSS("color", rgb(more.text));
   }
 });

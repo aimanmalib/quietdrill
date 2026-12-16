@@ -260,8 +260,7 @@
           "gap": "orang untuk ditanya di laman ini. Berlatih bersama orang dewasa yang kamu percaya."
         },
         "adapt": {
-          "does": "Bunyi, kejutan, orang ramai, saiz teks, warna dan gerakan semuanya kamu yang tetapkan.",
-          "gap": "tetapan dengan lebih kontras."
+          "does": "Bunyi, kejutan, orang ramai, saiz teks, warna, kontras dan gerakan semuanya kamu yang tetapkan. Laman ini juga mengikut tetapan kontras peranti kamu, dan tema kontras Windows."
         }
       }
     },
@@ -440,6 +439,11 @@
       "label": "Gerakan",
       "system": "Ikut peranti",
       "off": "Tiada"
+    },
+    "contrast": {
+      "label": "Kontras",
+      "system": "Ikut peranti",
+      "more": "Lebih"
     },
     "note": "Semua ini kekal pada peranti ini.",
     "forget": "Lupakan semua pada peranti ini",

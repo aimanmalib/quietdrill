@@ -1,11 +1,11 @@
 import displayData from "@/data/display.json";
 
-// Display settings (PRD 5.10): text size, theme, movement. They are kept in this browser's localStorage, only after the
+// Display settings (PRD 5.10): text size, theme, movement, contrast. They are kept in this browser's localStorage, only after the
 // visitor changes one, and never sent anywhere. The choices live in data/display.json.
-export type Display = { size: number; theme: string; motion: string };
+export type Display = { size: number; theme: string; motion: string; contrast: string };
 
-const { storageKey, sizes, themes, motions } = displayData;
-export const displayDefaults: Display = { size: sizes[0], theme: themes[0], motion: motions[0] };
+const { storageKey, sizes, themes, motions, contrasts } = displayData;
+export const displayDefaults: Display = { size: sizes[0], theme: themes[0], motion: motions[0], contrast: contrasts[0] };
 
 /** Anything unknown, from an older version or a hand edit, falls back to the default. */
 export function parseDisplay(raw: string | null): Display {
@@ -16,14 +16,15 @@ export function parseDisplay(raw: string | null): Display {
     // not JSON: start from the defaults
   }
   const pick = <V>(list: V[], value: unknown) => (list.includes(value as V) ? (value as V) : list[0]);
-  return { size: pick(sizes, saved.size), theme: pick(themes, saved.theme), motion: pick(motions, saved.motion) };
+  return { size: pick(sizes, saved.size), theme: pick(themes, saved.theme), motion: pick(motions, saved.motion), contrast: pick(contrasts, saved.contrast) };
 }
 
-export function applyDisplay({ size, theme, motion }: Display, root: HTMLElement) {
+export function applyDisplay({ size, theme, motion, contrast }: Display, root: HTMLElement) {
   const attr = (name: string, value: string, off: string) => (value === off ? root.removeAttribute(name) : root.setAttribute(name, value));
   root.style.fontSize = size === displayDefaults.size ? "" : `${size}%`;
   attr("data-theme", theme, displayDefaults.theme);
   attr("data-motion", motion, displayDefaults.motion);
+  attr("data-contrast", contrast, displayDefaults.contrast);
 }
 
 // A browser can refuse storage (private windows, blocked site data). The setting then holds until the page closes.
@@ -51,4 +52,5 @@ export const displayBoot = `try{var s=JSON.parse(localStorage.getItem(${JSON.str
   `if(${JSON.stringify(sizes.slice(1))}.includes(s.size))r.style.fontSize=s.size+"%"`,
   `if(${JSON.stringify(themes.slice(1))}.includes(s.theme))r.dataset.theme=s.theme`,
   `if(${JSON.stringify(motions.slice(1))}.includes(s.motion))r.dataset.motion=s.motion`,
+  `if(${JSON.stringify(contrasts.slice(1))}.includes(s.contrast))r.dataset.contrast=s.contrast`,
 ].join(";")}}}catch(e){}`;

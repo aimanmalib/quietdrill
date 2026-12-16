@@ -48,7 +48,7 @@ The goal is not to make anyone put up with more noise. It is to know what happen
 
 ### Privacy, autonomy and diverse needs
 
-It works with no sound, with a keyboard, and with large text. It never flashes. Colors and movement can be changed on the page, or follow the device. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up, and nothing a student types is saved or sent. There is a Malay version too.
+It works with no sound, with a keyboard, and with large text. It never flashes. Colors and movement can be changed on the page, or follow the device. I have checked it with automated tools and a simulated screen reader, not yet with people who use one. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up, and nothing a student types is saved or sent. There is a Malay version too.
 
 ### What we know, and what we don't
 

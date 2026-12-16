@@ -106,3 +106,27 @@ test("H7: nothing typed is sent or stored, no other host, only GET, one cookie",
   expect(cookies.map((c) => c.name)).toEqual(["lang"]);
   expect(inStorage).toEqual([]);
 });
+
+// A page that does not exist is still a page: the same headers as the others, so the CDN in front cannot inject a
+// script into it (`no-transform`), and it calls no other host and logs no error besides its own 404.
+test("H7: a page that does not exist keeps the page headers and calls no other host", async ({ page, baseURL }) => {
+  const host = new URL(baseURL!).host;
+  const path = `/no-such-page-${Date.now().toString(36)}`;
+  const otherHosts: string[] = [];
+  const errors: string[] = [];
+  page.on("request", (r) => r.url().startsWith("http") && new URL(r.url()).host !== host && otherHosts.push(r.url()));
+  // The browser reports the 404 of the page itself as a failed load; anything else is a real error.
+  page.on("console", (m) => m.type() === "error" && !/status of 404/.test(m.text()) && errors.push(m.text()));
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  const response = await page.goto(path, { waitUntil: "networkidle" });
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.notFound.title);
+  const headers = response!.headers();
+  expect(headers["cache-control"]).toContain("no-transform");
+  expect(headers["content-security-policy"]).toContain("default-src 'self'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("no-referrer");
+  expect(otherHosts).toEqual([]);
+  expect(errors).toEqual([]);
+});

@@ -1,6 +1,6 @@
 {
   "name": "quietdrill",
-  "version": "0.1.1",
+  "version": "0.9.4",
   "private": true,
   "engines": {
     "node": ">=22.18"

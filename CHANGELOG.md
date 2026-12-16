@@ -3,6 +3,12 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v0.9.4, 2026-12-16
+
+- A page that does not exist sends the same headers as every other page, so the network in front of the site
+  cannot add a script to it. The privacy test and the live checks now visit such a page. The rest of the site is
+  the same as v0.9.3, and `package.json` carries the deployed version.
+
 ## v0.9.3, 2026-12-16
 
 - The README and the contributing guide install all three browsers that `npm run e2e` uses (Firefox was missing), and a

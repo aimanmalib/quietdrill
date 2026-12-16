@@ -1,4 +1,4 @@
-// Measures the live site: the way to the first step (H1), privacy (H7), Lighthouse (H11) and, with --deploy, a deploy
+// Measures the live site: the way to the first step (H1), privacy (H7, a missing page included), Lighthouse (H11) and, with --deploy, a deploy
 // with a rollback in between (H12). Prints `H1 {…}` lines for scripts/evidence.mjs.
 //   node scripts/live-checks.mjs                  measure what is live now
 //   node scripts/live-checks.mjs --deploy v1.2.3  put this commit live, roll back, put it live again, then measure
@@ -49,9 +49,26 @@ if (deployAt > 0) {
   console.log(`live: version ${currentTag()}, not deployed by this run`);
 }
 
+/** A page that does not exist answers 404 with the page headers, `no-transform` included, so the CDN leaves it alone. */
+async function missingPage() {
+  const response = await fetch(`${url}/no-such-page-${Date.now().toString(36)}`, { headers: { "Accept-Encoding": "gzip, br" } });
+  const result = {
+    status: response.status,
+    cacheControl: response.headers.get("cache-control"),
+    csp: Boolean(response.headers.get("content-security-policy")),
+    nosniff: response.headers.get("x-content-type-options") === "nosniff",
+    referrer: response.headers.get("referrer-policy"),
+  };
+  console.log(`missing page ${JSON.stringify(result)}`);
+  if (result.status !== 404 || !result.cacheControl?.includes("no-transform") || !result.csp || !result.nosniff || result.referrer !== "no-referrer") {
+    throw new Error("a page that does not exist lost the page headers");
+  }
+}
+
 // The times and scores below depend on the machine that measures, so it has to be one with nothing else to do.
 if (!process.argv.includes("--deploy-only")) {
   record("MACHINE", { cores: cpus().length, load: +loadavg()[0].toFixed(1) });
+  await missingPage();
   run("npx", ["playwright", "test", "judge", "privacy"], { E2E_BASE: url });
   run(process.execPath, ["scripts/lighthouse.mjs"]);
 }

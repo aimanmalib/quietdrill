@@ -38,7 +38,7 @@ const log = logs.join("\n").replace(/\u001b\[[0-9;]*m/g, "");
 
 const results = {};
 for (const line of log.split("\n")) {
-  const found = line.match(/(?:^|\s)(H\d+|READER) (\{.*\})\s*$/);
+  const found = line.match(/(?:^|\s)(H\d+|READER|MACHINE) (\{.*\})\s*$/);
   if (found) (results[found[1]] ??= []).push(JSON.parse(found[2]));
 }
 const head = git("rev-parse", "HEAD");
@@ -76,6 +76,8 @@ const h10 = of("H10", (r) => r.of), h10Pages = of("H10", (r) => r.pagesWithoutSi
 const h11 = of("H11");
 const h12 = of("H12")[0];
 const reader = of("READER");
+const machine = of("MACHINE")[0];
+if (machine.load > machine.cores) fail(`the live site was measured from a busy machine (load ${machine.load} on ${machine.cores} cores)`);
 const review = {};
 for (const r of h4) for (const [rule, nodes] of Object.entries(r.needsReview)) review[rule] = (review[rule] ?? 0) + nodes;
 
@@ -151,6 +153,7 @@ ${table(["Promise", "The simpler way", "Quiet Drill"], pairs)}
 
 - axe-core finds only some of the problems people meet. ${reviews ? `It also marked parts it could not decide by itself: ${reviews}, counted over all ${n(sum(h4, "states"))} checks.` : "It left nothing open for a person to review."}
 - The screen reader was simulated, in ${browsers(reader)}. What it said in a whole drill is in [SCREEN-READER.md](SCREEN-READER.md). People who use one have not tested the site yet, and neither have autistic students.
+- H1, H7 and H11 on the live site were measured from a data center, on a machine with ${machine.cores} cores and a load of ${machine.load}. An old phone or a slow connection takes longer.
 - H3 is measured inside the browser. How loud that is in the room depends on the device, which is why there is a volume check.
 - H6 uses a stricter rule than WCAG: one change there and back within a second, on a quarter of the central field of view, already counts as a flash. Places that change within 0.2 s of each other are added up; someone walking by is movement. The test waits ${h6[0].betweenPressesS} s after each press, because each press may change the whole screen. The busiest moment reached ${max(h6, "largestShareOfLimit")} of that area.
 - H9 and H6 need functions only Chromium has.

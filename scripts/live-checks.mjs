@@ -2,9 +2,10 @@
 // with a rollback in between (H12). Prints `H1 {…}` lines for scripts/evidence.mjs.
 //   node scripts/live-checks.mjs                  measure what is live now
 //   node scripts/live-checks.mjs --deploy v1.2.3  put this commit live, roll back, put it live again, then measure
-//   … --no-lighthouse                             leave Lighthouse to another machine: node scripts/lighthouse.mjs
+//   node scripts/live-checks.mjs --deploy v1.2.3 --deploy-only   leave measuring to another machine, with the first form
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { cpus, loadavg } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,7 +49,9 @@ if (deployAt > 0) {
   console.log(`live: version ${currentTag()}, not deployed by this run`);
 }
 
-run("npx", ["playwright", "test", "judge", "privacy"], { E2E_BASE: url });
-
-// Lighthouse needs a machine that is not busy with other work; scripts/lighthouse.mjs can also run alone on one.
-if (!process.argv.includes("--no-lighthouse")) run(process.execPath, ["scripts/lighthouse.mjs"]);
+// The times and scores below depend on the machine that measures, so it has to be one with nothing else to do.
+if (!process.argv.includes("--deploy-only")) {
+  record("MACHINE", { cores: cpus().length, load: +loadavg()[0].toFixed(1) });
+  run("npx", ["playwright", "test", "judge", "privacy"], { E2E_BASE: url });
+  run(process.execPath, ["scripts/lighthouse.mjs"]);
+}

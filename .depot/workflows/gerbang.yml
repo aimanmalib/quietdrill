@@ -1,0 +1,19 @@
+# Test gate for Quiet Drill on Depot CI. Run on demand (workflow_dispatch), not on push or PR.
+# No real secrets here: any value a test needs is synthetic and set in `env`.
+name: gerbang
+on: workflow_dispatch
+jobs:
+  gerbang:
+    runs-on: depot-ubuntu-24.04-4
+    timeout-minutes: 40
+    env:
+      NO_COLOR: "1"
+      CI: "1"
+      TERM: dumb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: bash scripts/gerbang-ujian.sh

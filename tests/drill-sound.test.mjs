@@ -137,6 +137,19 @@ test("the player: a context that is not running is cut at once, so no late sound
   assert.equal(audio.log.filter((x) => x[1] === "ramp" && x[2] === 0).length, 0);
 });
 
+test("the player: a fade that fell asleep with the page is dropped before the audio wakes up", async () => {
+  const audio = fakeAudio();
+  const { player } = setup(audio);
+  player.unlock();
+  await player.play(request);
+  player.stop();
+  assert.equal(audio.count("cut"), 0, "a running context fades");
+  audio.ctx.state = "suspended";
+  audio.ctx.resume = async () => audio.log.push(["resume"]);
+  player.unlock();
+  assert.deepEqual(audio.log.slice(-4).map((x) => x[0]).filter((x) => x === "cut" || x === "resume"), ["cut", "resume"]);
+});
+
 test("the player: no audio, a failed file or a blocked context is reported, never thrown", async () => {
   const none = setup(fakeAudio(), { createContext: () => { throw new Error("no audio"); } });
   none.player.unlock();

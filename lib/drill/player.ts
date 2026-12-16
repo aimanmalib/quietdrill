@@ -96,6 +96,8 @@ export type PlayerDeps = {
 export function createPlayer({ config, createContext, loadFile, after, onProblem }: PlayerDeps) {
   let ctx: AudioContext | null = null;
   let chain: Chain | null = null;
+  /** Stopped, but maybe still fading. */
+  let leaving: Chain | null = null;
   let cancelWatch = () => {};
   /** What should be playing. A newer request, or a stop, makes an older one stale. */
   let wanted: { level: Level } | null = null;
@@ -125,6 +127,7 @@ export function createPlayer({ config, createContext, loadFile, after, onProblem
       if (ctx.state === "running") chain.stop();
       else chain.cut();
     }
+    leaving = chain ?? leaving;
     chain = null;
   };
 
@@ -158,7 +161,12 @@ export function createPlayer({ config, createContext, loadFile, after, onProblem
     unlock() {
       try {
         ctx ??= createContext();
-        if (ctx.state !== "running") ctx.resume().catch(onProblem);
+        if (ctx.state === "running") return;
+        // Phones put audio to sleep when the page is hidden, sometimes in the middle of a fade. Drop what is left of it,
+        // or it would be heard for a moment on waking up.
+        leaving?.cut();
+        leaving = null;
+        ctx.resume().catch(onProblem);
       } catch {
         ctx = null;
         onProblem();

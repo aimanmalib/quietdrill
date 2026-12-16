@@ -83,7 +83,11 @@ test("the largest text fits a 320 px phone and a laptop on every page, panel ope
   await page.goto("/");
   await page.evaluate(([key, size]) => localStorage.setItem(key as string, JSON.stringify({ size })), [displayData.storageKey, largest]);
   for (const lang of [en, ms]) {
-    if (lang === ms) await page.getByRole("button", { name: "BM" }).click();
+    if (lang === ms) {
+      await page.getByRole("button", { name: "BM" }).click();
+      // Over a real network the switch takes a moment; leaving before it ends makes the router reload the old page.
+      await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+    }
     for (const size of sizes) {
       await page.setViewportSize(size);
       for (const path of PATHS) {

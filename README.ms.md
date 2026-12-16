@@ -1,0 +1,55 @@
+<p align="center"><img src="brand/logo-512.png" width="112" height="112" alt="Logo Quiet Drill: seorang berjalan melalui pintu, dengan lampu kuning kecil di tepi bingkai"></p>
+
+<h1 align="center">Quiet Drill</h1>
+
+<p align="center"><b>Cuba dahulu sebelum latihan kebakaran. Tiga dail, semua bermula pada kosong, dan hanya kamu boleh menaikkannya.</b><br>
+<a href="https://quietdrill.aimanmalib.com">▶︎ Laman hidup, tanpa daftar</a> · <a href="README.md">English</a></p>
+
+Dibina untuk **Hack4Service: AcessHack** (Disember 2026). README penuh, bukti dan panduan juri ditulis dalam bahasa
+Inggeris: [README.md](README.md), [JUDGE.md](JUDGE.md), [docs/EVIDENCE.md](docs/EVIDENCE.md).
+
+![Tiga skrin: halaman pertama pada iPhone, halaman yang sama dalam bahasa Melayu pada telefon selebar 320 px, dan tema warna Malap](docs/images/6-three-screens.png)
+
+## Apa ini
+
+Quiet Drill ialah laman web untuk pelajar autistik dan pelajar yang peka bunyi, kira-kira 8 hingga 18 tahun, mencuba
+latihan kebakaran sekolah bersama orang dewasa yang mereka percayai. Latihan sebenar bising, mengejut dan sesak,
+serentak. Di sini setiap satu ada dailnya sendiri: **Bunyi**, **Kejutan** dan **Orang ramai**. Ketiga-tiganya
+bermula pada kosong. Laman tidak menaikkannya, dan pautan guru juga tidak boleh.
+
+- Lapan langkah pendek, dari «Penggera berbunyi» hingga «Masuk semula hanya bila cikgu beritahu». **Berhenti**
+  sentiasa ada di skrin.
+- **Pelan saya**: satu halaman bercetak tentang apa yang membantu, bila mahu diberitahu dan dengan siapa berjalan.
+  Laman tidak menyimpannya.
+- **Untuk guru**: satu pautan (dan kod QR) dengan bunyi penggera sekolah, tempat berkumpul dan siapa yang mengetuai
+  barisan. Tetapan itu dibawa di dalam pautan sendiri.
+
+Tujuannya bukan memaksa sesiapa menahan bunyi yang lebih kuat. Tujuannya ialah tahu apa yang berlaku seterusnya, dan
+ada suara dalam hal itu. Kekal pada kosong pun latihan yang lengkap.
+
+## Cuba dalam satu minit
+
+1. Tekan **Mula latihan** dengan semua dail pada kosong, kemudian tekan **Seterusnya** beberapa kali.
+2. Tekan **Berhenti**, kemudian kembali ke dail.
+3. Naikkan **Orang ramai** hingga habis dan lihat koridor.
+4. Pilih kiraan 10 saat pada **Kejutan** dan tekan **Mula latihan**.
+5. Bila penggera berbunyi, tekan **Berhenti**, kemudian buat pelan kamu dan buka pratonton cetak.
+
+## Apa yang kami tahu, dan apa yang belum
+
+Pelajar autistik belum menguji laman ini, dan kami belum tahu sama ada latihan di skrin terbawa ke latihan sebenar.
+Pembaca skrin hanya disimulasi. Sebab itu setiap pelan berakhir dengan langkah sebenar: jalan keluar sekali, pada
+hari yang tenang, bersama orang dewasa yang kamu percayai.
+
+## Privasi
+
+Tiada akaun, tiada analitik dan tiada permintaan ke laman lain. Apa yang pelajar taip tidak disimpan atau dihantar.
+Satu-satunya kuki ialah `lang` untuk bahasa.
+
+## Jalankan
+
+Node 22 atau lebih baharu: `npm ci`, `npm run build`, `npm run start`. Ujian: `npm test` dan `npm run e2e`.
+
+## Lesen
+
+MIT. Lihat [LICENSE](LICENSE).

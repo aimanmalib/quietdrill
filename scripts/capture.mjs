@@ -98,7 +98,7 @@ const written = [];
   await page.getByTestId("plan-walk-with").fill("Jordan");
   await page.getByTestId("plan-practiced").check();
   await page.emulateMedia({ media: "print" });
-  const png = await page.locator(".qd-print").first().screenshot();
+  const png = await page.locator(".qd-print [data-testid=plan-sheet]").screenshot();
   await compose(chrome, "4-plan-print.png", [{ png, height: 760, radius: 4 }], tokens.color.light.accentSoft);
   written.push("4-plan-print.png");
   await ctx.close();

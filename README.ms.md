@@ -48,7 +48,8 @@ Satu-satunya kuki ialah `lang` untuk bahasa.
 
 ## Jalankan
 
-Node 22 atau lebih baharu: `npm ci`, `npm run build`, `npm run start`. Ujian: `npm test` dan `npm run e2e`.
+Node 22 atau lebih baharu: `npm ci`, `npm run build`, `npm run start`. Ujian: `npm test`, kemudian
+`npx playwright install chromium webkit firefox` (sekali sahaja) dan `npm run e2e`.
 
 ## Lesen
 

@@ -3,6 +3,11 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v0.9.3, 2026-12-16
+
+- The README and the contributing guide install all three browsers that `npm run e2e` uses (Firefox was missing), and a
+  test keeps those lines and the browser list the same. The site itself is the same as v0.9.2.
+
 ## v0.9.2, 2026-12-16
 
 - `node scripts/evidence.mjs --check` no longer calls the evidence old when only a document or a picture changed. The

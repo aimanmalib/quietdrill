@@ -162,9 +162,13 @@ npm run start        # http://localhost:3000
 ```bash
 npm test                        # unit tests: the engine, the 10,000 sequences, sound, links, tokens, text
 npm run typecheck
-npx playwright install chromium webkit
-npm run e2e                     # browser tests against the build, Chromium and WebKit (iPhone 13)
+npx playwright install chromium webkit firefox
+npm run e2e                     # browser tests against the build above: Chromium, WebKit (iPhone 13),
+                                # and Firefox for the drill and the sound
 ```
+
+On a bare Linux machine, use `npx playwright install --with-deps chromium webkit firefox`, which also installs the
+system libraries the browsers need.
 
 `bash scripts/gerbang-ujian.sh` runs all of it, with the type check and the build, and fails if no test ran.
 `node scripts/evidence.mjs --check` tells you whether [docs/EVIDENCE.md](docs/EVIDENCE.md) still describes the code

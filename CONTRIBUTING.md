@@ -17,8 +17,8 @@ npm ci
 npm test                 # unit tests, including the 10,000-sequence safety test
 npm run typecheck
 npm run build
-npx playwright install chromium webkit
-npm run e2e              # browser tests against the build
+npx playwright install chromium webkit firefox
+npm run e2e              # browser tests against the build (Firefox runs the drill and the sound)
 ```
 
 A change to the drill engine (`lib/drill/`) needs a test that fails on the old code. A change to anything a student sees

@@ -99,6 +99,20 @@ test("the whole drill with the mouse: eight steps in order, Finish, the question
   await page.getByRole("button", { name: en.check.back }).click();
   await expect(phase(page)).toHaveAttribute("data-phase", "ready");
   await expect(page.getByTestId("dial-crowd").getByRole("slider")).toHaveValue("0");
+  // The heading's late focus never takes focus back from a control the student has already moved to.
+  await page.evaluate(({ start, stop }) => new Promise<void>((done) => {
+    [...document.querySelectorAll("button")].find((b) => b.textContent?.trim() === start)!.click();
+    const wait = () => {
+      const button = [...document.querySelectorAll("[data-testid=drill-bar] button")].find((b) => b.textContent?.trim() === stop);
+      if (button) {
+        (button as HTMLElement).focus();
+        done();
+      } else requestAnimationFrame(wait);
+    };
+    wait();
+  }), { start: en.home.start, stop: en.drill.stop });
+  await page.waitForTimeout(drillData.focus.afterMountMs * 3);
+  await expect(bar(page).getByRole("button", { name: en.drill.stop })).toBeFocused();
   log.expectClean();
 });
 

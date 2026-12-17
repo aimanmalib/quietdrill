@@ -23,17 +23,20 @@ const SURPRISE = dialData.dials.find((d) => d.id === "surprise")!.levels.map((l)
 /**
  * Moves keyboard and screen reader focus to a heading each time `key` changes. When the card first appears, focus
  * waits `drill.focus.afterMountMs`, so screen readers have handled the screen it replaced and announce the heading.
+ * That late focus only lands where focus was lost with the old screen: it never takes it back from a control the
+ * student has already moved to.
  */
 export function useFocusOnChange(key: string): RefObject<HTMLHeadingElement | null> {
   const ref = useRef<HTMLHeadingElement>(null);
   const shown = useRef(false);
   useEffect(() => {
-    const focus = () => {
-      shown.current = true;
-      ref.current?.focus({ preventScroll: true });
-    };
+    const focus = () => ref.current?.focus({ preventScroll: true });
     if (shown.current) return focus();
-    const id = window.setTimeout(focus, drillData.focus.afterMountMs);
+    const id = window.setTimeout(() => {
+      shown.current = true;
+      const active = document.activeElement;
+      if (!active || active === document.body || !active.isConnected) focus();
+    }, drillData.focus.afterMountMs);
     return () => window.clearTimeout(id);
   }, [key]);
   return ref;

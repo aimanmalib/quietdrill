@@ -45,8 +45,9 @@ ada suara dalam hal itu. Kekal pada kosong pun latihan yang lengkap.
 ![Kad «What we measured»: 0 pelanggaran kebolehcapaian dalam 160 semakan automatik (axe-core, WCAG 2.2 A dan AA); Lighthouse kebolehcapaian 100 pada keempat-empat halaman; 0 daripada 10,000 turutan butang yang dijana melepasi aras yang dipilih; 5 bunyi penggera dalam lingkungan 0.12 dB(A) antara satu sama lain (Chromium, Firefox dan WebKit); pelan dicetak pada tepat 1 halaman](docs/images/7-what-we-measured.png)
 
 Pelajar autistik belum menguji laman ini, dan kami belum tahu sama ada latihan di skrin terbawa ke latihan sebenar.
-Pembaca skrin hanya disimulasi. Sebab itu setiap pelan berakhir dengan langkah sebenar: jalan keluar sekali, pada
-hari yang tenang, bersama orang dewasa yang kamu percayai.
+Pembaca skrin diuji dengan simulasi dan sekali dengan Orca di Linux, belum oleh pengguna harian. Sebab itu setiap
+pelan berakhir dengan langkah sebenar: jalan keluar sekali, pada hari yang tenang, bersama orang dewasa yang kamu
+percayai.
 
 ## Privasi
 

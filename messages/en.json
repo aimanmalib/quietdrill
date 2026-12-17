@@ -224,7 +224,7 @@
         "touch": "Buttons and choices are at least 44 pixels high and wide.",
         "narrow": "Nothing scrolls sideways on a narrow phone, also at the largest text size.",
         "axe": "An automatic checker, axe, finds no WCAG 2.2 A or AA problems on any page.",
-        "reader": "A simulated screen reader goes through the whole drill and reads every step."
+        "reader": "A simulated screen reader goes through the whole drill and reads every step. The Orca screen reader on Linux did the same once."
       },
       "limitsTitle": "Known limits",
       "limits": {

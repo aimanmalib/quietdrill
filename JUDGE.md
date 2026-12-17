@@ -43,5 +43,5 @@ output. The short version:
 
 ## What it does not claim
 
-Autistic students have not tested it yet, and the screen reader checks are simulated. It is a place to practice at the student's own level, not a treatment. The limits are listed in the
+Autistic students have not tested it yet, and the screen reader checks are a simulated screen reader and one run of Orca on Linux, not people who use one every day. It is a place to practice at the student's own level, not a treatment. The limits are listed in the
 [README](README.md#limits).

@@ -224,7 +224,7 @@
         "touch": "Butang dan pilihan sekurang-kurangnya 44 piksel tinggi dan lebar.",
         "narrow": "Tiada apa perlu ditatal ke sisi pada telefon sempit, walaupun pada saiz teks terbesar.",
         "axe": "Penyemak automatik, axe, tidak menemui masalah WCAG 2.2 A atau AA pada mana-mana halaman.",
-        "reader": "Pembaca skrin simulasi melalui seluruh latihan dan membaca setiap langkah."
+        "reader": "Pembaca skrin simulasi melalui seluruh latihan dan membaca setiap langkah. Pembaca skrin Orca di Linux melakukannya sekali."
       },
       "limitsTitle": "Had yang diketahui",
       "limits": {

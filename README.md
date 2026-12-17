@@ -118,8 +118,8 @@ Twenty autistic participants who found sounds hard to bear reported less negativ
 controlled sound in a VR game ([Johnston et al., 2022](https://doi.org/10.3390/ijerph191912474)).
 
 I don't know yet whether practice on this page carries over to a real drill, and autistic students have not tested
-it yet. People who use a screen reader have not tested it either: the screen reader checks here are simulated. That is
-why every plan ends with a real step: walk the way out once, on a quiet day, with an adult you trust.
+it yet. People who use a screen reader every day have not tested it either: the screen reader checks here are a
+simulated screen reader and one run of the Orca screen reader on Linux. That is why every plan ends with a real step: walk the way out once, on a quiet day, with an adult you trust.
 
 ## How it works
 
@@ -181,6 +181,7 @@ system libraries the browsers need.
 
 [docs/EVIDENCE.md](docs/EVIDENCE.md) has twelve promises (H1 to H12), each with its goal and the measured result.
 [docs/SCREEN-READER.md](docs/SCREEN-READER.md) is the full transcript of a simulated screen reader going through a drill.
+[docs/SCREEN-READER-ORCA.md](docs/SCREEN-READER-ORCA.md) is what the Orca screen reader said on the live site, from its own log.
 [docs/VIDEO-TRANSCRIPT.md](docs/VIDEO-TRANSCRIPT.md) has every word of the demo video and what each scene shows.
 
 ![A card titled "What we measured": 0 accessibility violations in 160 automated checks (axe-core, WCAG 2.2 A and AA); Lighthouse accessibility 100 on all four pages; 0 of 10,000 generated button sequences went above the chosen level; 5 alarm sounds within 0.12 dB(A) of each other (Chromium, Firefox and WebKit); the plan prints on exactly 1 page](docs/images/7-what-we-measured.png)
@@ -249,7 +250,7 @@ for them, as written, URL-encoded and base64url. It found 0 of 12, on the test b
 ## Limits
 
 - **Not tested with the people it is for.** Autistic students, their families and teachers have not used it yet.
-  People who use a screen reader have not tested it; the screen reader checks are simulated.
+  People who use a screen reader every day have not tested it; the checks are a simulated screen reader and one Orca run.
 - **It does not claim to help.** We do not know yet whether practice on a screen carries over to a real drill. Every
   plan ends with a real walk-through for that reason.
 - **Loudness depends on the device.** The limit is measured inside the browser. How loud that is in the room depends

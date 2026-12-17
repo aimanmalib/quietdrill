@@ -14,7 +14,7 @@ import { stepExtra } from "@/components/drill/link-note";
 import { ReadButton } from "@/components/drill/read-aloud";
 import { speechText } from "@/lib/read-aloud";
 
-export const wrap = "h-auto max-w-full py-2 text-center whitespace-normal";
+export const wrap = "h-auto! max-w-full py-2 text-center whitespace-normal";
 const small = `${wrap} min-h-touch aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:text-muted-foreground`;
 // Large text on a narrow phone: both bar buttons shrink as far as their word, so Stop never leaves the screen.
 const barButton = "h-14 min-w-min shrink grow-0 basis-28 px-1.5 text-lg";

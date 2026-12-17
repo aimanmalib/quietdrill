@@ -14,7 +14,7 @@ const LIMITS = ["people", "browsers", "loudness"] as const;
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={`about-${id}`} className="mt-12 grid gap-x-16 gap-y-3 wide:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <section aria-labelledby={`about-${id}`} className="mt-12 grid grid-cols-1 gap-x-16 gap-y-3 wide:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <h2 id={`about-${id}`} className="text-3xl font-bold tracking-display">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>

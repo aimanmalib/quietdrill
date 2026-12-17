@@ -20,7 +20,7 @@ const rules = planData.setup;
 function Field({ label, note, max, children }: { label: string; note?: string; max?: number; children: ReactNode }) {
   const { t } = useT();
   return (
-    <label className="mt-5 block">
+    <label className="mt-5 block max-w-full">
       <span className="block font-semibold">{label}</span>
       {note || max ? <span className="block text-sm text-muted-foreground">{note ?? t("plan.chars", { n: max! })}</span> : null}
       <span className="mt-1 block">{children}</span>

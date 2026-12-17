@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DRILL_STATES, en, expectFloor, ms, record, TOUCH_MIN, useLanguage } from "./helpers";
+import { cutText, DRILL_STATES, en, expectFloor, ms, record, TOUCH_MIN, useLanguage } from "./helpers";
 
 // H10: the drill on small screens, in large text and zoomed in. tests/e2e/floor.spec.ts and display.spec.ts cover the
 // other pages the same way.
@@ -31,6 +31,7 @@ for (const [lang, m] of [["en", en], ["ms", ms]] as const) {
   test(`H10: Stop and Next stay on the screen, at least ${BAR_MIN} px, at 100% and 150% text (${lang})`, async ({ page, browserName, baseURL }) => {
     await useLanguage(page, lang, baseURL!);
     const problems: string[] = [];
+    const cut: string[] = [];
     let measured = 0;
     for (const state of IN_DRILL) {
       await page.setViewportSize(SIZES[0]);
@@ -42,12 +43,20 @@ for (const [lang, m] of [["en", en], ["ms", ms]] as const) {
           await expect(page.getByTestId("drill-bar").getByRole("button", { name: m.drill.stop, exact: true })).toBeVisible();
           problems.push(...(await barProblems(page, [m.drill.stop, m.drill.next], `${state.name} ${size.width}x${size.height} ${text}`)));
           await expectFloor(page);
+          // Every button on the card holds its words too, not only the bar. Narrowest phone, largest text: the most lines.
+          if (size === SIZES[0] && text === "150%") cut.push(...(await cutText(page, `${state.name} ${size.width}x${size.height} ${text}`)));
           measured++;
         }
       }
     }
+    // The sound check card has no bar, so it is not one of the H10 views; its buttons must still hold their words.
+    await page.setViewportSize(SIZES[0]);
+    await DRILL_STATES.find(({ name }) => name === "check")!.go(page, m);
+    await page.evaluate(() => void (document.documentElement.style.fontSize = "150%"));
+    cut.push(...(await cutText(page, `check ${SIZES[0].width}x${SIZES[0].height} 150%`)));
     record("H10", { browser: browserName, lang, stopOnScreen: measured - new Set(problems).size, of: measured, barMinPx: BAR_MIN, touchMinPx: TOUCH_MIN });
     expect(problems).toEqual([]);
+    expect(cut).toEqual([]);
   });
 }
 

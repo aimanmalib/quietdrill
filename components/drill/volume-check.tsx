@@ -3,10 +3,11 @@
 import { useEffect, useRef } from "react";
 import { useT } from "@/components/kit/providers";
 import { Button } from "@/components/ui/button";
+import { wrap as wrapText } from "@/components/drill/steps";
 
 const STEPS = ["down", "play", "up"] as const;
 const NOTES = ["cant", "nothing", "iphone", "ear"] as const;
-const wrap = "h-auto min-h-touch max-w-full py-2 text-center whitespace-normal";
+const wrap = `${wrapText} min-h-touch`;
 
 /** Shown in the page, not as a pop-up, the first time Start is pressed with Sound above zero. */
 export function VolumeCheck({ tone, onPlay, onStopTone, onDone, onSoundOff, onBack }: {

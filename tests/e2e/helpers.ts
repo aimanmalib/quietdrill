@@ -64,6 +64,33 @@ export async function expectFloor(page: Page) {
 }
 
 /** One measured result, printed as `H4 {…}`. scripts/evidence.mjs reads these lines and writes docs/EVIDENCE.md from them. */
+/** Buttons whose text is cut off: wider or taller than the button, or scrolled inside it. */
+export const cutText = (page: Page, at: string) =>
+  page.evaluate((at) =>
+    [...document.querySelectorAll("button, [data-slot=button]")].flatMap((el) => {
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height || el.closest(".sr-only, [hidden]") || getComputedStyle(el).visibility === "hidden") return [];
+      // Only the words a reader sees: a name kept for screen readers (sr-only) is clipped on purpose.
+      const clipped = (node: Element | null): boolean => {
+        for (let e = node; e && e !== el.parentElement; e = e.parentElement) {
+          const s = getComputedStyle(e);
+          if (s.clip !== "auto" && s.clip !== "" || s.clipPath !== "none") return true;
+        }
+        return false;
+      };
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const rects: DOMRect[] = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent?.trim() || clipped(node.parentElement)) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        rects.push(...range.getClientRects());
+      }
+      const inside = rects.every((t) => t.left >= box.left - 0.5 && t.right <= box.right + 0.5 && t.top >= box.top - 0.5 && t.bottom <= box.bottom + 0.5);
+      const scrolled = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+      return inside && !scrolled ? [] : [`${at}: "${(el.textContent ?? "").trim().slice(0, 30)}" ${Math.round(box.width)}x${Math.round(box.height)} cuts its text`];
+    }), at);
+
 export const record = (id: string, result: object) => console.log(`${id} ${JSON.stringify(result)}`);
 
 export const phase = (page: Page) => page.locator("section[data-phase]");

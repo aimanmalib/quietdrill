@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import displayData from "../../data/display.json";
 import tokens from "../../design/tokens.json";
-import { en, expectFloor, ms, watch } from "./helpers";
+import { cutText, en, expectFloor, ms, watch } from "./helpers";
 
 // The Display panel (PRD 5.10): text size, colors, movement, contrast, and Forget everything.
 const PATHS = ["/", "/plan", "/teacher", "/about"];
@@ -80,12 +80,15 @@ test("a damaged saved setting is ignored", async ({ page }) => {
   log.expectClean();
 });
 
-test("the largest text fits a 320 px phone and a laptop on every page, panel open, in both languages", async ({ page }) => {
+test("the largest text fits a 320 px phone and a laptop on every page, panel open, in both languages (BM with Wide letter spacing), and no button cuts its words", async ({ page }) => {
   const sizes = [{ width: 320, height: 568 }, page.viewportSize()!];
   await page.goto("/");
   await page.evaluate(([key, size]) => localStorage.setItem(key as string, JSON.stringify({ size })), [displayData.storageKey, largest]);
+  const cut: string[] = [];
   for (const lang of [en, ms]) {
     if (lang === ms) {
+      // The second pass adds Wide letter spacing, which makes every word longer still.
+      await page.evaluate(([key, size]) => localStorage.setItem(key as string, JSON.stringify({ size, spacing: "wide" })), [displayData.storageKey, largest]);
       await page.getByRole("button", { name: "BM" }).click();
       // Over a real network the switch takes a moment; leaving before it ends makes the router reload the old page.
       await expect(page.locator("html")).toHaveAttribute("lang", "ms");
@@ -99,9 +102,11 @@ test("the largest text fits a 320 px phone and a laptop on every page, panel ope
         await page.getByRole("button", { name: lang.nav.display, exact: true }).click();
         await expect(panel(page)).toBeVisible();
         await expectFloor(page);
+        cut.push(...(await cutText(page, `${path} ${size.width} px ${lang === ms ? "ms, wide" : "en"}`)));
       }
     }
   }
+  expect(cut).toEqual([]);
 });
 
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;

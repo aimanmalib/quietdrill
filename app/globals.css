@@ -151,6 +151,8 @@ html {
 :root[data-spacing="wide"] body * {
   letter-spacing: 0.12em !important;
   word-spacing: 0.16em !important;
+  /* A long word in a heading ("Kebolehcapaian" at 150%) is wider than a 320 px phone once spaced: it breaks instead of scrolling. */
+  overflow-wrap: break-word;
 }
 
 /* During a drill only the practice strip, the scene, the card and the controls stay (PRD 5.6). */

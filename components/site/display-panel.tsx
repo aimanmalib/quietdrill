@@ -116,7 +116,7 @@ export function DisplayPanel({ icon }: { icon: ReactNode }) {
           </>
         ) : null}
         <p className="mt-5 text-muted-foreground">{t("display.note")}</p>
-        <Button type="button" variant="outline" className="mt-3 h-auto min-h-touch max-w-full py-2 text-left whitespace-normal" onClick={forget}>
+        <Button type="button" variant="outline" className="mt-3 h-auto! min-h-touch max-w-full py-2 text-left whitespace-normal" onClick={forget}>
           {t("display.forget")}
         </Button>
         <p role="status" className="mt-2 font-semibold">{status ? t("display.forgotten") : ""}</p>

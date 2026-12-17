@@ -3,6 +3,14 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v1.1.1, 2026-12-17
+
+- At the largest text size on a 320 px phone, long button labels (Forget everything, Back to the dials, Start with
+  sound off, Turn the sound down) now grow taller to hold their words instead of spilling out of the button. With
+  Letter spacing Wide at the largest text size, no page scrolls sideways any more (a long heading word breaks, and the
+  date field fits). The browser tests now check every button's words at that size, in English and Malay. The promises
+  are measured again on this version.
+
 ## v1.1.0, 2026-12-17
 
 - Display has two new choices. "Read steps aloud" (off until you turn it on) adds a button on each step that reads it

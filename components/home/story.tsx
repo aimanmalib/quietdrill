@@ -27,7 +27,7 @@ export async function Story() {
         <Title id="story-why">{t("story.why.title")}</Title>
         <div className="mt-6">
           {DIALS.map((id) => (
-            <div key={id} className="grid gap-x-10 gap-y-3 border-t-2 border-input py-6 sm:grid-cols-[calc(var(--container-form)/2)_minmax(0,1fr)] wide:grid-cols-[calc(var(--container-form)/2)_minmax(0,1fr)_minmax(0,1fr)]">
+            <div key={id} className="grid grid-cols-1 gap-x-10 gap-y-3 border-t-2 border-input py-6 sm:grid-cols-[calc(var(--container-form)/2)_minmax(0,1fr)] wide:grid-cols-[calc(var(--container-form)/2)_minmax(0,1fr)_minmax(0,1fr)]">
               <div className="max-sm:max-w-form sm:row-span-2 wide:row-span-1">
                 <DialPicture dial={id} />
               </div>
@@ -41,7 +41,7 @@ export async function Story() {
             </div>
           ))}
         </div>
-        <div className="grid gap-x-16 gap-y-8 border-t-2 border-input pt-8 wide:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-8 border-t-2 border-input pt-8 wide:grid-cols-2">
           <p className="max-w-line text-xl font-semibold leading-snug text-primary" data-testid="principle">{t("home.principle")}</p>
           <div>
             <h3 className="text-xl font-bold">{t("story.different.title")}</h3>
@@ -55,7 +55,7 @@ export async function Story() {
           <div>
             <Title id="story-plan">{t("story.plan.title")}</Title>
             <p className="mt-4 max-w-line text-lg">{t("story.plan.text")}</p>
-            <Button asChild size="lg" className="mt-6 h-auto min-h-start max-w-full py-2 text-lg whitespace-normal">
+            <Button asChild size="lg" className="mt-6 h-auto! min-h-start max-w-full py-2 text-lg whitespace-normal">
               <SiteLink href="/plan">{t("home.planLink")}</SiteLink>
             </Button>
           </div>
@@ -63,7 +63,7 @@ export async function Story() {
         </div>
       </section>
 
-      <section aria-labelledby="story-teachers" className={`${column} grid gap-x-16 gap-y-3 pt-section wide:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]`}>
+      <section aria-labelledby="story-teachers" className={`${column} grid grid-cols-1 gap-x-16 gap-y-3 pt-section wide:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]`}>
         <Title id="story-teachers">{t("story.teachers.title")}</Title>
         <div>
           <p className="max-w-line text-lg">{t("story.teachers.text")}</p>
@@ -73,7 +73,7 @@ export async function Story() {
 
       <section aria-labelledby="story-know" className={`${column} pt-section`}>
         <Title id="story-know">{t("story.know.title")}</Title>
-        <div className="mt-6 grid gap-x-16 gap-y-8 wide:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-x-16 gap-y-8 wrap-break-word wide:grid-cols-2">
           <div>
             <h3 className="text-xl font-bold">{t("story.know.yes.title")}</h3>
             <ul className="mt-3 max-w-line list-disc space-y-3 pl-6">
@@ -93,7 +93,7 @@ export async function Story() {
         </div>
       </section>
 
-      <section aria-labelledby="story-questions" className={`${column} grid gap-x-16 gap-y-4 pt-section wide:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]`}>
+      <section aria-labelledby="story-questions" className={`${column} grid grid-cols-1 gap-x-16 gap-y-4 pt-section wide:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]`}>
         <Title id="story-questions">{t("story.questions.title")}</Title>
         <div className="border-b-2 border-input">
           {QUESTIONS.map((id) => (

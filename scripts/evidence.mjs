@@ -7,6 +7,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { orcaLink, readOrcaDoc, readerNote } from "./orca/transcript.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const EVIDENCE = join(root, "docs/EVIDENCE.md");
@@ -47,6 +48,7 @@ for (const line of log.split("\n")) {
   if (found) (results[found[1]] ??= []).push(JSON.parse(found[2]));
 }
 const head = git("rev-parse", "HEAD");
+const orca = readOrcaDoc();
 const gate = log.match(/gate: commit ([0-9a-f]{40}), (\d+) uncommitted/) ?? fail("no test gate in the log");
 if (gate[1] !== head || gate[2] !== "0") fail(`the test gate ran on ${gate[1]} with ${gate[2]} uncommitted files, HEAD is ${head}`);
 if (!/gate: all green/.test(log)) fail("the test gate is not green");
@@ -159,7 +161,7 @@ ${table(["Promise", "The simpler way", "Quiet Drill"], pairs)}
 ## What these numbers do not say
 
 - axe-core finds only some of the problems people meet. ${reviews ? `It also marked parts it could not decide by itself: ${reviews}, counted over all ${n(sum(h4, "states"))} checks.` : "It left nothing open for a person to review."}
-- The screen reader was simulated, in ${browsers(reader)}. What it said in a whole drill is in [SCREEN-READER.md](SCREEN-READER.md). People who use one have not tested the site yet, and neither have autistic students.
+- ${readerNote(orca, browsers(reader))}
 - H1, H7 and H11 on the live site were measured from a data center, on a machine with ${machine.cores} cores and a load of ${machine.load}. An old phone or a slow connection takes longer.
 - H3 is measured inside the browser. How loud that is in the room depends on the device, which is why there is a volume check.
 - H6 uses a stricter rule than WCAG: one change there and back within a second, on a quarter of the central field of view, already counts as a flash. Places that change within 0.2 s of each other are added up; someone walking by is movement. The test waits ${h6[0].betweenPressesS} s after each press, because each press may change the whole screen. The busiest moment reached ${max(h6, "largestShareOfLimit")} of that area.
@@ -169,7 +171,7 @@ ${table(["Promise", "The simpler way", "Quiet Drill"], pairs)}
 const chosen = reader.find((r) => r.browser === "chromium") ?? reader[0];
 writeFileSync(READER, `# What a simulated screen reader says
 
-Written by \`scripts/evidence.mjs\`. The [virtual screen reader](https://github.com/guidepup/virtual-screen-reader) started at the top of the
+${orcaLink(orca)}Written by \`scripts/evidence.mjs\`. The [virtual screen reader](https://github.com/guidepup/virtual-screen-reader) started at the top of the
 first page, moved on item by item, and pressed Start, Next, Finish and "Make my plan" when it reached them, with the
 Crowd dial one step up. This is the run in ${names[chosen.browser]}: ${chosen.phrases} phrases. It is a simulation, not a person.
 

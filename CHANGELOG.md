@@ -3,6 +3,13 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v1.2.0, 2026-12-18
+
+- Checked with a real screen reader, Orca with Firefox on Linux, as well as the simulated one. Orca said nothing when
+  Start opened the first step, because the step's heading took focus in the same moment the first screen went away.
+  The first card of a drill (and the sound check) now moves focus to its heading a moment later, and Orca reads it.
+  What Orca said is in `docs/SCREEN-READER-ORCA.md`.
+
 ## v1.1.1, 2026-12-17
 
 - At the largest text size on a 320 px phone, long button labels (Forget everything, Back to the dials, Start with

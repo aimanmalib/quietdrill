@@ -94,5 +94,9 @@
   "waiting": {
     "_note": "How often the countdown and the time bar redraw, in seconds.",
     "redrawS": 0.25
+  },
+  "focus": {
+    "_note": "When a drill card first appears, its heading takes focus this many milliseconds later, after the screen it replaces has gone. Focused in the same update, Orca with Firefox heard the old screen leave and said nothing for the new heading (docs/SCREEN-READER-ORCA.md). Later changes inside the same card move focus at once.",
+    "afterMountMs": 150
   }
 }

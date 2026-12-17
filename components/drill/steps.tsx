@@ -20,10 +20,22 @@ const small = `${wrap} min-h-touch aria-disabled:cursor-not-allowed aria-disable
 const barButton = "h-14 min-w-min shrink grow-0 basis-28 px-1.5 text-lg";
 const SURPRISE = dialData.dials.find((d) => d.id === "surprise")!.levels.map((l) => l.id);
 
-/** Moves keyboard and screen reader focus to a heading each time `key` changes. */
+/**
+ * Moves keyboard and screen reader focus to a heading each time `key` changes. When the card first appears, focus
+ * waits `drill.focus.afterMountMs`, so screen readers have handled the screen it replaced and announce the heading.
+ */
 export function useFocusOnChange(key: string): RefObject<HTMLHeadingElement | null> {
   const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => ref.current?.focus({ preventScroll: true }), [key]);
+  const shown = useRef(false);
+  useEffect(() => {
+    const focus = () => {
+      shown.current = true;
+      ref.current?.focus({ preventScroll: true });
+    };
+    if (shown.current) return focus();
+    const id = window.setTimeout(focus, drillData.focus.afterMountMs);
+    return () => window.clearTimeout(id);
+  }, [key]);
   return ref;
 }
 

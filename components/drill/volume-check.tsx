@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useT } from "@/components/kit/providers";
 import { Button } from "@/components/ui/button";
-import { wrap as wrapText } from "@/components/drill/steps";
+import { useFocusOnChange, wrap as wrapText } from "@/components/drill/steps";
 
 const STEPS = ["down", "play", "up"] as const;
 const NOTES = ["cant", "nothing", "iphone", "ear"] as const;
@@ -19,8 +18,7 @@ export function VolumeCheck({ tone, onPlay, onStopTone, onDone, onSoundOff, onBa
   onBack: () => void;
 }) {
   const { t } = useT();
-  const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  const heading = useFocusOnChange("check");
   return (
     <section aria-labelledby="check-title" className="mx-auto max-w-content px-5 py-6 sm:px-8" data-testid="volume-check">
       <div className="max-w-line rounded-xl border-2 border-input bg-surface p-5 sm:p-7">

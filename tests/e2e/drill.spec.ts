@@ -8,6 +8,27 @@ const STEPS = drillData.steps.map((s) => s.id);
 const step = (page: Page) => page.getByTestId("drill-step");
 const bar = (page: Page) => page.getByTestId("drill-bar");
 
+/**
+ * Records, as `window.focusGap`, the milliseconds from the button named `name` leaving the page to the next heading
+ * taking focus. A heading focused in the same update that removed the button leaves it undefined.
+ */
+async function timeFirstFocus(page: Page, name: string) {
+  await page.evaluate((name) => {
+    const w = window as unknown as { focusGap?: number };
+    let gone = 0;
+    const button = [...document.querySelectorAll("button")].find((b) => b.textContent?.trim() === name);
+    new MutationObserver((_, observer) => {
+      if (button && !button.isConnected) {
+        gone = performance.now();
+        observer.disconnect();
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("focusin", (e) => {
+      if (gone && w.focusGap === undefined && (e.target as Element).matches("h1, h2")) w.focusGap = performance.now() - gone;
+    });
+  }, name);
+}
+
 async function open(page: Page) {
   await page.goto("/");
   await expect(page.locator("[data-ready]")).toBeAttached();
@@ -31,6 +52,7 @@ test("the whole drill with the mouse: eight steps in order, Finish, the question
   const log = watch(page);
   await open(page);
   await up(page, "crowd").click();
+  await timeFirstFocus(page, en.home.start);
   await page.getByRole("button", { name: en.home.start }).click();
   await expect(phase(page)).toHaveAttribute("data-phase", "running");
   // Sound at zero: the drill says it is running, silently.
@@ -48,7 +70,13 @@ test("the whole drill with the mouse: eight steps in order, Finish, the question
     await expect(heading).toBeFocused();
     await expect(step(page).getByText(en.drill.steps[id].body)).toBeVisible();
     youAt.push(Number(await page.getByTestId("scene").getAttribute("data-you")));
-    if (i === 0) await expectDrillScreen(page);
+    if (i === 0) {
+      await expectDrillScreen(page);
+      // The first heading takes focus only after the Start button has left the page. Focused in the same update,
+      // Orca with Firefox announced nothing (docs/SCREEN-READER-ORCA.md).
+      const gap = await page.evaluate(() => (window as unknown as { focusGap?: number }).focusGap);
+      expect(gap, "the heading took focus in the same update that removed Start").toBeGreaterThanOrEqual(drillData.focus.afterMountMs - 20);
+    }
     const last = i === STEPS.length - 1;
     await bar(page).getByRole("button", { name: last ? en.drill.finish : en.drill.next }).click();
   }

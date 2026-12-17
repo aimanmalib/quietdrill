@@ -28,6 +28,7 @@ const commit = (message) => {
 git("init", "-q");
 mkdirSync(join(dir, "scripts"));
 cpSync(join(root, "scripts/evidence.mjs"), join(dir, "scripts/evidence.mjs"));
+cpSync(join(root, "scripts/orca"), join(dir, "scripts/orca"), { recursive: true });
 const measured = commit("measured");
 write("docs/EVIDENCE.md", `- Measured at commit \`${measured}\`\n`);
 const start = commit("evidence");

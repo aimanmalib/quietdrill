@@ -10,16 +10,18 @@ dial (**Sound**, **Surprise**, **Crowd**). All three start at zero, and only the
 
 ## The path (about 2 minutes)
 
-1. **The first screen.** Read the line at the top, look at the school drawn from the side, and see the three dials
-   at zero. Press **Start the drill**. You are on step 1 with one click.
-2. **The steps.** Press **Next** a few times. The student and teacher walk through the building. **Next** and
-   **Stop** stay at the bottom of the screen; the keyboard works too (Tab, Enter, and Esc for Stop).
+1. **The first screen, before any click.** Read the line at the top and look at the school drawn from the side.
+   Turn **Crowd** all the way up and watch the hallway fill, then turn it back to zero. Nothing has started yet, and
+   nothing was saved.
+2. **The steps.** Press **Start the drill**. You are on step 1 with one click. Press **Next** a few times. The
+   student and teacher walk through the building. **Next** and **Stop** stay at the bottom of the screen; the
+   keyboard works too (Tab, Enter, and Esc: one key stops the drill from any step).
 3. **Stop.** Press **Stop**, then **Back to the dials**. Nothing is lost and nothing went up.
-4. **One dial.** Turn **Crowd** all the way up and watch the hallway fill. Set **Surprise** to the 10 second
-   countdown and press **Start the drill**. When the alarm starts, it is silent, because Sound is still at zero.
+4. **One dial.** Set **Surprise** to the 10 second countdown and press **Start the drill**. When the alarm starts,
+   it is silent, because Sound is still at zero.
 5. **The plan.** Press **Stop**, choose **Make my plan**, tick a few boxes and press **Print my plan**. The print
    preview shows one page.
-6. **For teachers.** Open **For teachers** in the menu. Pick an alarm and a meeting place: the link and its QR code
+6. **For teachers.** Open **For teachers** in the menu. Pick an alarm and a meeting place for your own school: the link and its QR code
    update as you type. Open the link and the first screen shows the school's setup, with every dial still at zero.
 7. **About.** The sources for every claim, the privacy statement, and a table of the eight W3C objectives for
    people with cognitive and learning disabilities.

@@ -189,7 +189,7 @@ export function Drill() {
       ) : state.phase === "running" ? (
         <>
           <StepCard state={state} />
-          {/* In the DOM after the step and before the small buttons: Tab goes Next, Stop, Back, Turn the sound down. */}
+          {/* In the DOM after the step and before the small buttons: Tab goes Next, Stop, Read this step (when on), Back, Turn the sound down. */}
           <DrillBar state={state} onNext={() => send({ type: "NEXT" })} onStop={() => send({ type: "STOP" })} />
           <SmallControls state={state} onBack={() => send({ type: "BACK" })} onQuieter={() => send({ type: "QUIETER" })} />
         </>

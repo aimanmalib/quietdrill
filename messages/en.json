@@ -247,8 +247,7 @@
           "does": "The drill is the first thing on the first page. The other pages are linked from every page."
         },
         "clear": {
-          "does": "Short sentences, everyday words and one step at a time, in English or Malay.",
-          "gap": "a button that reads a step aloud."
+          "does": "Short sentences, everyday words and one step at a time, in English or Malay. If you want, a button reads each step aloud in your device's own voice."
         },
         "mistakes": {
           "does": "You can go back a step, and Stop always works. The volume check comes before any alarm.",
@@ -265,7 +264,7 @@
           "gap": "a person to ask on this site. Practice with an adult you trust."
         },
         "adapt": {
-          "does": "Sound, surprise, crowd, text size, colors, contrast and movement are all yours to set. The site also follows the contrast settings of your device, and Windows contrast themes."
+          "does": "Sound, surprise, crowd, text size, colors, contrast, spacing and movement are all yours to set. The site also follows the contrast settings of your device, and Windows contrast themes."
         }
       }
     },
@@ -413,6 +412,10 @@
         "title": "Go back in only when your teacher says so.",
         "body": "Your teacher says it now. The drill is over."
       }
+    },
+    "read": {
+      "start": "Read this step",
+      "stop": "Stop reading"
     }
   },
   "link": {
@@ -449,6 +452,17 @@
       "label": "Contrast",
       "system": "Same as my device",
       "more": "More"
+    },
+    "spacing": {
+      "label": "Letter spacing",
+      "normal": "Normal",
+      "wide": "Wide"
+    },
+    "speech": {
+      "label": "Read steps aloud",
+      "off": "Off",
+      "on": "On",
+      "note": "It uses a voice on this device. It is not the Sound dial. It speaks only when you press its button."
     },
     "note": "These stay on this device.",
     "forget": "Forget everything on this device",

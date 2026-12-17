@@ -11,6 +11,8 @@ import type { State } from "@/lib/drill/types.ts";
 import { rules } from "@/lib/drill-data";
 import { useSetup } from "@/components/site/site-state";
 import { stepExtra } from "@/components/drill/link-note";
+import { ReadButton } from "@/components/drill/read-aloud";
+import { speechText } from "@/lib/read-aloud";
 
 export const wrap = "h-auto max-w-full py-2 text-center whitespace-normal";
 const small = `${wrap} min-h-touch aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:text-muted-foreground`;
@@ -89,16 +91,22 @@ export function Paused({ onCarryOn }: { onCarryOn: () => void }) {
   );
 }
 
-/** One step: where you are, what to do. The text changes with Crowd at zero, so it matches the picture. */
-export function StepCard({ state }: { state: State }) {
+/** The words of one step. They change with Crowd at zero, so they match the picture; a teacher's link can add a line. */
+function useStepWords(state: State) {
   const { t } = useT();
-  const total = drillData.steps.length;
   const id = drillData.steps[state.step - 1].id;
-  const heading = useFocusOnChange(`step-${state.step}`);
   const alone = state.live.crowd === 0;
   const title = alone && id === "walk-out" ? "titleAlone" : "title";
   const body = alone && (id === "walk-out" || id === "line-up") ? "bodyAlone" : "body";
-  const extra = stepExtra(t, id, useSetup());
+  return { heading: t(`drill.steps.${id}.${title}`), body: t(`drill.steps.${id}.${body}`), extra: stepExtra(t, id, useSetup()) };
+}
+
+/** One step: where you are, what to do. */
+export function StepCard({ state }: { state: State }) {
+  const { t } = useT();
+  const total = drillData.steps.length;
+  const heading = useFocusOnChange(`step-${state.step}`);
+  const words = useStepWords(state);
   return (
     <div className="mx-auto max-w-content px-5 pt-4 sm:px-8" data-testid="drill-step" data-step={state.step}>
       <div className="max-w-line">
@@ -108,9 +116,9 @@ export function StepCard({ state }: { state: State }) {
             <span className="rounded-full border-2 border-input px-3 text-sm text-foreground" data-testid="silent">{t("drill.silent")}</span>
           ) : null}
         </p>
-        <h2 ref={heading} tabIndex={-1} className="mt-1 text-step font-bold tracking-display outline-none">{t(`drill.steps.${id}.${title}`)}</h2>
-        <p className="mt-3 text-lg">{t(`drill.steps.${id}.${body}`)}</p>
-        {extra ? <p className="mt-2 text-lg [overflow-wrap:anywhere]" data-testid="step-extra">{extra}</p> : null}
+        <h2 ref={heading} tabIndex={-1} className="mt-1 text-step font-bold tracking-display outline-none">{words.heading}</h2>
+        <p className="mt-3 text-lg">{words.body}</p>
+        {words.extra ? <p className="mt-2 text-lg [overflow-wrap:anywhere]" data-testid="step-extra">{words.extra}</p> : null}
       </div>
     </div>
   );
@@ -134,13 +142,16 @@ export function DrillBar({ state, onNext, onStop }: { state: State; onNext: () =
   );
 }
 
-/** Back, and Turn the sound down when the drill began with sound. At the end of their range they stay, aria-disabled. */
+/** Read this step (only when turned on in Display), Back, and Turn the sound down when the drill began with sound.
+ * At the end of their range Back and Turn down stay, aria-disabled. */
 export function SmallControls({ state, onBack, onQuieter }: { state: State; onBack: () => void; onQuieter: () => void }) {
   const { t } = useT();
   const first = state.step <= 1;
   const silent = state.live.sound === 0;
+  const words = useStepWords(state);
   return (
     <div className="mx-auto flex max-w-content flex-wrap gap-3 px-5 pt-5 pb-bar sm:px-8">
+      <ReadButton text={speechText([words.heading, words.body, words.extra])} step={`step-${state.step}`} className={small} />
       <Button type="button" variant="outline" className={small} aria-disabled={first || undefined} onClick={() => !first && onBack()}>
         {t("drill.back")}
       </Button>

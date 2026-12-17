@@ -225,12 +225,12 @@ page has the same table in English and Malay.
 |---|---|
 | Help users understand what things are and how to use them | Each dial says its level in words, and the picture shows what it does. |
 | Help users find what they need | The drill is the first thing on the first page. The other pages are linked from every page. |
-| Use clear and understandable content | Short sentences, everyday words and one step at a time. Not yet: a button that reads a step aloud. |
+| Use clear and understandable content | Short sentences, everyday words and one step at a time. If you want, a button reads each step aloud in your device's own voice. |
 | Help users avoid mistakes and know how to correct them | You can go back a step, and Stop always works. The volume check comes before any alarm. Not yet: undo after you clear the plan. |
 | Help users focus | Nothing flashes. During a drill the menu is hidden, so only the step and its buttons stay. |
 | Ensure processes do not rely on memory | No account and no password. The plan puts what helps you on paper, with the steps as pictures if you want them. |
 | Provide help and support | A teacher's link adds the meeting place and who leads the line. Not yet: a person to ask on this site. |
-| Support adaptation and personalization | Sound, surprise, crowd, text size, colors, contrast and movement are all yours to set. |
+| Support adaptation and personalization | Sound, surprise, crowd, text size, colors, contrast, spacing and movement are all yours to set. |
 
 ## Privacy
 

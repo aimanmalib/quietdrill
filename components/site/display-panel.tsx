@@ -10,6 +10,7 @@ import { useSiteState } from "@/components/site/site-state";
 import { Button } from "@/components/ui/button";
 import { applyDisplay, displayDefaults, readDisplay, saveDisplay, type Display } from "@/lib/display";
 import { LOCALE_COOKIE } from "@/lib/i18n";
+import { useLocalVoice } from "@/components/drill/read-aloud";
 
 function Choices<V extends string | number>({ legend, name, options, value, text, onPick }: { legend: string; name: string; options: V[]; value: V; text: (v: V) => string; onPick: (v: V) => void }) {
   return (
@@ -31,8 +32,10 @@ function Choices<V extends string | number>({ legend, name, options, value, text
 }
 
 export function DisplayPanel({ icon }: { icon: ReactNode }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const router = useRouter();
+  // With no voice on this device for the page language, there is nothing to turn on, so the choice is not shown.
+  const voice = useLocalVoice(locale);
   const { setLastRun } = useSiteState();
   const [open, setOpen] = useState(false);
   const [display, setDisplay] = useState<Display>(displayDefaults);
@@ -105,6 +108,13 @@ export function DisplayPanel({ icon }: { icon: ReactNode }) {
         <Choices legend={t("display.theme.label")} name="display-theme" options={displayData.themes} value={display.theme} text={(id) => t(`display.theme.${id}`)} onPick={(theme) => change({ ...display, theme })} />
         <Choices legend={t("display.motion.label")} name="display-motion" options={displayData.motions} value={display.motion} text={(id) => t(`display.motion.${id}`)} onPick={(motion) => change({ ...display, motion })} />
         <Choices legend={t("display.contrast.label")} name="display-contrast" options={displayData.contrasts} value={display.contrast} text={(id) => t(`display.contrast.${id}`)} onPick={(contrast) => change({ ...display, contrast })} />
+        <Choices legend={t("display.spacing.label")} name="display-spacing" options={displayData.spacings} value={display.spacing} text={(id) => t(`display.spacing.${id}`)} onPick={(spacing) => change({ ...display, spacing })} />
+        {voice ? (
+          <>
+            <Choices legend={t("display.speech.label")} name="display-speech" options={displayData.speech} value={display.speech} text={(id) => t(`display.speech.${id}`)} onPick={(speech) => change({ ...display, speech })} />
+            <p className="mt-2 text-muted-foreground" data-testid="speech-note">{t("display.speech.note")}</p>
+          </>
+        ) : null}
         <p className="mt-5 text-muted-foreground">{t("display.note")}</p>
         <Button type="button" variant="outline" className="mt-3 h-auto min-h-touch max-w-full py-2 text-left whitespace-normal" onClick={forget}>
           {t("display.forget")}

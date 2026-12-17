@@ -17,5 +17,17 @@
   "contrasts": [
     "system",
     "more"
-  ]
+  ],
+  "spacings": [
+    "normal",
+    "wide"
+  ],
+  "speech": [
+    "off",
+    "on"
+  ],
+  "readAloud": {
+    "rate": 0.9,
+    "volume": 1
+  }
 }

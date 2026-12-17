@@ -3,6 +3,13 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v1.1.0, 2026-12-17
+
+- Display has two new choices. "Read steps aloud" (off until you turn it on) adds a button on each step that reads it
+  in a voice on your device; it never uses a network voice, and Stop, Esc, Next and Back end the reading. "Letter
+  spacing" Wide spreads letters and words apart. With both left as they are, every screen is the same as v1.0.0. The
+  promises are measured again on this version.
+
 ## v1.0.0, 2026-12-17
 
 - The version sent to Hack4Service: AcessHack. The twelve promises are measured again on this version, and the About

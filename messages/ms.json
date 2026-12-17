@@ -247,8 +247,7 @@
           "does": "Latihan ialah perkara pertama di halaman pertama. Halaman lain dipautkan dari setiap halaman."
         },
         "clear": {
-          "does": "Ayat pendek, perkataan biasa dan satu langkah pada satu masa, dalam Inggeris atau Melayu.",
-          "gap": "butang yang membacakan langkah."
+          "does": "Ayat pendek, perkataan biasa dan satu langkah pada satu masa, dalam Inggeris atau Melayu. Jika kamu mahu, butang boleh membacakan setiap langkah dengan suara peranti kamu."
         },
         "mistakes": {
           "does": "Kamu boleh undur satu langkah, dan Berhenti sentiasa berfungsi. Semakan kelantangan datang sebelum penggera.",
@@ -265,7 +264,7 @@
           "gap": "orang untuk ditanya di laman ini. Berlatih bersama orang dewasa yang kamu percaya."
         },
         "adapt": {
-          "does": "Bunyi, kejutan, orang ramai, saiz teks, warna, kontras dan gerakan semuanya kamu yang tetapkan. Laman ini juga mengikut tetapan kontras peranti kamu, dan tema kontras Windows."
+          "does": "Bunyi, kejutan, orang ramai, saiz teks, warna, kontras, jarak huruf dan gerakan semuanya kamu yang tetapkan. Laman ini juga mengikut tetapan kontras peranti kamu, dan tema kontras Windows."
         }
       }
     },
@@ -413,6 +412,10 @@
         "title": "Masuk semula hanya bila cikgu beritahu.",
         "body": "Cikgu beritahu sekarang. Latihan tamat."
       }
+    },
+    "read": {
+      "start": "Baca langkah ini",
+      "stop": "Berhenti membaca"
     }
   },
   "link": {
@@ -449,6 +452,17 @@
       "label": "Kontras",
       "system": "Ikut peranti",
       "more": "Lebih"
+    },
+    "spacing": {
+      "label": "Jarak huruf",
+      "normal": "Biasa",
+      "wide": "Lebar"
+    },
+    "speech": {
+      "label": "Baca langkah dengan kuat",
+      "off": "Tidak",
+      "on": "Ya",
+      "note": "Ia guna suara pada peranti ini. Ia bukan dail Bunyi. Ia bercakap hanya bila kamu menekan butangnya."
     },
     "note": "Semua ini kekal pada peranti ini.",
     "forget": "Lupakan semua pada peranti ini",

@@ -145,6 +145,14 @@ html {
   animation: none;
 }
 
+/* Letter spacing "Wide" in Display: the WCAG 1.4.12 values, which tests/e2e/text-spacing.spec.ts already shows cut nothing at 320 px.
+   It overrides the tighter tracking of headings on purpose. */
+:root[data-spacing="wide"] body,
+:root[data-spacing="wide"] body * {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
 /* During a drill only the practice strip, the scene, the card and the controls stay (PRD 5.6). */
 :root:has([data-drill-active]) [data-chrome] {
   display: none;

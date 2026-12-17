@@ -123,3 +123,34 @@ test("More contrast: the panel and the device's own setting both give the darker
     await expect(body).toHaveCSS("color", rgb(more.text));
   }
 });
+
+test("Letter spacing Wide: wider letters and words on every page, nothing wider than a 320 px phone, and Normal brings it back", async ({ page }) => {
+  const log = watch(page);
+  const spacing = () => page.locator("main p").first().evaluate((el) => { const s = getComputedStyle(el); return [s.letterSpacing, s.wordSpacing]; });
+  await page.goto("/");
+  const normal = await spacing();
+  await button(page).click();
+  await pick(page, en.display.spacing.wide, en.display.spacing.label);
+  await expect(page.locator("html")).toHaveAttribute("data-spacing", "wide");
+  const fontSize = await page.locator("main p").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const px = (em: number) => `${Math.round(em * fontSize * 100) / 100}px`;
+  expect(await spacing()).not.toEqual(normal);
+  expect((await spacing()).map((v) => `${Math.round(parseFloat(v) * 100) / 100}px`)).toEqual([px(0.12), px(0.16)]);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const lang of [en, ms]) {
+    if (lang === ms) {
+      await page.getByRole("button", { name: "BM" }).click();
+      await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+    }
+    for (const path of PATHS) {
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveAttribute("data-spacing", "wide");
+      await expectFloor(page);
+    }
+  }
+  await page.getByRole("button", { name: ms.nav.display, exact: true }).click();
+  await pick(page, ms.display.spacing.normal, ms.display.spacing.label);
+  await expect(page.locator("html")).not.toHaveAttribute("data-spacing", /.*/);
+  log.expectClean();
+});

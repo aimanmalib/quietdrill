@@ -28,13 +28,13 @@ test("name and tagline fit the Devpost limits", () => {
 test("the description has its sections, in order, and no placeholders", () => {
   assert.ok(description.length > 0, "description markers missing");
   const headings = [...description.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
-  const wanted = ["The barrier", "What it does", "What is different", "What we know, and what we don't", "Does it keep its promise?", "How it meets the judging criteria", "What's next", "Try it in one minute"];
-  let at = -1;
-  for (const h of wanted) {
-    const i = headings.indexOf(h);
-    assert.ok(i > at, `${h} missing or out of order`);
-    at = i;
-  }
+  const wanted = ["The barrier", "What it does", "Try it in one minute", "What is different", "Privacy, autonomy and diverse needs", "What we know, and what we don't", "Does it keep its promise?", "How it meets the judging criteria", "What's next", "How it is built"];
+  assert.deepEqual(headings, wanted, "the description sections, in this order and no others");
+  // It opens with who built it, then the first section.
+  const lines = description.split("\n");
+  assert.equal(lines[1], "I'm a diploma student in Malaysia, and I built Quiet Drill on my own for this hackathon.");
+  assert.equal(lines[2], "");
+  assert.equal(lines[3], "### The barrier");
   for (const criterion of ["Impact & Relevance", "Creativity & Originality", "Execution & Functionality", "Accessibility & Inclusive Design"]) {
     assert.match(description, new RegExp(`\\*${criterion}\\.\\*`), criterion);
   }

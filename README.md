@@ -7,7 +7,7 @@
 <p align="center"><b>Practice the fire drill before the fire drill. Three dials, all starting at zero, and only you can turn them up.</b> · <i>Cuba dahulu sebelum latihan kebakaran. Tiga dail, semua bermula pada kosong, dan hanya kamu boleh menaikkannya.</i><br>
 <a href="video/demo.mp4">▶︎ demo video, 88 s</a> · <a href="https://youtu.be/6aZ-_zeGKkU">on YouTube</a> · <a href="docs/VIDEO-TRANSCRIPT.md">transcript</a><br>
 <a href="https://quietdrill.aimanmalib.com">▶︎ Live site, no sign-up</a> · <a href="JUDGE.md">Judge guide (2 minutes)</a> · <a href="docs/EVIDENCE.md">Evidence</a> · <a href="#limits">Limits</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
-Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a>, a diploma student working alone</p>
 
 Built for **Hack4Service: AcessHack** (December 2026).
 

@@ -22,11 +22,15 @@ A school fire drill you can practice with the sound, the surprise and the crowd 
 ## About the project
 
 <!-- description start -->
+I'm a diploma student in Malaysia, and I built Quiet Drill on my own for this hackathon.
+
 ### The barrier
+
+Writing for [NeuroClastic](https://neuroclastic.com/autism-fire-alarms-school-fire-drills/), Alex Sprague remembered school drills this way: "I was constantly on alert, trying to be prepared for the sound."
 
 A school fire drill is loud, sudden and crowded, all at once. [New Jersey law](https://www.nj.gov/education/security/drill) asks every school for at least one a month. In the UK, [government fire safety guidance for schools](https://assets.publishing.service.gov.uk/media/5a79a9b9e5274a684690b2f7/fsra-educational-premises.pdf) says there should be one at least once a year, and preferably one a term.
 
-In the CDC's latest estimate, about 1 in 31 children aged 8 has been identified with autism ([CDC](https://www.cdc.gov/autism/data-research/index.html)). About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That figure comes from interviews and questionnaires; observation studies give 27.3% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)). In a small US survey of parents and special-education staff, the main worries about fire alarms were the strobe, the sound, and not knowing when it would come, along with too little practice ([Fire Protection Research Foundation, 2017](https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/research/documents/fire_alarms_at_risk_populations.pdf)). Writing for [NeuroClastic](https://neuroclastic.com/autism-fire-alarms-school-fire-drills/), Alex Sprague remembered school drills this way: "I was constantly on alert, trying to be prepared for the sound."
+In the CDC's latest estimate, about 1 in 31 children aged 8 has been identified with autism ([CDC](https://www.cdc.gov/autism/data-research/index.html)). About 41% of autistic people have hyperacusis at any given time: everyday sounds feel too loud, or painful. That figure comes from interviews and questionnaires; observation studies give 27.3% ([Williams et al., 2021](https://doi.org/10.1097/AUD.0000000000001005)). In a small US survey of parents and special-education staff, the main worries about fire alarms were the strobe, the sound, and not knowing when it would come, along with too little practice ([Fire Protection Research Foundation, 2017](https://www.maine.gov/dps/fmo/sites/maine.gov.dps.fmo/files/inline-files/research/documents/fire_alarms_at_risk_populations.pdf)).
 
 A [common tip](https://www.autismparentingmagazine.com/using-fire-drill-social-stories/) is for an adult to record the alarm, play it at a lower volume, and raise it slowly. But then someone else is holding the volume.
 
@@ -39,6 +43,17 @@ Press Start and go through eight short steps, from "The alarm starts" to "Go bac
 Then you can make a one-page plan: what helps you, when you want to be told, who you walk with, and boxes to tick before the next drill. It can add a second page with the eight steps as pictures. Print it and give it to a teacher you trust. The page does not save it.
 
 A teacher can make one link with the school's alarm sound, the meeting place, who leads the line and the next drill date. The link carries that setup inside itself, and it cannot set or suggest a dial.
+
+### Try it in one minute
+
+1. Press Start with everything at zero, then press Next a few times.
+2. Press Stop, then choose Back to the dials.
+3. Turn Crowd all the way up and look at the hallway.
+4. Set Surprise to the 10 second countdown and press Start.
+5. When the alarm starts, press Stop.
+6. Choose Make my plan, tick a few boxes and press Print my plan to see the one-page plan.
+
+With headphones, you can also turn Sound to Quiet. You will be asked to check your volume first.
 
 ### What is different
 
@@ -81,17 +96,6 @@ Try it with autistic students and a special-education teacher, and measure three
 ### How it is built
 
 TypeScript, Next.js and React. Four of the five alarm sounds are made in the browser with the Web Audio API, and all five play through one fixed limit in the code. How loud that is depends on your device, so there is a volume check first. The drill itself is a small state machine with no framework inside it, which is what makes the safety rule testable.
-
-### Try it in one minute
-
-1. Press Start with everything at zero, then press Next a few times.
-2. Press Stop, then choose Back to the dials.
-3. Turn Crowd all the way up and look at the hallway.
-4. Set Surprise to the 10 second countdown and press Start.
-5. When the alarm starts, press Stop.
-6. Choose Make my plan, tick a few boxes and press Print my plan to see the one-page plan.
-
-With headphones, you can also turn Sound to Quiet. You will be asked to check your volume first.
 <!-- description end -->
 
 ## Built with

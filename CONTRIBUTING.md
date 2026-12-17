@@ -26,6 +26,8 @@ needs to pass the axe and layout tests in both Chromium and WebKit, in English a
 
 Keep sentences short. The reading-level check (`node scripts/reading-level.mjs`) fails above grade 3.
 
+`WAVE_API_KEY=… node scripts/wave.mjs` (needs your own WAVE API key; without one it does nothing).
+
 ## Reporting a problem
 
 Open an issue with what you did, what you expected and what happened, plus the browser and device. For anything

@@ -36,7 +36,7 @@ A [common tip](https://www.autismparentingmagazine.com/using-fire-drill-social-s
 
 ### What it does
 
-Quiet Drill is for autistic and sound-sensitive students, about 8 to 18, with an adult they trust nearby. It splits a drill into its three hard parts and gives each one a dial: Sound, Surprise and Crowd. All three start at zero. The page never turns them up.
+Quiet Drill is for autistic and other neurodivergent students, about 8 to 18, and for anyone who finds a fire drill too loud, too sudden or too crowded. An adult they trust should be nearby. It splits a drill into its three hard parts and gives each one a dial: Sound, Surprise and Crowd. All three start at zero. The page never turns them up.
 
 Press Start and go through eight short steps, from "The alarm starts" to "Go back in only when your teacher says so". Stop whenever you like. At the end, the page asks how it was, and you can skip that question.
 
@@ -63,7 +63,14 @@ The goal is not to make anyone put up with more noise. It is to know what happen
 
 ### Privacy, autonomy and diverse needs
 
-It works with no sound, with a keyboard, and with large text. It never flashes. Each step can be read aloud in your device's own voice. That is off until you turn it on, and Stop ends it. Colors and movement can be changed on the page, or follow the device. I have checked it with automated tools and a simulated screen reader, not yet with people who use one. Once a drill starts, nothing goes above the level the student chose. A test checks that rule in 10,000 computer-generated button sequences. There is no account and no sign-up, and nothing a student types is saved or sent. There is a Malay version too. The video has captions, and every word of it, with what each scene shows, is written out at https://github.com/aimanmalib/quietdrill/blob/main/docs/VIDEO-TRANSCRIPT.md
+- The student sets every level. Once a drill starts, nothing goes above it. A test checks that rule in 10,000 computer-generated button sequences.
+- It works with no sound, with a keyboard, and with large text. It never flashes.
+- Each step can be read aloud in your device's own voice. That is off until you turn it on, and Stop ends it.
+- Colors and movement can be changed on the page, or follow the device.
+- There is no account and no sign-up. Nothing a student types is saved or sent.
+- There is a Malay version too.
+- The video has captions, and every word of it, with what each scene shows, is written out at https://github.com/aimanmalib/quietdrill/blob/main/docs/VIDEO-TRANSCRIPT.md
+- I have checked it with automated tools and a simulated screen reader, not yet with people who use one.
 
 ### What we know, and what we don't
 
@@ -81,7 +88,7 @@ Each row compares the site with the simpler way of building the same thing. Both
 
 ### How it meets the judging criteria
 
-*Impact & Relevance.* The barrier is specific: one school routine that keeps coming back, with three hard things in the same minute. Quiet Drill lets a student meet each one alone, starting at zero, and leave with a one-page plan for their teacher. It fits SDG 4 and SDG 10: a safety drill that every student is asked to join should be one that every student can get ready for.
+*Impact & Relevance.* Neurodivergent students do the same fire drill as everyone else. It is one school routine that keeps coming back, with three hard things in the same minute. Quiet Drill lets a student meet each one alone, starting at zero, and leave with a one-page plan for their teacher. It fits SDG 4.a, which asks for learning environments that are safe and inclusive for all, and SDG 10. A safety drill that every student is asked to join should be one that every student can get ready for.
 
 *Creativity & Originality.* Social stories and picture schedules for fire drills exist. I did not find a tool that gives the student separate control of the sound, the timing and the crowd. Here the student holds all three dials. A teacher's link can carry the school's alarm sound and the meeting place, but it cannot move a dial.
 

@@ -210,7 +210,7 @@ in this repository.
 - **Never flashes.** Checked frame by frame against a rule stricter than WCAG 2.3.1.
 - **Colors and movement.** Light, Dim and More contrast (7:1 or more), plus Windows contrast themes; movement can be
   turned off, and the page follows the device's settings by default.
-- **Easy to read.** Flesch-Kincaid grade 0.7 over 1,189 words of student text, no sentence over 15 words, in
+- **Easy to read.** Flesch-Kincaid grade 0.7 over 1,224 words of student text, no sentence over 15 words, in
   [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next).
 - **Two languages.** English and Malay, everywhere, including the printed plan.
 

@@ -1,0 +1,71 @@
+{
+  "tool": "WAVE API",
+  "runs": [
+    {
+      "at": "2026-12-18T09:28:50.777Z",
+      "reporttype": 4,
+      "site": "https://quietdrill.aimanmalib.com",
+      "tag": "v1.2.1",
+      "pages": [
+        {
+          "path": "/",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 5
+        },
+        {
+          "path": "/plan",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 3
+        },
+        {
+          "path": "/teacher",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 1
+        },
+        {
+          "path": "/about",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 3
+        }
+      ],
+      "creditsremaining": 88
+    },
+    {
+      "at": "2026-12-18T09:29:16.326Z",
+      "reporttype": 1,
+      "site": "https://quietdrill.aimanmalib.com",
+      "tag": "v1.2.1",
+      "pages": [
+        {
+          "path": "/",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 5
+        },
+        {
+          "path": "/plan",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 3
+        },
+        {
+          "path": "/teacher",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 1
+        },
+        {
+          "path": "/about",
+          "errors": 0,
+          "contrast": 0,
+          "alerts": 3
+        }
+      ],
+      "creditsremaining": 84
+    }
+  ]
+}

@@ -217,7 +217,7 @@ in this repository.
 - **Two languages.** English and Malay, everywhere, including the printed plan.
 
 Check this page in WAVE: [WAVE report for quietdrill.aimanmalib.com](https://wave.webaim.org/report#/https://quietdrill.aimanmalib.com/).
-We have not run WAVE ourselves; the automated checks in this repository are axe-core and Lighthouse.
+Through the WAVE API, on the live site (v1.2.1), WAVE shows 0 errors and 0 contrast errors on all four pages (`/`, `/plan`, `/teacher`, `/about`); every run is in [docs/WAVE.json](docs/WAVE.json).
 
 The [W3C guidance on making content usable for people with cognitive and learning disabilities](https://www.w3.org/TR/coga-usable/)
 lists eight objectives. This is our own reading of what Quiet Drill does for each one, not a certificate. The About

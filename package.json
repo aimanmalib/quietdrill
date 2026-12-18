@@ -1,6 +1,7 @@
 {
   "name": "quietdrill",
   "version": "1.2.0",
+  "description": "Accessibility practice for autistic and neurodivergent students: a school fire drill with sound, surprise and crowd dials that start at zero.",
   "private": true,
   "engines": {
     "node": ">=22.18"

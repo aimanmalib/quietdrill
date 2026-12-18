@@ -4,9 +4,9 @@ A real screen reader, Orca, on the live site: [SCREEN-READER-ORCA.md](SCREEN-REA
 
 Written by `scripts/evidence.mjs`. The [virtual screen reader](https://github.com/guidepup/virtual-screen-reader) started at the top of the
 first page, moved on item by item, and pressed Start, Next, Finish and "Make my plan" when it reached them, with the
-Crowd dial one step up. This is the run in Chromium: 210 phrases. It is a simulation, not a person.
+Crowd dial one step up. This is the run in Chromium: 234 phrases. It is a simulation, not a person.
 
-Measured at commit `7dd3d5270110def39d67f6bae79e309c6e4d94e7`.
+Measured at commit `1224ccd3384442b6e9c0005847e13bef42d75616`.
 
 ## First screen
 
@@ -136,6 +136,30 @@ Measured at commit `7dd3d5270110def39d67f6bae79e309c6e4d94e7`.
 
 ## After the drill
 
+- button, Finish
+- document
+- link, Skip to content
+- paragraph
+- This is practice. At school, a fire alarm means go.
+- end of paragraph
+- banner
+- link, Quiet Drill home
+- Quiet Drill
+- end of link, Quiet Drill home
+- navigation, Main
+- link, My plan
+- link, For teachers
+- link, About
+- end of navigation, Main
+- group, Language
+- button, EN, pressed
+- button, BM, not pressed
+- end of group, Language
+- button, Display, 1 control, not expanded
+- end of banner
+- main
+- region, Practice the fire drill before the fire drill.
+- image, The drill. Outside.
 - heading, You went through the whole drill., level 2
 - paragraph
 - How was it? You can skip this.

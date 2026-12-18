@@ -3,6 +3,11 @@
 Each version was deployed to https://quietdrill.aimanmalib.com, and each one could be rolled back
 (`deploy/HISTORY.log` keeps every deploy and rollback). Dates are UTC.
 
+## v1.2.1, 2026-12-18
+
+- The About page now says that the Orca screen reader on Linux went through the whole drill once, as well as the
+  simulated one. The drill itself is the same as v1.2.0. The promises are measured again on this version.
+
 ## v1.2.0, 2026-12-18
 
 - Checked with a real screen reader, Orca with Firefox on Linux, as well as the simulated one. Orca said nothing when
